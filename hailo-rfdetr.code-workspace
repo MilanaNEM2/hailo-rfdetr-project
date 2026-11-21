@@ -1,17 +1,89 @@
 {
-  "folders": [{"path": "."}],
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
   "settings": {
     "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
     "python.terminal.activateEnvironment": true,
-    "files.exclude": {"**/__pycache__": true, "**/*.egg-info": true}
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/*.egg-info": true
+    }
   },
-  "extensions": {"recommendations": ["ms-python.python", "ms-python.vscode-pylance"]},
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.vscode-pylance"
+    ]
+  },
   "tasks": {
     "version": "2.0.0",
     "tasks": [
-      {"label": "Run CPU split demo", "type": "process", "command": "${command:python.interpreterPath}", "args": ["-m", "hailo_project", "demo"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []},
-      {"label": "Run project tests", "type": "process", "command": "${command:python.interpreterPath}", "args": ["-m", "unittest", "discover", "-s", "tests", "-v"], "options": {"cwd": "${workspaceFolder}"}, "problemMatcher": []}
+      {
+        "label": "Run CPU split demo",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "-m",
+          "hailo_project",
+          "demo"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Run project tests",
+        "type": "process",
+        "command": "${command:python.interpreterPath}",
+        "args": [
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      },
+      {
+        "label": "Run RF-DETR Nano (20 images)",
+        "type": "process",
+        "command": "${workspaceFolder}/.venv-rfdetr/Scripts/python.exe",
+        "args": [
+          "scripts/run_rfdetr.py",
+          "--limit",
+          "20",
+          "--output-dir",
+          "artifacts/rfdetr-nano-smoke20"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}"
+        },
+        "problemMatcher": []
+      }
     ]
   },
-  "launch": {"version": "0.2.0", "configurations": [{"name": "CPU split demo", "type": "debugpy", "request": "launch", "module": "hailo_project", "args": ["demo"], "cwd": "${workspaceFolder}", "console": "integratedTerminal"}]}
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "CPU split demo",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "hailo_project",
+        "args": [
+          "demo"
+        ],
+        "cwd": "${workspaceFolder}",
+        "console": "integratedTerminal"
+      }
+    ]
+  }
 }

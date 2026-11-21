@@ -19,7 +19,7 @@ This confirms the starter's extraction and numerical comparison on a small examp
 
 ## Still pending
 
-Physical hardware; agreed team owners; chosen real RF-DETR checkpoint/export; PyTorch-versus-ONNX validation; real operator support review; Hailo compilation and all on-device accuracy/latency/power measurements. Full 5,000-image validation remains a later dataset expansion.
+Physical hardware; agreed team owners; resolution of real PyTorch-versus-ONNX validation differences; real operator support review; Hailo compilation and all on-device accuracy/latency/power measurements. Full 5,000-image validation remains a later dataset expansion.
 
 ## Team repository
 
@@ -35,3 +35,9 @@ The team created https://github.com/MilanaNEM2/hailo-rfdetr-project. Clone/setup
 - Added download/preview scripts and three tests for selection/subset correctness. All **11 tests passed** after the dataset changes.
 
 This is prepared evaluation content, not inference output. No real RF-DETR export, detection accuracy, calibration, HEF compilation or on-device benchmark has been performed.
+
+## Real RF-DETR run on 21 November
+
+Installed an isolated CPU environment and ran pretrained RF-DETR Nano on all 100 evaluation images. AP@[.50:.95] = 0.54513, AP50 = 0.72507; mean CPU predict time = 361.69 ms. Saved predictions, annotated images and machine-readable timing records. No training was needed.
+
+Exported the real static 384x384/batch-1 ONNX graph and inventoried 1422 nodes. Strict raw-output checks passed on two images but failed on a third; query reassignment did not fully eliminate the difference. This issue remains open, and no Hailo support claim follows from the export. See `rfdetr-baseline.md` and `experiments/rfdetr-nano-cpu/`. Earlier sections describe historical milestones.

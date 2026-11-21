@@ -1,0 +1,87 @@
+{
+  "created_utc": "2026-11-21T02:51:10.589148+00:00",
+  "model_file": "rfdetr-nano.onnx",
+  "model_sha256": "af42c866b8dd541e04a02dee85f1fb97d7b216f7f09ff8877870ab3d272a48a2",
+  "sha256_scope": "ONNX protobuf file only; separately archive/hash external weight files",
+  "ir_version": 8,
+  "opsets": {
+    "ai.onnx": 17
+  },
+  "node_count_including_nested_graphs": 1422,
+  "operator_counts": {
+    "ai.onnx::Add": 154,
+    "ai.onnx::And": 1,
+    "ai.onnx::Cast": 34,
+    "ai.onnx::Concat": 23,
+    "ai.onnx::Constant": 425,
+    "ai.onnx::ConstantOfShape": 7,
+    "ai.onnx::Conv": 9,
+    "ai.onnx::Cos": 4,
+    "ai.onnx::Div": 33,
+    "ai.onnx::Equal": 6,
+    "ai.onnx::Erf": 12,
+    "ai.onnx::Exp": 3,
+    "ai.onnx::Expand": 9,
+    "ai.onnx::Gather": 4,
+    "ai.onnx::GatherElements": 2,
+    "ai.onnx::Gemm": 2,
+    "ai.onnx::Greater": 2,
+    "ai.onnx::GridSample": 2,
+    "ai.onnx::LayerNormalization": 46,
+    "ai.onnx::Less": 1,
+    "ai.onnx::MatMul": 129,
+    "ai.onnx::Mul": 108,
+    "ai.onnx::Not": 3,
+    "ai.onnx::ReduceMax": 1,
+    "ai.onnx::ReduceSum": 3,
+    "ai.onnx::Relu": 7,
+    "ai.onnx::Reshape": 107,
+    "ai.onnx::Shape": 23,
+    "ai.onnx::Sigmoid": 8,
+    "ai.onnx::Sin": 4,
+    "ai.onnx::Slice": 58,
+    "ai.onnx::Softmax": 16,
+    "ai.onnx::Split": 1,
+    "ai.onnx::Sqrt": 42,
+    "ai.onnx::Sub": 2,
+    "ai.onnx::Tile": 2,
+    "ai.onnx::TopK": 1,
+    "ai.onnx::Transpose": 101,
+    "ai.onnx::Unsqueeze": 19,
+    "ai.onnx::Where": 8
+  },
+  "inputs": [
+    {
+      "name": "input",
+      "dtype": "FLOAT",
+      "shape": [
+        1,
+        3,
+        384,
+        384
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "dets",
+      "dtype": "FLOAT",
+      "shape": [
+        1,
+        300,
+        4
+      ]
+    },
+    {
+      "name": "labels",
+      "dtype": "FLOAT",
+      "shape": [
+        1,
+        300,
+        91
+      ]
+    }
+  ],
+  "local_functions": [],
+  "support_status": "NOT_REVIEWED: inventory and heuristics do not prove Hailo compatibility"
+}

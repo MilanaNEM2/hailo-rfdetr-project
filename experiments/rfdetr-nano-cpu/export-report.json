@@ -1,0 +1,171 @@
+{
+  "created_utc": "2026-11-21T02:50:58.580549+00:00",
+  "model": "RFDETRNano",
+  "rfdetr": "1.12.1",
+  "torch": "2.9.1+cpu",
+  "stage": "complete",
+  "status": "NUMERICAL_MISMATCH",
+  "device": "cpu",
+  "precision": "float32",
+  "export_parameters": {
+    "opset_version": 17,
+    "batch_size": 1,
+    "dynamic_batch": false
+  },
+  "limitations": "CPU float ONNX only; no Hailo compilation or INT8 verification",
+  "checkpoint_sha256": "d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d",
+  "onnx_file": "models/rfdetr-nano-onnx/rfdetr-nano.onnx",
+  "onnx_sha256": "af42c866b8dd541e04a02dee85f1fb97d7b216f7f09ff8877870ab3d272a48a2",
+  "export_seconds": 6.471560100093484,
+  "node_count": 1422,
+  "operator_counts": {
+    "ai.onnx::Add": 154,
+    "ai.onnx::And": 1,
+    "ai.onnx::Cast": 34,
+    "ai.onnx::Concat": 23,
+    "ai.onnx::Constant": 425,
+    "ai.onnx::ConstantOfShape": 7,
+    "ai.onnx::Conv": 9,
+    "ai.onnx::Cos": 4,
+    "ai.onnx::Div": 33,
+    "ai.onnx::Equal": 6,
+    "ai.onnx::Erf": 12,
+    "ai.onnx::Exp": 3,
+    "ai.onnx::Expand": 9,
+    "ai.onnx::Gather": 4,
+    "ai.onnx::GatherElements": 2,
+    "ai.onnx::Gemm": 2,
+    "ai.onnx::Greater": 2,
+    "ai.onnx::GridSample": 2,
+    "ai.onnx::LayerNormalization": 46,
+    "ai.onnx::Less": 1,
+    "ai.onnx::MatMul": 129,
+    "ai.onnx::Mul": 108,
+    "ai.onnx::Not": 3,
+    "ai.onnx::ReduceMax": 1,
+    "ai.onnx::ReduceSum": 3,
+    "ai.onnx::Relu": 7,
+    "ai.onnx::Reshape": 107,
+    "ai.onnx::Shape": 23,
+    "ai.onnx::Sigmoid": 8,
+    "ai.onnx::Sin": 4,
+    "ai.onnx::Slice": 58,
+    "ai.onnx::Softmax": 16,
+    "ai.onnx::Split": 1,
+    "ai.onnx::Sqrt": 42,
+    "ai.onnx::Sub": 2,
+    "ai.onnx::Tile": 2,
+    "ai.onnx::TopK": 1,
+    "ai.onnx::Transpose": 101,
+    "ai.onnx::Unsqueeze": 19,
+    "ai.onnx::Where": 8
+  },
+  "onnxruntime": "1.32.0",
+  "raw_checks": [
+    {
+      "image_id": 5529,
+      "output": "dets",
+      "shape": [
+        1,
+        300,
+        4
+      ],
+      "allclose": true,
+      "max_abs_error": 9.34898853302002e-05
+    },
+    {
+      "image_id": 5529,
+      "output": "labels",
+      "shape": [
+        1,
+        300,
+        91
+      ],
+      "allclose": true,
+      "max_abs_error": 0.00010824203491210938
+    },
+    {
+      "image_id": 21167,
+      "output": "dets",
+      "shape": [
+        1,
+        300,
+        4
+      ],
+      "allclose": true,
+      "max_abs_error": 0.00011235475540161133
+    },
+    {
+      "image_id": 21167,
+      "output": "labels",
+      "shape": [
+        1,
+        300,
+        91
+      ],
+      "allclose": true,
+      "max_abs_error": 0.00020074844360351562
+    },
+    {
+      "image_id": 22705,
+      "output": "dets",
+      "shape": [
+        1,
+        300,
+        4
+      ],
+      "allclose": false,
+      "max_abs_error": 0.5783564448356628
+    },
+    {
+      "image_id": 22705,
+      "output": "labels",
+      "shape": [
+        1,
+        300,
+        91
+      ],
+      "allclose": false,
+      "max_abs_error": 2.8486709594726562
+    }
+  ],
+  "query_assignment_diagnostics": [
+    {
+      "image_id": 5529,
+      "reordered_queries": 0,
+      "boxes_max_abs_error_after_assignment": 9.34898853302002e-05,
+      "logits_max_abs_error_after_assignment": 0.00010824203491210938
+    },
+    {
+      "image_id": 21167,
+      "reordered_queries": 0,
+      "boxes_max_abs_error_after_assignment": 0.00011235475540161133,
+      "logits_max_abs_error_after_assignment": 0.00020074844360351562
+    },
+    {
+      "image_id": 22705,
+      "reordered_queries": 4,
+      "boxes_max_abs_error_after_assignment": 0.19746971130371094,
+      "logits_max_abs_error_after_assignment": 1.016946792602539
+    }
+  ],
+  "tolerances": {
+    "rtol": 0.001,
+    "atol": 0.0001
+  },
+  "preprocessing": {
+    "color": "RGB",
+    "range": "[0,1]",
+    "resize": "bilinear antialias=False",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  }
+}

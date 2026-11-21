@@ -84,3 +84,7 @@ git push -u origin feature/describe-your-task
 Open a pull request on GitHub and ask a teammate to review it before merging into `main`. Before starting the next task, return to `main` and run `git pull --ff-only`.
 
 Keep datasets, weights, tokens and machine-specific paths out of Git. Choose a project code license with the team before public release; external code and datasets retain their own licenses. No third-party source code has been copied into this starter.
+
+## Real RF-DETR CPU baseline
+
+RF-DETR Nano has now processed the fixed 100-image COCO set. Setup, recorded metrics and export limitations: [docs/rfdetr-baseline.md](docs/rfdetr-baseline.md). In VS Code, use **Terminal > Run Task > Run RF-DETR Nano (20 images)** to repeat a small run after installing its separate environment.

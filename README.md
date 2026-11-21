@@ -1,0 +1,83 @@
+# RF-DETR on Hailo-8 AI HAT+
+
+TalTech project: Rain Parve, Milana Koloskova, Reimo Rämman. Supervisor: Roman Karpenko.
+
+Investigate which RF-DETR computations can run on Hailo-8 and which must remain on the Raspberry Pi CPU. Compare correctness, latency, accuracy and power against YOLOv8n. A reproducible compilation limitation is a useful outcome.
+
+## Current status
+
+Hardware has **not been received**. This repository starts the hardware-independent work: related-work notes, dataset protocol, ONNX operator inventory, explicit graph extraction and CPU numerical validation. The demo is a tiny synthetic network, **not RF-DETR**, a detector, or a Hailo emulator. No Hailo speed, mAP, power or successful RF-DETR export/compile result is claimed.
+
+## Open in VS Code
+
+Open `hailo-rfdetr.code-workspace` (File > Open Workspace from File). This is an independent Git repository inside the existing lab workspace. Use only this folder for this project. It can later be moved as a whole, including its `.git` directory.
+
+Python 3.10–3.13 is supported by the starter project; local verification uses Python 3.12. Create a fresh environment rather than reusing a lab environment.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -m hailo_project demo
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+For the verified Windows/Python 3.12 dependency versions, install `requirements-lock-win-py312.txt` before `pip install -e .`. The lock records this starter's CPU tooling only, not a tested RF-DETR/PyTorch/Hailo environment.
+
+The demo creates a full ONNX model, cuts it at `features`, executes both pieces on the CPU, and compares outputs against the full graph. Look in `artifacts/demo/validation.json`, `split/contract.json`, and `audit/operators.csv`. Timings are local CPU smoke measurements only. The VS Code task **Run CPU split demo** runs the same command. On Linux select `.venv/bin/python` as the interpreter.
+
+## Work with an actual exported graph
+
+```powershell
+.\.venv\Scripts\python.exe -m hailo_project audit models/rfdetr.onnx --output-dir artifacts/rfdetr-audit
+.\.venv\Scripts\python.exe -m hailo_project split models/rfdetr.onnx --boundary TENSOR_NAME OTHER_SKIP_TENSOR --output-dir artifacts/rfdetr-split
+.\.venv\Scripts\python.exe -m hailo_project validate --full models/rfdetr.onnx --front artifacts/rfdetr-split/front.onnx --back artifacts/rfdetr-split/back.onnx --inputs data/reference_inputs.npz --output artifacts/rfdetr-validation.json
+```
+
+Replace tensor names with real names from the inventory. An NPZ input archive must contain the exact model input names and already-preprocessed arrays. Do not feed raw JPEG bytes to an ONNX tensor input. Match the chosen RF-DETR export's resize, normalization, layout, dtype and input dimensions.
+
+The splitter requires a **complete frontier**, including skip connections. It rejects incomplete boundaries and control-flow/local-function exports. It is an initial graph tool, not a general compiler or automatic Hailo partitioner. Shape inference can fail for complex/custom operators; retain the failure and inspect the export. All operator-support entries remain `NOT_REVIEWED` until checked against the actual Hailo toolchain.
+
+## Next steps
+
+1. Agree on team owners and the actual hardware delivery date in [the work plan](docs/work-plan.md).
+2. Confirm the [dataset protocol](docs/dataset.md), then obtain the required images and annotations.
+3. Choose one RF-DETR variant/checkpoint and freeze the export environment. Follow [RF-DETR's official export guide](https://rfdetr.roboflow.com/latest/exports/basics/); save the exact command, package version, checkpoint checksum and resulting filenames. This repository does not install PyTorch or download weights automatically.
+4. Run the operator audit on that actual ONNX artifact; first validate its full CPU output against PyTorch, then validate any split against the full ONNX graph.
+5. Once hardware arrives: validate precompiled YOLOv8n, reproduce its compile, then attempt RF-DETR parsing/partition compilation on an x86_64 Linux host and execution through HailoRT on the Pi.
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| `src/hailo_project/` | ONNX inventory, explicit split, numerical validation, manifests |
+| `tests/` | CPU integration tests, residual boundaries and dataset checks |
+| `docs/related-work.md` | Verified analogues and what transfers to our project |
+| `docs/dataset.md` | COCO selection, calibration/evaluation separation |
+| `docs/work-plan.md` | Proposed responsibilities, dependencies and first milestones |
+| `docs/progress.md` | What has actually been implemented and verified |
+| `experiments/attempts.csv` | Real attempt log; do not invent hardware runs |
+| `data/`, `models/`, `artifacts/` | Local large files and generated results, ignored by Git |
+
+## Team Git workflow
+
+Shared repository: https://github.com/MilanaNEM2/hailo-rfdetr-project. Teammates must accept the repository invitation before cloning if access is private.
+
+```powershell
+git clone https://github.com/MilanaNEM2/hailo-rfdetr-project.git
+cd hailo-rfdetr-project
+code hailo-rfdetr.code-workspace
+```
+
+After creating the Python environment using the commands above, create a branch for each task:
+
+```powershell
+git switch -c feature/describe-your-task
+# Make and test your changes, then stage only the relevant files.
+git add <changed-files>
+git commit -m "Describe the change"
+git push -u origin feature/describe-your-task
+```
+
+Open a pull request on GitHub and ask a teammate to review it before merging into `main`. Before starting the next task, return to `main` and run `git pull --ff-only`.
+
+Keep datasets, weights, tokens and machine-specific paths out of Git. Choose a project code license with the team before public release; external code and datasets retain their own licenses. No third-party source code has been copied into this starter.

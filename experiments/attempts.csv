@@ -1,0 +1,2 @@
+date_utc,git_commit,model,checkpoint_sha256,stage,machine_provider,dataset_manifest,command,status,evidence_path,notes
+"2026-11-20T23:48:40.1694600Z","","synthetic_5_node_onnx","","float_split_validation","Windows_CPUExecutionProvider","synthetic_random_seed_42","python -m hailo_project demo","PASS","experiments/cpu-smoke-result.json","CPU only; not RF-DETR or Hailo; max_abs_error=0.0"

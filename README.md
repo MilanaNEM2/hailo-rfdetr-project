@@ -40,7 +40,7 @@ The splitter requires a **complete frontier**, including skip connections. It re
 ## Next steps
 
 1. Agree on team owners and the actual hardware delivery date in [the work plan](docs/work-plan.md).
-2. Confirm the [dataset protocol](docs/dataset.md), then obtain the required images and annotations.
+2. Review the [dataset protocol](docs/dataset.md). A local 100-image evaluation set and 128-image calibration set are prepared; teammates can reproduce them using `python scripts/prepare_coco.py`.
 3. Choose one RF-DETR variant/checkpoint and freeze the export environment. Follow [RF-DETR's official export guide](https://rfdetr.roboflow.com/latest/exports/basics/); save the exact command, package version, checkpoint checksum and resulting filenames. This repository does not install PyTorch or download weights automatically.
 4. Run the operator audit on that actual ONNX artifact; first validate its full CPU output against PyTorch, then validate any split against the full ONNX graph.
 5. Once hardware arrives: validate precompiled YOLOv8n, reproduce its compile, then attempt RF-DETR parsing/partition compilation on an x86_64 Linux host and execution through HailoRT on the Pi.
@@ -55,6 +55,9 @@ The splitter requires a **complete frontier**, including skip connections. It re
 | `docs/dataset.md` | COCO selection, calibration/evaluation separation |
 | `docs/work-plan.md` | Proposed responsibilities, dependencies and first milestones |
 | `docs/progress.md` | What has actually been implemented and verified |
+| `docs/readiness-plan.md` | Original Gantt dates and work possible without the Pi/HAT |
+| `datasets/coco2017/` | Fixed evaluation/calibration image lists and reproduction instructions |
+| `scripts/prepare_coco.py` | Download selected JPEGs and official ground truth |
 | `experiments/attempts.csv` | Real attempt log; do not invent hardware runs |
 | `data/`, `models/`, `artifacts/` | Local large files and generated results, ignored by Git |
 

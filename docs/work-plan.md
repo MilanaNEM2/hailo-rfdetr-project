@@ -27,4 +27,4 @@ This is a proposal, not an assignment made on behalf of teammates. Add an agreed
 
 Use `experiments/attempts.csv` for real attempts, including failures. Keep generated logs under `artifacts/` and attach selected evidence to reports/PRs. Record run date, commit, model/checkpoint hash, stage, machine/provider, dataset manifest, command, result and log path. CPU synthetic tests must be labelled CPU synthetic tests.
 
-Hardware-only work still pending: precompiled HEF baseline, own YOLO HEF compilation/validation, RF-DETR Hailo parsing/optimisation/compilation, PCIe timings, INT8 device accuracy, power measurement and real camera demo.
+Hardware-only work still pending: running the precompiled HEF baseline, on-device validation of our own YOLO HEF, PCIe timings, INT8 device accuracy, power measurement and real camera demo. Hailo parsing/optimisation/compilation can be performed before receiving the Pi if a suitable x86_64 Linux host and compatible DFC access are available. See `readiness-plan.md` for the original Gantt dates and immediate priorities.

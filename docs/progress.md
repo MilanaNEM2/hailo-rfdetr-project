@@ -19,8 +19,19 @@ This confirms the starter's extraction and numerical comparison on a small examp
 
 ## Still pending
 
-Physical hardware; agreed team owners; actual COCO downloads; chosen real RF-DETR checkpoint/export; PyTorch-versus-ONNX validation; real operator support review; Hailo compilation and all on-device accuracy/latency/power measurements.
+Physical hardware; agreed team owners; chosen real RF-DETR checkpoint/export; PyTorch-versus-ONNX validation; real operator support review; Hailo compilation and all on-device accuracy/latency/power measurements. Full 5,000-image validation remains a later dataset expansion.
 
 ## Team repository
 
 The team created https://github.com/MilanaNEM2/hailo-rfdetr-project. Clone/setup and feature-branch instructions are in the README.
+
+## Dataset preparation on 21 November
+
+- Read the current shared SOTA presentation and recorded its actual week-start columns in `docs/readiness-plan.md`.
+- Downloaded official COCO detection annotations and 228 selected JPEGs: 100 evaluation images, 128 calibration images, no overlapping IDs.
+- Evaluation100: 719 object annotations across 70 categories. Calibration128: 835 annotations across 74 categories. A 20-image smoke list is included in evaluation100.
+- Saved shared CSV/JSON lists with IDs, paths, source URLs, categories, dimensions and SHA-256 hashes. Local ground-truth subset JSON is ready for a future evaluator.
+- Decoded and verified all 228 JPEGs and compared their sizes with annotation metadata. Rendered previews with official ground-truth rectangles.
+- Added download/preview scripts and three tests for selection/subset correctness. All **11 tests passed** after the dataset changes.
+
+This is prepared evaluation content, not inference output. No real RF-DETR export, detection accuracy, calibration, HEF compilation or on-device benchmark has been performed.

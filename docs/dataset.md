@@ -1,6 +1,8 @@
 # Dataset decision proposal
 
-**Proposed common dataset: COCO 2017 detection.** Both model families must be evaluated on the same image IDs and labels. Use pretrained models first; training a custom detector is outside the initial deployment task.
+**Common dataset proposal: COCO 2017 detection. A fixed starter subset is now prepared locally.** Both model families must be evaluated on the same image IDs and labels. Use pretrained models first; training a custom detector is outside the initial deployment task.
+
+Prepared on 21 November: **100 evaluation images / 719 annotations / 70 categories**, **128 calibration images / 835 annotations / 74 categories**, with disjoint image IDs. Shared lists and download instructions: [`datasets/coco2017/`](../datasets/coco2017/README.md). All selected JPEGs were decoded/verified and their dimensions checked. No predictions or AP measurements have been produced yet.
 
 Sources: [official download page](https://cocodataset.org/#download), [official dataset download description](https://github.com/cocodataset/cocodataset.github.io/blob/master/dataset/download.htm), [COCO evaluation tools](https://github.com/cocodataset/cocoapi), [RF-DETR export guide](https://rfdetr.roboflow.com/latest/exports/basics/).
 
@@ -17,7 +19,7 @@ Keep calibration and evaluation image IDs disjoint. Do not tune calibration repe
 
 ## Obtaining data
 
-No COCO images or pretrained weights are downloaded by the starter. Download COCO 2017 **validation images** and **2017 train/val instance annotations** from the official page. Training images are a much larger separate download; decide whether to obtain that archive or an explicitly tracked train subset before calibration. Do not use test2017 for initial local AP, since its ground-truth annotations are not publicly provided in the same way.
+Run `python scripts/prepare_coco.py` to reproduce the starter subset: official instance annotations and only the selected JPEGs. Pretrained weights are not downloaded. For final full validation, obtain all COCO 2017 validation images from the official page; its full detection JSON is already included in preparation. Do not use test2017 for initial local AP, since its ground-truth annotations are not publicly provided in the same way.
 
 Expected local paths (all ignored by Git):
 
@@ -35,4 +37,4 @@ Once matching official files are available:
 .\.venv\Scripts\python.exe -m hailo_project coco-manifest --annotations data/coco/annotations/instances_train2017.json --image-root data/coco/train2017 --split train2017 --purpose calibration --count 128 --seed 42 --output artifacts/manifests/calibration128.json
 ```
 
-The manifest tool selects images deterministically and checks files and SHA-256 hashes. It does not download, resize, decode, batch, calibrate or compute AP. It trusts the supplied split label and official annotation provenance; verify these manually. Keep identical model-specific preprocessing for full/split comparisons and record resolution, normalization and color order. Raw ONNX outputs still require model-specific box/class decoding before COCO evaluation.
+The original `coco-manifest` CLI checks local files and hashes; the preparation script handles downloads and ground-truth subsets, and the preview script decodes/verifies JPEGs. None resizes model inputs, calibrates a model or computes AP. The original CLI trusts the supplied split label and annotation provenance. Keep identical model-specific preprocessing for full/split comparisons and record resolution, normalization and color order. Raw ONNX outputs still require model-specific box/class decoding before COCO evaluation.

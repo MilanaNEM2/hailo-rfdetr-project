@@ -1,0 +1,35 @@
+# Fixed starter image lists
+
+Prepared on 21 November 2026 from official COCO 2017 instance annotations. Small metadata files are shared in Git; JPEGs and full/subset annotation files stay under ignored `data/coco/`.
+
+| File | Purpose |
+|---|---|
+| `evaluation100.csv` / `.json` | 100 fixed validation image IDs, classes, sizes, hashes and official URLs |
+| `calibration128.csv` / `.json` | 128 disjoint training image IDs for initial calibration work |
+| `smoke-image-ids.json` | First 20 sorted IDs in evaluation100, for quick checks |
+| `summary.json` | Object/class counts, bytes and disjointness check |
+
+Selection is deterministic: sort official images by ID, `random.Random(42).sample`, then sort the selected IDs. Evaluation100 has 719 object annotations covering 70 of 80 COCO categories. It is neither class-balanced nor a substitute for full `val2017` evaluation. Calibration128 has 835 annotations covering 74 categories; 128 is a proposed starting count, not a vendor requirement.
+
+## Reproduce local files
+
+From the repository root after setting up Python:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/prepare_coco.py
+```
+
+Downloads the official annotation ZIP (~241 MiB), extracts the two detection JSON files, and downloads the selected 228 JPEGs individually (~35 MiB combined). No full training image archive is needed. Expect about 750–800 MiB local disk use including the archive and full JSON. Existing downloads are reused; compare hashes with the committed manifests if recovering damaged files.
+
+Source URLs use public HTTP endpoints linked by the official COCO download page. Recorded SHA-256 values fingerprint files retrieved for this project; they are not publisher-signed checksums. See [COCO terms](https://cocodataset.org/#termsofuse) for source data/image terms. Images are not redistributed in Git.
+
+Optional local preview:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install Pillow
+.\.venv\Scripts\python.exe scripts/preview_coco.py
+```
+
+Open `data/coco/preview-evaluation20.jpg`. Green rectangles are **ground truth**, not predictions. The preview command decodes/verifies all selected JPEGs and checks dimensions. COCO `bbox` is `[x, y, width, height]` in original-image pixels. Keep crowd flags and original category IDs for evaluation.
+
+Evaluation ground truth: `data/coco/annotations/instances_val2017_100.json`. Calibration metadata: `instances_train2017_128.json`. Do not evaluate on calibration images. To reproduce the calibration preview, pass `--manifest datasets/coco2017/calibration128.json --output data/coco/preview-calibration20.jpg`.

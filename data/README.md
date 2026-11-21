@@ -1,1 +1,1 @@
-Local datasets and prepared NPZ tensors go here. They are ignored by Git. See `docs/dataset.md`; no dataset is bundled or downloaded automatically.
+Local datasets and prepared NPZ tensors go here and are ignored by Git. Prepared images: `coco/val2017/` (100) and `coco/train2017/` (128), with ground truth in `coco/annotations/`. Open `coco/preview-evaluation20.jpg` for an overview. See `datasets/coco2017/README.md` to reproduce files on a teammate's computer.

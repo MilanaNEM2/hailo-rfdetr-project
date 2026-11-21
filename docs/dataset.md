@@ -1,6 +1,6 @@
 # Dataset decision proposal
 
-**Common dataset proposal: COCO 2017 detection. A fixed starter subset is now prepared locally.** Both model families must be evaluated on the same image IDs and labels. Use pretrained models first; training a custom detector is outside the initial deployment task.
+**Common dataset proposal: COCO 2017 detection. A fixed starter subset is now included in the repository.** Both model families must be evaluated on the same image IDs and labels. Use pretrained models first; training a custom detector is outside the initial deployment task.
 
 Prepared on 21 November: **100 evaluation images / 719 annotations / 70 categories**, **128 calibration images / 835 annotations / 74 categories**, with disjoint image IDs. Shared lists and download instructions: [`datasets/coco2017/`](../datasets/coco2017/README.md). All selected JPEGs were decoded/verified and their dimensions checked. No predictions or AP measurements have been produced yet.
 
@@ -21,7 +21,7 @@ Keep calibration and evaluation image IDs disjoint. Do not tune calibration repe
 
 Run `python scripts/prepare_coco.py` to reproduce the starter subset: official instance annotations and only the selected JPEGs. Pretrained weights are not downloaded. For final full validation, obtain all COCO 2017 validation images from the official page; its full detection JSON is already included in preparation. Do not use test2017 for initial local AP, since its ground-truth annotations are not publicly provided in the same way.
 
-Expected local paths (all ignored by Git):
+Additional full annotation files remain ignored; the selected JPEGs and subset annotation JSON files are committed. Optional full-file paths:
 
 ```text
 data/coco/annotations/instances_train2017.json

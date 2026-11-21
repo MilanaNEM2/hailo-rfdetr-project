@@ -11,6 +11,14 @@ dist/
 !.env.example
 data/**
 !data/README.md
+!data/coco/
+!data/coco/val2017/
+!data/coco/val2017/*.jpg
+!data/coco/train2017/
+!data/coco/train2017/*.jpg
+!data/coco/annotations/
+!data/coco/annotations/instances_val2017_100.json
+!data/coco/annotations/instances_train2017_128.json
 models/**
 !models/README.md
 artifacts/**

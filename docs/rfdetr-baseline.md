@@ -6,6 +6,8 @@ Pretrained **RF-DETR Nano**, RF-DETR 1.12.1, input 384×384, float32, batch 1,
 PyTorch 2.9.1+cpu / torchvision 0.24.1+cpu. No training was performed.
 Checkpoint SHA-256: `d8d6b9ee57d4d0ed2b1f305163624712a0532cb7bce0c747317984fc5457440d`.
 
+The fixed evaluation/calibration JPEGs and subset labels now come with a normal Git clone/pull. No separate COCO download is needed for these runs.
+
 The fixed evaluation100 COCO val2017 selection contains 100 images and 719 annotations.
 Official pycocotools bbox evaluation, confidence cutoff 0.001:
 
@@ -33,7 +35,6 @@ py -3.12 -m venv .venv-rfdetr
 .\.venv-rfdetr\Scripts\python.exe -m pip install --upgrade pip
 .\.venv-rfdetr\Scripts\python.exe -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-rfdetr-lock.txt
 .\.venv-rfdetr\Scripts\python.exe -m pip check
-.\.venv-rfdetr\Scripts\python.exe scripts/prepare_coco.py
 .\.venv-rfdetr\Scripts\python.exe scripts/run_rfdetr.py --limit 100
 .\.venv-rfdetr\Scripts\python.exe scripts/export_rfdetr.py
 ```
@@ -52,7 +53,7 @@ resolved versions on this machine. The lock records the complete working environ
   summary, all 100 annotated JPEGs and a 20-image prediction contact sheet.
 - `models/rfdetr-nano-onnx/rfdetr-nano.onnx`: real static batch-1/opset-17 export.
 - `artifacts/rfdetr-nano-export/`: export checks, input tensors and full operator inventory.
-- `experiments/rfdetr-nano-cpu/`: small recorded reports committed for the team.
+- `experiments/rfdetr-nano-cpu/`: recorded reports, COCO predictions, 100 annotated JPEGs and the prediction contact sheet committed for the team.
 
 The export contains 1422 nodes. The strict PyTorch-versus-ONNX ordered-output test
 reported a mismatch on the third of three images; consult `export-report.json`

@@ -1,6 +1,6 @@
 # Fixed starter image lists
 
-Prepared on 21 November 2026 from official COCO 2017 instance annotations. Small metadata files are shared in Git; JPEGs and full/subset annotation files stay under ignored `data/coco/`.
+Prepared on 21 November 2026 from official COCO 2017 instance annotations. The fixed 228 JPEGs and two subset annotation JSON files are included in Git, alongside manifests and hashes. Full annotation files and the download archive remain ignored.
 
 | File | Purpose |
 |---|---|
@@ -11,7 +11,13 @@ Prepared on 21 November 2026 from official COCO 2017 instance annotations. Small
 
 Selection is deterministic: sort official images by ID, `random.Random(42).sample`, then sort the selected IDs. Evaluation100 has 719 object annotations covering 70 of 80 COCO categories. It is neither class-balanced nor a substitute for full `val2017` evaluation. Calibration128 has 835 annotations covering 74 categories; 128 is a proposed starting count, not a vendor requirement.
 
-## Reproduce local files
+## Get the shared files
+
+A normal `git clone` or `git pull --ff-only` includes the fixed images and subset labels; no separate dataset download or Git LFS is needed for this starter set. Do not replace these files for individual experiments. Create separate ignored output folders for new runs.
+
+Recorded RF-DETR predictions, 100 annotated images and the contact sheet are in `experiments/rfdetr-nano-cpu/`. These are a frozen experiment snapshot; reruns write to ignored `artifacts/`.
+
+## Optional: reproduce local files
 
 From the repository root after setting up Python:
 
@@ -21,7 +27,7 @@ From the repository root after setting up Python:
 
 Downloads the official annotation ZIP (~241 MiB), extracts the two detection JSON files, and downloads the selected 228 JPEGs individually (~35 MiB combined). No full training image archive is needed. Expect about 750–800 MiB local disk use including the archive and full JSON. Existing downloads are reused; compare hashes with the committed manifests if recovering damaged files.
 
-Source URLs use public HTTP endpoints linked by the official COCO download page. Recorded SHA-256 values fingerprint files retrieved for this project; they are not publisher-signed checksums. See [COCO terms](https://cocodataset.org/#termsofuse) for source data/image terms. Images are not redistributed in Git.
+Source URLs use public HTTP endpoints linked by the official COCO download page. Recorded SHA-256 values fingerprint files retrieved for this project; they are not publisher-signed checksums. See [COCO terms](https://cocodataset.org/#termsofuse) for source data/image terms. The selected images are redistributed here unchanged. COCO images retain their original image-specific licenses; `images[].license`, `licenses` and source URLs are preserved in both subset annotation JSON files. Check the relevant image license before reuse outside this project.
 
 Optional local preview:
 

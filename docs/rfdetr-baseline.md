@@ -67,3 +67,5 @@ PCIe transfers, INT8 accuracy and power require the physical Pi/HAT.
 Primary documentation: [RF-DETR inference](https://rfdetr.roboflow.com/latest/learn/run/detection/),
 [export](https://rfdetr.roboflow.com/latest/exports/advanced/),
 [PyTorch CPU versions](https://pytorch.org/get-started/previous-versions/).
+
+Follow-up on6 December: [RF-DETR ONNX diagnosis and real float split](rfdetr-onnx-and-split.md). The previous raw mismatch is now diagnosed for the third image; task-level AP and split parity have been measured separately. DFC access is still pending.

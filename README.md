@@ -94,3 +94,7 @@ The fixed test/calibration images and labels arrive with `git clone` / `git pull
 ## Raspberry Pi + Hailo-8 hardware run
 
 Hardware is now received and verified. YOLOv8n ran on all 100 fixed images on Pi + Hailo-8: AP@[.50:.95] 44.02%, AP50 60.57%, mean decoded-image processing 12.81 ms. Setup and interpretation: [docs/raspberry-pi.md](docs/raspberry-pi.md). [Prediction preview](experiments/yolov8n-hailo8/predictions-preview.jpg). This vendor-precompiled YOLO run does not establish RF-DETR deployment or a controlled speedup versus laptop RF-DETR.
+
+## RF-DETR ONNX and split progress (6 December)
+
+[Diagnosis and reproduction](docs/rfdetr-onnx-and-split.md): the third-image mismatch is caused by an encoder TopK rank swap. Unmodified native/ONNX AP on100 images differs by only 4.50e-7, although strict raw equality fails on10. A real patch-projection/front + remainder/back split matches full ONNX exactly on100 images (200 checks), with an864KiB float boundary. Calibration inputs are prepared separately. DFC parsing is blocked because the compiler is not installed; no RF-DETR HEF or split NPU execution has been produced. [Reports and ONNX preview](experiments/rfdetr-onnx-validation/).

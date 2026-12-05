@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-05T22:14:36.732110+00:00",
+  "stage": "preflight",
+  "status": "BLOCKED_DFC_NOT_INSTALLED",
+  "os": "Linux",
+  "machine": "x86_64",
+  "python": "3.12.3",
+  "target": "hailo8",
+  "model": "models/rfdetr-patch-split/front.onnx",
+  "limitations": "Parsing does not prove optimization, compilation or hardware correctness.",
+  "onnx_sha256": "7f43557c35a8f44647f1f7b5d9035654600a9ce0075c4755f4ada8cf5690985a",
+  "error": "HailoRT is not the Dataflow Compiler. Obtain DFC 3.x for Hailo-8 from Hailo Developer Zone."
+}

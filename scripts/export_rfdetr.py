@@ -37,6 +37,7 @@ def main():
               'rfdetr': importlib.metadata.version('rfdetr'), 'torch': torch.__version__,
               'stage': 'load', 'status': 'RUNNING', 'device': 'cpu', 'precision': 'float32',
               'export_parameters': {'opset_version': 17, 'batch_size': 1, 'dynamic_batch': False},
+              'comparison_scope': 'Strict ordered raw-output equality. TopK rank changes can fail this check without measurable task-level AP degradation; use diagnose_rfdetr_topk.py and evaluate_rfdetr_onnx.py separately.',
               'limitations': 'CPU float ONNX only; no Hailo compilation or INT8 verification'}
     try:
         print('Loading the same Nano checkpoint for ONNX export...', flush=True)

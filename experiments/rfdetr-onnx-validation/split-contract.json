@@ -1,0 +1,22 @@
+{
+  "front_inputs": [
+    "input"
+  ],
+  "back_outputs": [
+    "dets",
+    "labels"
+  ],
+  "boundary": [
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv_output_0",
+      "dtype": "FLOAT",
+      "shape": [
+        1,
+        384,
+        24,
+        24
+      ]
+    }
+  ],
+  "status": "FLOAT_GRAPH_EXTRACTION_ONLY; neither part has been compiled for Hailo"
+}

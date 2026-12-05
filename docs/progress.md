@@ -45,3 +45,7 @@ Exported the real static 384x384/batch-1 ONNX graph and inventoried 1422 nodes. 
 ## Hardware milestone, 5 December 2026
 
 Received Pi 5 16 GB + AI HAT+ 26 TOPS, connected by SSH, installed official hailo-all stack. Firmware/driver/runtime 4.23.0; HAILO8 detected. Ran vendor-precompiled YOLOv8n v2.16.0 HEF on the same 100-image set: AP 0.44023, AP50 0.60566, mean preprocess+infer API+box conversion 12.80596 ms, batch1, two warmups excluded. Temperature 44.4–45.5 C, throttled=0x0. Full evidence and 100 prediction images in `experiments/yolov8n-hailo8/`; setup guide `raspberry-pi.md`. All 14 local tests pass, including new inverse-letterbox/category checks. No RF-DETR HEF compilation or split Hailo inference yet.
+
+## RF-DETR next stage, 6 December 2026
+
+Identified the third-image TopK ranking discontinuity by capturing both runtimes and replaying common indices in PyTorch; common-index raw outputs pass the original tolerances. Full unmodified-model evaluation100: native AP0.545132138, ONNX AP0.545131688; raw outputs close on90/100. Extracted the real patch Conv front (2nodes) and remainder back (1420nodes); full-versus-split CPU outputs match exactly on100 images, all200 checks, maxabs0.0. Boundary float32[1,384,24,24],884736bytes. Prepared128 normalized disjoint train images for future calibration; not optimized or quantized. DFC preflight in Ubuntu24.04 x86_64/Python3.12 records BLOCKED_DFC_NOT_INSTALLED. No actual parser/HEF compilation was attempted without the SDK. See `rfdetr-onnx-and-split.md`.

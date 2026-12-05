@@ -1,0 +1,17 @@
+{
+  "image_id": 5529,
+  "sample_count": 1,
+  "shape": [
+    1,
+    384,
+    24,
+    24
+  ],
+  "finite": true,
+  "float_max_abs": 1.8532543182373047,
+  "max_abs_error": 0.037314023822546005,
+  "rmse": 0.00901080947369337,
+  "relative_l2_error": 0.042551662772893906,
+  "sqnr_db": 27.421669006347656,
+  "limitations": "Single-image front quantization diagnostic, not full-model float equality. Final detector quality is evaluated separately on100 images."
+}

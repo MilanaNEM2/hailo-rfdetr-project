@@ -1,0 +1,11 @@
+{
+  "file": "hailo_dataflow_compiler-3.34.0-py3-none-linux_x86_64.whl",
+  "sha256": "f539ebb5997149ec68ca443a547196a03d28c624fbb072fdcd22a7d37fad9fb1",
+  "source": "User downloaded from official Hailo Developer Zone",
+  "host": "WSL2 Ubuntu24.04 x86_64 Python3.12.3",
+  "environment": "/opt/hailo-dfc-3.34",
+  "dependency_check": "pip check: No broken requirements found",
+  "host_memory_gib": 6.4,
+  "vendor_minimum_memory_gb": 16,
+  "limitation": "Exploratory small-front experiment below documented RAM minimum; not a fully compliant build host. SDK installer not redistributed."
+}

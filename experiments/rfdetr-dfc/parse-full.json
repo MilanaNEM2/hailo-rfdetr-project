@@ -1,0 +1,15 @@
+{
+  "created_utc": "2026-12-05T22:44:30.956930+00:00",
+  "stage": "parse",
+  "status": "ERROR",
+  "os": "Linux",
+  "machine": "x86_64",
+  "python": "3.12.3",
+  "target": "hailo8",
+  "model": "models/rfdetr-nano-onnx/rfdetr-nano.onnx",
+  "limitations": "Parsing does not prove optimization, compilation or hardware correctness.",
+  "onnx_sha256": "af42c866b8dd541e04a02dee85f1fb97d7b216f7f09ff8877870ab3d272a48a2",
+  "dfc_version": "3.34.0",
+  "error_type": "IndexError",
+  "error": "list index out of range"
+}

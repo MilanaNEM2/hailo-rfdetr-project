@@ -1,0 +1,58 @@
+Traceback (most recent call last):
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/sdk_backend/parser/parser.py", line 235, in translate_onnx_model
+    parsing_results = self._parse_onnx_model_to_hn(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/sdk_backend/parser/parser.py", line 317, in _parse_onnx_model_to_hn
+    return self.parse_model_to_hn(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/sdk_backend/parser/parser.py", line 360, in parse_model_to_hn
+    fuser = HailoNNFuser(converter.convert_model(), net_name, converter.end_node_names)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/model_translator/translator.py", line 92, in convert_model
+    self._create_layers()
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/model_translator/edge_nn_translator.py", line 38, in _create_layers
+    self._update_vertices_info()
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/model_translator/onnx_translator/onnx_translator.py", line 326, in _update_vertices_info
+    node.update_output_format()
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/model_translator/onnx_translator/onnx_graph.py", line 549, in update_output_format
+    self.update_reshape_output_format(input_format)
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/model_translator/onnx_translator/onnx_graph.py", line 389, in update_reshape_output_format
+    last_reshape.output_format = input_format.copy()
+                                 ^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'copy'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/c/Users/milan/Downloads/ias0360-lab-excercises-2026-main/ias0360-lab-excercises-2026-main/hailo-rfdetr-project/scripts/hailo_parse.py", line 50, in main
+    runner.translate_onnx_model(str(path), args.network_name)
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_common/states/states.py", line 16, in wrapped_func
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/runner/client_runner.py", line 1192, in translate_onnx_model
+    parser.translate_onnx_model(
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/sdk_backend/parser/parser.py", line 277, in translate_onnx_model
+    parsing_results = self._parse_onnx_model_to_hn(
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/sdk_backend/parser/parser.py", line 317, in _parse_onnx_model_to_hn
+    return self.parse_model_to_hn(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/sdk_backend/parser/parser.py", line 360, in parse_model_to_hn
+    fuser = HailoNNFuser(converter.convert_model(), net_name, converter.end_node_names)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/model_translator/translator.py", line 92, in convert_model
+    self._create_layers()
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/model_translator/edge_nn_translator.py", line 38, in _create_layers
+    self._update_vertices_info()
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/model_translator/onnx_translator/onnx_translator.py", line 326, in _update_vertices_info
+    node.update_output_format()
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/model_translator/onnx_translator/onnx_graph.py", line 556, in update_output_format
+    or self.is_null_transpose()
+       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/model_translator/onnx_translator/onnx_graph.py", line 6727, in is_null_transpose
+    or self.is_transpose_before_conv3d()
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hailo-dfc-3.34/lib/python3.12/site-packages/hailo_sdk_client/model_translator/onnx_translator/onnx_graph.py", line 7749, in is_transpose_before_conv3d
+    output_format = [self.input_format[i] for i in perm]
+                     ~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range

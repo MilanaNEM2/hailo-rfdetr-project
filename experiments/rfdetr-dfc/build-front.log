@@ -1,0 +1,219 @@
+[info] No GPU chosen and no suitable GPU found, falling back to CPU.
+[warning] Cannot use graphviz, so no visualizations will be created
+[info] Loading model script commands to rfdetr_patch_front from string
+Optimizing the real front with 128 calibration images...
+[info] Found model with 3 input channels, using real RGB images for calibration instead of sampling random data.
+[info] Starting Model Optimization
+[warning] Running model optimization with zero level of optimization is not recommended for production use and might lead to suboptimal accuracy results
+[info] Model received quantization params from the hn
+[info] MatmulDecompose skipped
+[info] Starting Mixed Precision
+[info] Model Optimization Algorithm Mixed Precision is done (completion time is 00:00:00.01)
+[info] LayerNorm Decomposition skipped
+[info] Starting Statistics Collector
+[info] Using dataset with 128 entries for calibration
+Calibration:   0%|          | 0/128 [00:00<?, ?entries/s]Calibration:   1%|          | 1/128 [00:01<02:52,  1.36s/entries]Calibration:   5%|▌         | 7/128 [00:01<00:18,  6.39entries/s]Calibration:  10%|█         | 13/128 [00:01<00:09, 12.77entries/s]Calibration:  16%|█▌        | 20/128 [00:01<00:05, 20.66entries/s]Calibration:  21%|██        | 27/128 [00:01<00:03, 28.36entries/s]Calibration:  26%|██▌       | 33/128 [00:01<00:02, 34.40entries/s]Calibration:  30%|███       | 39/128 [00:01<00:02, 39.71entries/s]Calibration:  35%|███▌      | 45/128 [00:02<00:01, 43.67entries/s]Calibration:  41%|████      | 52/128 [00:02<00:01, 48.33entries/s]Calibration:  45%|████▌     | 58/128 [00:02<00:01, 50.82entries/s]Calibration:  50%|█████     | 64/128 [00:02<00:01, 52.56entries/s]Calibration:  55%|█████▍    | 70/128 [00:02<00:01, 53.64entries/s]Calibration:  59%|█████▉    | 76/128 [00:02<00:00, 54.88entries/s]Calibration:  64%|██████▍   | 82/128 [00:02<00:00, 55.69entries/s]Calibration:  70%|██████▉   | 89/128 [00:02<00:00, 57.04entries/s]Calibration:  75%|███████▌  | 96/128 [00:02<00:00, 58.37entries/s]Calibration:  80%|████████  | 103/128 [00:03<00:00, 58.90entries/s]Calibration:  86%|████████▌ | 110/128 [00:03<00:00, 59.31entries/s]Calibration:  91%|█████████▏| 117/128 [00:03<00:00, 60.09entries/s]Calibration:  97%|█████████▋| 124/128 [00:03<00:00, 60.00entries/s]Calibration: 100%|██████████| 128/128 [00:03<00:00, 60.00entries/s]Calibration: 100%|██████████| 128/128 [00:03<00:00, 36.58entries/s]
+[info] Model Optimization Algorithm Statistics Collector is done (completion time is 00:00:03.54)
+[info] Starting Fix zp_comp Encoding
+[info] Model Optimization Algorithm Fix zp_comp Encoding is done (completion time is 00:00:00.00)
+[info] Matmul Equalization skipped
+[info] Starting MatmulDecomposeFix
+[info] Model Optimization Algorithm MatmulDecomposeFix is done (completion time is 00:00:00.00)
+[info] No shifts available for layer rfdetr_patch_front/conv1/conv_op, using max shift instead. delta=0.3056
+[info] Finetune encoding skipped
+[info] Bias Correction skipped
+[info] Adaround skipped
+[info] Quantization-Aware Fine-Tuning skipped
+[info] Layer Noise Analysis skipped
+[info] The calibration set seems to not be normalized, because the values range is [(-2.117904, 2.2489083), (-2.0357141, 2.4285715), (-1.8044444, 2.64)].
+Since the neural core works in 8-bit (between 0 to 255), a quantization will occur on the CPU of the runtime platform.
+Add a normalization layer to the model to offload the normalization to the neural core.
+Refer to the user guide Hailo Dataflow Compiler user guide / Model Optimization / Optimization Related Model Script Commands / model_modification_commands / normalization for details.
+[info] Model Optimization is done
+[info] Saved HAR to: /mnt/c/Users/milan/Downloads/ias0360-lab-excercises-2026-main/ias0360-lab-excercises-2026-main/hailo-rfdetr-project/artifacts/dfc-build-front/front-quantized.har
+Compiling the quantized front for HAILO8...
+[info] To achieve optimal performance, set the compiler_optimization_level to "max" by adding performance_param(compiler_optimization_level=max) to the model script. Note that this may increase compilation time.
+[info] Loading network parameters
+[info] Starting Hailo allocation and compilation flow
+[info] Building optimization options for network layers...
+[info] Successfully built optimization options - 0s 69ms
+[info] Trying to compile the network in a single context
+[info] Using Single-context flow
+[info] Resources optimization params: max_control_utilization=75%, max_compute_utilization=75%, max_compute_16bit_utilization=75%, max_memory_utilization (weights)=75%, max_input_aligner_utilization=75%, max_apu_utilization=75%
+[info] Validating layers feasibility
+[info] output_layer1: Pass
+[info] input_layer1: Pass
+[info] space_to_depth1: Pass
+[info] auto_reshape_from_conv1_dc_to_output_layer1: Pass
+[info] conv1_d0: Pass
+[info] sh_from_space_to_depth1_to_conv1_d0-3_2: Pass
+[info] conv1_d5: Pass
+[info] conv1_d2: Pass
+[info] conv1_d4: Pass
+[info] conv1_d1: Pass
+[info] conv1_dc: Pass
+[info] concat_f_from_conv1_d0-3_to_conv1_dc: Pass
+[info] conv1_d3: Pass
+[info] Layers feasibility validated successfully
+[info] Running resources allocation (mapping) flow, time per context: 59m 59s
+
+
+[info] Context:0/0 Iteration 0: Mapping prepost...          
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1                                                                                                  
+ worker2                                                                                                  
+ worker3                                                                                                  
+
+  00:00
+[info] Context:0/0 Iteration 0: Trying parallel splits...   
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0                                                                                                  
+ worker1                                                                                                  
+ worker2                                                                                                  
+ worker3                                                                                                  
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1                                                                                                  
+ worker2                                                                                                  
+ worker3                                                                                                  
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1                                                                                                  
+ worker2                                                                                                  
+ worker3                                                                                                  
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1                                                                                                  
+ worker2                                                                                                  
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1                                                                                                  
+ worker2                                                                                                  
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1                                                                                                  
+ worker2                                                                                                  
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1                                                                                                  
+ worker2                                                                                                  
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1                                                                                                  
+ worker2                                                                                                  
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1                                                                                                  
+ worker2                                                                                                  
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:01
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1                                                                                                  
+ worker2  V          *          *          *          *          *          *          *          V       
+ worker3  *          *          *          *          *          *          *          *          V       
+
+  00:03
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  *          *          *          *          *          *          *          *          V       
+ worker1                                                                                                  
+ worker2  V          *          *          *          *          *          *          *          V       
+ worker3  V          *          *          *          *          *          *          *          V       
+
+  00:03
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  V          *          *          *          *          *          *          *          V       
+ worker1                                                                                                  
+ worker2  V          *          *          *          *          *          *          *          V       
+ worker3  V          *          *          *          *          *          *          *          V       
+
+  00:04
+[info] Context:0/0 Iteration 4: Trying parallel mapping...  
+          cluster_0  cluster_1  cluster_2  cluster_3  cluster_4  cluster_5  cluster_6  cluster_7  prepost 
+ worker0  V          *          *          *          *          *          *          *          V       
+ worker1  V          *          *          *          *          *          *          *          V       
+ worker2  V          *          *          *          *          *          *          *          V       
+ worker3  V          *          *          *          *          *          *          *          V       
+
+  00:04
+
+[info] Iterations: 4
+Reverts on cluster mapping: 0
+Reverts on inter-cluster connectivity: 0
+Reverts on pre-mapping validation: 0
+Reverts on split failed: 0
+[info] +-----------+---------------------+---------------------+--------------------+
+[info] | Cluster   | Control Utilization | Compute Utilization | Memory Utilization |
+[info] +-----------+---------------------+---------------------+--------------------+
+[info] | cluster_0 | 62.5%               | 81.3%               | 20.3%              |
+[info] +-----------+---------------------+---------------------+--------------------+
+[info] | Total     | 7.8%                | 10.2%               | 2.5%               |
+[info] +-----------+---------------------+---------------------+--------------------+
+[info] Successful Mapping (allocation time: 5s)
+[info] Compiling kernels of rfdetr_patch_front_context_0...
+[info] Bandwidth of model inputs: 3.375 Mbps, outputs: 1.6875 Mbps (for a single frame)
+[info] Bandwidth of DDR buffers: 0.0 Mbps (for a single frame)
+[info] Bandwidth of inter context tensors: 0.0 Mbps (for a single frame)
+[info] Building HEF...
+[info] Successful Compilation (compilation time: 0s)
+{
+  "created_utc": "2026-12-05T22:46:49.673024+00:00",
+  "stage": "compile_complete",
+  "status": "COMPILED_NOT_HARDWARE_VALIDATED",
+  "target": "hailo8",
+  "host": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "limitations": "Compiled front only. Hardware load and full detector accuracy still require separate validation.",
+  "dfc_version": "3.34.0",
+  "parsed_har_sha256": "e14c3fb0260f566ccd09306812146fb6d1c2d22d90cc3ba1baa33f740713c058",
+  "calibration_sha256": "7bbf7967cf49c0ef6fd5f5fe06661cb425afede6d9f950726f1fd81bcb6da7d9",
+  "parsed_input_shapes": [
+    [
+      [
+        -1,
+        384,
+        384,
+        3
+      ]
+    ]
+  ],
+  "optimization_policy": "CPU level0, compression0; vendor defaults otherwise; no extra normalization",
+  "calibration_samples_requested": 128,
+  "quantized_har_sha256": "0f2fe57aaaf875b492cac16f4dc8ce957f43f496f5605894866ab4f3f89c91a0",
+  "hef_sha256": "30afd1ef7126a97866204d9773944489236628ce46effb22a2b1f23936426c21",
+  "hef_bytes": 408484,
+  "elapsed_seconds": 25.211581758999998
+}

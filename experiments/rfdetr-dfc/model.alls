@@ -1,0 +1,2 @@
+model_optimization_flavor(optimization_level=0, compression_level=0)
+model_optimization_config(calibration, calibset_size=128, batch_size=1)

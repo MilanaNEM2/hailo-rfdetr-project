@@ -1,0 +1,179 @@
+{
+  "name": "rfdetr_patch_front",
+  "net_params": {
+    "version": "1.0",
+    "stage": "HN",
+    "clusters_placement": [
+      []
+    ],
+    "clusters_to_skip": [],
+    "output_layers_order": [
+      "rfdetr_patch_front/conv1"
+    ],
+    "is_transformer": false,
+    "transposed_net": false,
+    "net_scopes": [
+      "rfdetr_patch_front"
+    ],
+    "lora_adapters": []
+  },
+  "layers": {
+    "rfdetr_patch_front/input_layer1": {
+      "type": "input_layer",
+      "input": [],
+      "output": [
+        "rfdetr_patch_front/space_to_depth1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          384,
+          384,
+          3
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          384,
+          384,
+          3
+        ]
+      ],
+      "original_names": [
+        "input",
+        "/backbone/backbone.0/encoder/encoder/embeddings/Cast"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "transposed": false,
+      "engine": "nn_core",
+      "io_type": "standard"
+    },
+    "rfdetr_patch_front/space_to_depth1": {
+      "type": "space_to_depth",
+      "input": [
+        "rfdetr_patch_front/input_layer1"
+      ],
+      "output": [
+        "rfdetr_patch_front/conv1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          384,
+          384,
+          3
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          24,
+          24,
+          768
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "block_sizes": [
+          16,
+          16
+        ],
+        "space_to_depth_type": "serial"
+      }
+    },
+    "rfdetr_patch_front/conv1": {
+      "type": "conv",
+      "input": [
+        "rfdetr_patch_front/space_to_depth1"
+      ],
+      "output": [
+        "rfdetr_patch_front/output_layer1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          24,
+          24,
+          768
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          24,
+          24,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "kernel_shape": [
+          1,
+          1,
+          768,
+          384
+        ],
+        "strides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "padding": "VALID",
+        "groups": 1,
+        "layer_disparity": 1,
+        "input_disparity": 1,
+        "batch_norm": false,
+        "elementwise_add": false,
+        "activation": "linear"
+      }
+    },
+    "rfdetr_patch_front/output_layer1": {
+      "type": "output_layer",
+      "input": [
+        "rfdetr_patch_front/conv1"
+      ],
+      "output": [],
+      "input_shapes": [
+        [
+          -1,
+          24,
+          24,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          24,
+          24,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv_output_0"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "transposed": false,
+      "engine": "nn_core",
+      "io_type": "standard"
+    }
+  }
+}

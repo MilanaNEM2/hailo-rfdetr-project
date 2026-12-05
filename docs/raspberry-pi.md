@@ -126,3 +126,5 @@ these tested runs. Do not blindly downgrade the system NumPy; preserve this
 environment until a separately isolated replacement has passed the same checks.
 
 Follow-up on6 December: [RF-DETR ONNX diagnosis and real float split](rfdetr-onnx-and-split.md). The previous raw mismatch is now diagnosed for the third image; task-level AP and split parity have been measured separately. DFC access is still pending.
+
+Follow-up: DFC has now been obtained and a real Hailo/CPU prototype tested. See [DFC and hardware results](dfc-and-hybrid.md); earlier compiler-access blockers describe the previous stage.

@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-05T22:42:19.853562+00:00",
+  "stage": "parse_complete",
+  "status": "PARSED_NOT_COMPILED",
+  "os": "Linux",
+  "machine": "x86_64",
+  "python": "3.12.3",
+  "target": "hailo8",
+  "model": "models/rfdetr-patch-split/front.onnx",
+  "limitations": "Parsing does not prove optimization, compilation or hardware correctness.",
+  "onnx_sha256": "7f43557c35a8f44647f1f7b5d9035654600a9ce0075c4755f4ada8cf5690985a",
+  "dfc_version": "3.34.0"
+}

@@ -29,7 +29,7 @@ The team created https://github.com/MilanaNEM2/hailo-rfdetr-project. Clone/setup
 
 - Read the current shared SOTA presentation and recorded its actual week-start columns in `docs/readiness-plan.md`.
 - Downloaded official COCO detection annotations and 228 selected JPEGs: 100 evaluation images, 128 calibration images, no overlapping IDs.
-- Evaluation100: 719 object annotations across 70 categories. Calibration128: 835 annotations across 74 categories. A 20-image smoke list is included in evaluation100.
+- Evaluation 100: 719 object annotations across 70 categories. Calibration128: 835 annotations across 74 categories. A 20-image smoke list is included in evaluation 100.
 - Saved shared CSV/JSON lists with IDs, paths, source URLs, categories, dimensions and SHA-256 hashes. Local ground-truth subset JSON is ready for a future evaluator.
 - Decoded and verified all 228 JPEGs and compared their sizes with annotation metadata. Rendered previews with official ground-truth rectangles.
 - Added download/preview scripts and three tests for selection/subset correctness. All **11 tests passed** after the dataset changes.
@@ -48,4 +48,8 @@ Received Pi 5 16 GB + AI HAT+ 26 TOPS, connected by SSH, installed official hail
 
 ## RF-DETR next stage, 6 December 2026
 
-Identified the third-image TopK ranking discontinuity by capturing both runtimes and replaying common indices in PyTorch; common-index raw outputs pass the original tolerances. Full unmodified-model evaluation100: native AP0.545132138, ONNX AP0.545131688; raw outputs close on90/100. Extracted the real patch Conv front (2nodes) and remainder back (1420nodes); full-versus-split CPU outputs match exactly on100 images, all200 checks, maxabs0.0. Boundary float32[1,384,24,24],884736bytes. Prepared128 normalized disjoint train images for future calibration; not optimized or quantized. DFC preflight in Ubuntu24.04 x86_64/Python3.12 records BLOCKED_DFC_NOT_INSTALLED. No actual parser/HEF compilation was attempted without the SDK. See `rfdetr-onnx-and-split.md`.
+Identified the third-image TopK ranking discontinuity by capturing both runtimes and replaying common indices in PyTorch; common-index raw outputs pass the original tolerances. Full unmodified-model evaluation 100: native AP0.545132138, ONNX AP0.545131688; raw outputs close on90/100. Extracted the real patch Conv front (2nodes) and remainder back (1420nodes); full-versus-split CPU outputs match exactly on 100 images, all200 checks, maxabs0.0. Boundary float32[1,384,24,24],884736bytes. Prepared128 normalized disjoint train images for future calibration; not optimized or quantized. DFC preflight in Ubuntu 24.04 x86_64/Python 3.12 records BLOCKED_DFC_NOT_INSTALLED. No actual parser/HEF compilation was attempted without the SDK. See `rfdetr-onnx-and-split.md`.
+
+## Real compilation and hybrid deployment, 6 December 2026
+
+Installed user-downloaded DFC 3.34 in isolated WSL Ubuntu/Python 3.12; pip check passes. Full ONNX parser fails in transpose-format handling (IndexError). Patch front parses, calibrates with explicitly128 entries and compiles. Final HEF 408484bytes, SHA30afd1ef7126a97866204d9773944489236628ce46effb22a2b1f23936426c21, executes on Pi/HailoRT 4.23. Same-device evaluation 100: CPU AP0.545152025, hybrid AP0.546581348; mean model+decode396.7408/407.3557ms. The prototype works but is 2.68% slower; only a small patch projection is accelerated. Single-image feature quantization and all 100 task outputs saved. No full NPU RF-DETR, optimal partition, randomized timing or power claim. All 17 tests pass. See `dfc-and-hybrid.md`. Earlier blockers below/above are historical.

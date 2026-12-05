@@ -1,0 +1,59 @@
+{
+  "status": "COMPLETE",
+  "created_utc": "2026-12-05T22:54:43.672918+00:00",
+  "image_count": 100,
+  "metrics": {
+    "cpu": {
+      "ap50_95": 0.5451520245352679,
+      "ap50": 0.7250702933229657,
+      "ap75": 0.5904980497361944
+    },
+    "hybrid": {
+      "ap50_95": 0.5465813483511156,
+      "ap50": 0.7244760651048276,
+      "ap75": 0.5833505513410482
+    }
+  },
+  "timing_ms": {
+    "cpu_model_ms": {
+      "mean": 387.3281240499546,
+      "median": 386.9816579997405,
+      "p95": 392.7018640502183
+    },
+    "cpu_with_decode_ms": {
+      "mean": 396.7408159199794,
+      "median": 396.3743884999076,
+      "p95": 402.23152660028063
+    },
+    "hybrid_model_ms": {
+      "mean": 397.8488490500194,
+      "median": 395.9508754999206,
+      "p95": 401.2081787999932
+    },
+    "hybrid_with_decode_ms": {
+      "mean": 407.35565470999063,
+      "median": 405.4068759999154,
+      "p95": 411.3810587496346
+    }
+  },
+  "hef_sha256": "30afd1ef7126a97866204d9773944489236628ce46effb22a2b1f23936426c21",
+  "full_onnx_sha256": "af42c866b8dd541e04a02dee85f1fb97d7b216f7f09ff8877870ab3d272a48a2",
+  "back_onnx_sha256": "6bc2b2e93b48646fb4368ec03d066f9a6d2110a3740250fa61ff1eeca19ad748",
+  "evaluation_tensors_sha256": "c9a940cee61e6f2c446cd45109d2be63e2cdc04cb7e19f5ca65ebd40ff216043",
+  "hailort": "4.23.0",
+  "onnxruntime": "1.32.0",
+  "threads": 4,
+  "batch_size": 1,
+  "warmup_excluded": 2,
+  "boundary": "HEF NHWC float-dequantized -> transpose -> ONNX back NCHW float32",
+  "telemetry_before": {
+    "measure_temp": "temp=43.9'C",
+    "get_throttled": "throttled=0x0"
+  },
+  "telemetry_after": {
+    "measure_temp": "temp=60.4'C",
+    "get_throttled": "throttled=0x0"
+  },
+  "timing_scope": "Already preprocessed tensor through model and NumPy box decoding. Excludes JPEG decoding, resize/normalization, disk IO, rendering/loading. Hybrid includes host quantization, HailoRT/PCIe, boundary transpose and CPU back.",
+  "limitations": "Conservative patch-projection split, not full RF-DETR on NPU. Small development set; no power measurement. CPU always precedes hybrid per image; exploratory timing, not randomized benchmark."
+}

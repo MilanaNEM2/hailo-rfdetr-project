@@ -119,3 +119,5 @@ Sources: [RF-DETR export documentation](https://rfdetr.roboflow.com/latest/expor
 [official Hailo compatibility notice](https://github.com/hailo-ai/hailo_model_zoo),
 and the locally installed RF-DETR1.12.1 transformer/export source inspected for
 the TopK diagnostic. Numeric conclusions above are our own measured results.
+
+Follow-up: DFC has now been obtained and a real Hailo/CPU prototype tested. See [DFC and hardware results](dfc-and-hybrid.md); earlier compiler-access blockers describe the previous stage.

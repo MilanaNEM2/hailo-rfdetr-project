@@ -2,6 +2,9 @@
 .venv-rfdetr/
 .venv-hailo/
 hailort.log
+hailo_sdk*.log
+acceleras.log
+allocator.log
 __pycache__/
 *.py[cod]
 *.egg-info/

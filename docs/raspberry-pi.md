@@ -113,3 +113,14 @@ should use another `--output-dir` and leave this shared snapshot unchanged.
 Primary references: [Raspberry Pi AI setup](https://www.raspberrypi.com/documentation/computers/ai.html),
 [official Hailo applications](https://github.com/hailo-ai/hailo-apps),
 [Hailo Model Zoo](https://github.com/hailo-ai/hailo_model_zoo/tree/v2.16).
+
+## Distribution dependency metadata caveat
+
+`pip check` in this `--system-site-packages` environment is not clean: the
+APT-provided hailort 4.23.0 metadata declares NumPy<2 and contextlib2/future,
+while Raspberry Pi OS supplies NumPy 2.2.4 and omits those two Python packages.
+It also reports unrelated APT tooling/type-stub dependencies. Real 100-image
+inference and the post-reboot smoke test succeeded with the recorded environment.
+We have not resolved the metadata discrepancy or claimed compatibility beyond
+these tested runs. Do not blindly downgrade the system NumPy; preserve this
+environment until a separately isolated replacement has passed the same checks.

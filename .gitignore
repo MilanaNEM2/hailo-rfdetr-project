@@ -1,5 +1,7 @@
 .venv/
 .venv-rfdetr/
+.venv-hailo/
+hailort.log
 __pycache__/
 *.py[cod]
 *.egg-info/

@@ -1,0 +1,289 @@
+loading annotations into memory...
+Done (t=0.01s)
+creating index...
+index created!
+1/100 COCO 5529: 10.25 ms
+2/100 COCO 21167: 10.72 ms
+3/100 COCO 22705: 11.17 ms
+4/100 COCO 25228: 9.59 ms
+5/100 COCO 27620: 11.72 ms
+6/100 COCO 27768: 17.56 ms
+7/100 COCO 39405: 21.56 ms
+8/100 COCO 41990: 12.14 ms
+9/100 COCO 51738: 14.00 ms
+10/100 COCO 61418: 16.23 ms
+11/100 COCO 64898: 9.80 ms
+12/100 COCO 66771: 12.46 ms
+13/100 COCO 75612: 15.29 ms
+14/100 COCO 76731: 10.33 ms
+15/100 COCO 83531: 17.70 ms
+16/100 COCO 88848: 12.30 ms
+17/100 COCO 89648: 20.55 ms
+18/100 COCO 92177: 10.45 ms
+19/100 COCO 97278: 9.70 ms
+20/100 COCO 98392: 12.10 ms
+21/100 COCO 98520: 10.01 ms
+22/100 COCO 107554: 10.42 ms
+23/100 COCO 121673: 12.96 ms
+24/100 COCO 134322: 14.93 ms
+25/100 COCO 137727: 14.24 ms
+26/100 COCO 150649: 15.11 ms
+27/100 COCO 154000: 9.65 ms
+28/100 COCO 156372: 16.34 ms
+29/100 COCO 157138: 13.83 ms
+30/100 COCO 163562: 12.45 ms
+31/100 COCO 181666: 21.39 ms
+32/100 COCO 186632: 13.56 ms
+33/100 COCO 195754: 10.89 ms
+34/100 COCO 197388: 11.50 ms
+35/100 COCO 199236: 12.59 ms
+36/100 COCO 201775: 13.15 ms
+37/100 COCO 205647: 9.17 ms
+38/100 COCO 206411: 9.48 ms
+39/100 COCO 207306: 14.80 ms
+40/100 COCO 210299: 9.42 ms
+41/100 COCO 214205: 9.14 ms
+42/100 COCO 215259: 15.41 ms
+43/100 COCO 219440: 9.83 ms
+44/100 COCO 219578: 9.75 ms
+45/100 COCO 230008: 9.57 ms
+46/100 COCO 230166: 11.85 ms
+47/100 COCO 231549: 10.64 ms
+48/100 COCO 249180: 12.09 ms
+49/100 COCO 249643: 9.81 ms
+50/100 COCO 252294: 15.82 ms
+51/100 COCO 252776: 10.65 ms
+52/100 COCO 255718: 9.92 ms
+53/100 COCO 260657: 11.96 ms
+54/100 COCO 262938: 10.91 ms
+55/100 COCO 263068: 12.85 ms
+56/100 COCO 263299: 12.97 ms
+57/100 COCO 274272: 12.17 ms
+58/100 COCO 278749: 18.76 ms
+59/100 COCO 297085: 19.57 ms
+60/100 COCO 297578: 15.30 ms
+61/100 COCO 307145: 15.25 ms
+62/100 COCO 319617: 13.04 ms
+63/100 COCO 322895: 10.79 ms
+64/100 COCO 326128: 11.11 ms
+65/100 COCO 337055: 10.09 ms
+66/100 COCO 341681: 9.33 ms
+67/100 COCO 343803: 9.24 ms
+68/100 COCO 346638: 10.86 ms
+69/100 COCO 350833: 9.50 ms
+70/100 COCO 358427: 10.63 ms
+71/100 COCO 359833: 15.37 ms
+72/100 COCO 360137: 11.29 ms
+73/100 COCO 360325: 12.64 ms
+74/100 COCO 374551: 11.97 ms
+75/100 COCO 378453: 15.82 ms
+76/100 COCO 397681: 38.65 ms
+77/100 COCO 400573: 10.67 ms
+78/100 COCO 401250: 9.19 ms
+79/100 COCO 426372: 10.26 ms
+80/100 COCO 430875: 13.44 ms
+81/100 COCO 436883: 11.69 ms
+82/100 COCO 437351: 13.99 ms
+83/100 COCO 439994: 18.07 ms
+84/100 COCO 473118: 13.37 ms
+85/100 COCO 477805: 10.08 ms
+86/100 COCO 507042: 10.10 ms
+87/100 COCO 508730: 10.21 ms
+88/100 COCO 517056: 15.21 ms
+89/100 COCO 517687: 9.12 ms
+90/100 COCO 523957: 11.91 ms
+91/100 COCO 529528: 14.34 ms
+92/100 COCO 533145: 13.88 ms
+93/100 COCO 533206: 10.88 ms
+94/100 COCO 540414: 23.56 ms
+95/100 COCO 550714: 10.22 ms
+96/100 COCO 562243: 9.50 ms
+97/100 COCO 563470: 10.66 ms
+98/100 COCO 573258: 11.08 ms
+99/100 COCO 575243: 12.44 ms
+100/100 COCO 580418: 10.65 ms
+Loading and preparing results...
+DONE (t=0.04s)
+creating index...
+index created!
+Running per image evaluation...
+Evaluate annotation type *bbox*
+DONE (t=0.92s).
+Accumulating evaluation results...
+DONE (t=0.50s).
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.440
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.606
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.474
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.272
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.468
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.645
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.370
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.583
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.623
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.425
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.629
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.770
+{
+  "status": "COMPLETE",
+  "created_utc": "2026-12-05T21:48:15.816152+00:00",
+  "model": "YOLOv8n",
+  "hef": "models/yolov8n-hailo8-v2.16.0.hef",
+  "hef_sha256": "e893b0f9dcae366fe1bc9ebce25e32ad889acf2bc58cfe1f73a572f78f7ec055",
+  "hef_source": "Hailo Model Zoo Compiled/v2.16.0/hailo8/yolov8n.hef",
+  "hailort": "4.23.0",
+  "python": "3.13.5",
+  "architecture": "aarch64",
+  "input_shape": [
+    1,
+    640,
+    640,
+    3
+  ],
+  "input_format": "RGB NHWC uint8 0..255",
+  "preprocess": "centered letterbox; Pillow bilinear; padding114; exact rounded resize geometry",
+  "batch_size": 1,
+  "warmup_excluded": 2,
+  "nms_score_threshold": 0.001,
+  "nms_iou_threshold": 0.7,
+  "nms_max_per_class": 100,
+  "visual_threshold": 0.4,
+  "manifest_sha256": "9c3fb19766efd417d645525eb0d3bd2f9d8fd7c21acce06637410c234af3a89d",
+  "image_count": 100,
+  "image_ids": [
+    5529,
+    21167,
+    22705,
+    25228,
+    27620,
+    27768,
+    39405,
+    41990,
+    51738,
+    61418,
+    64898,
+    66771,
+    75612,
+    76731,
+    83531,
+    88848,
+    89648,
+    92177,
+    97278,
+    98392,
+    98520,
+    107554,
+    121673,
+    134322,
+    137727,
+    150649,
+    154000,
+    156372,
+    157138,
+    163562,
+    181666,
+    186632,
+    195754,
+    197388,
+    199236,
+    201775,
+    205647,
+    206411,
+    207306,
+    210299,
+    214205,
+    215259,
+    219440,
+    219578,
+    230008,
+    230166,
+    231549,
+    249180,
+    249643,
+    252294,
+    252776,
+    255718,
+    260657,
+    262938,
+    263068,
+    263299,
+    274272,
+    278749,
+    297085,
+    297578,
+    307145,
+    319617,
+    322895,
+    326128,
+    337055,
+    341681,
+    343803,
+    346638,
+    350833,
+    358427,
+    359833,
+    360137,
+    360325,
+    374551,
+    378453,
+    397681,
+    400573,
+    401250,
+    426372,
+    430875,
+    436883,
+    437351,
+    439994,
+    473118,
+    477805,
+    507042,
+    508730,
+    517056,
+    517687,
+    523957,
+    529528,
+    533145,
+    533206,
+    540414,
+    550714,
+    562243,
+    563470,
+    573258,
+    575243,
+    580418
+  ],
+  "coco_bbox_ap_50_95": 0.4402318946976689,
+  "coco_bbox_ap50": 0.6056591551466105,
+  "coco_bbox_ap75": 0.4743422608332719,
+  "timing_ms": {
+    "preprocess_ms": {
+      "mean": 2.9875662999984343,
+      "median": 2.105785499963986,
+      "p95": 5.900904000060336
+    },
+    "infer_api_ms": {
+      "mean": 7.548026860002892,
+      "median": 7.200277499975982,
+      "p95": 9.531963249958153
+    },
+    "decode_ms": {
+      "mean": 2.2703683799988994,
+      "median": 1.446023500022875,
+      "p95": 6.360894999988883
+    },
+    "total_ms": {
+      "mean": 12.805961540000226,
+      "median": 11.879007499999261,
+      "p95": 19.61797330005197
+    }
+  },
+  "telemetry_before": {
+    "measure_temp": "temp=44.4'C",
+    "get_throttled": "throttled=0x0"
+  },
+  "telemetry_after": {
+    "measure_temp": "temp=45.5'C",
+    "get_throttled": "throttled=0x0"
+  },
+  "timing_scope": "Decoded RGB image through letterbox, Hailo infer API and box conversion; excludes disk IO/drawing/loading. infer_api includes PCIe, HailoRT and NMS, not pure NPU time.",
+  "limitations": "100-image development subset; vendor-precompiled YOLO, not our compilation or RF-DETR. Not a controlled speedup comparison with another model/device. Power not measured."
+}

@@ -1,0 +1,12 @@
+{
+  "date_local": "2026-12-05",
+  "observed_via": "SSH on hailopi.local after sudo reboot",
+  "device_architecture": "HAILO8",
+  "firmware": "4.23.0",
+  "throttled": "0x0",
+  "temperature_before_smoke_c": 46.1,
+  "smoke_images": 1,
+  "smoke_status": "COMPLETE",
+  "mean_decoded_image_total_ms": 10.393518000000768,
+  "limitations": "Post-reboot health check only, not a second benchmark"
+}

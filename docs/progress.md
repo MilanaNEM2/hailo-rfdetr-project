@@ -41,3 +41,7 @@ This is prepared evaluation content, not inference output. No real RF-DETR expor
 Installed an isolated CPU environment and ran pretrained RF-DETR Nano on all 100 evaluation images. AP@[.50:.95] = 0.54513, AP50 = 0.72507; mean CPU predict time = 361.69 ms. Saved predictions, annotated images and machine-readable timing records. No training was needed.
 
 Exported the real static 384x384/batch-1 ONNX graph and inventoried 1422 nodes. Strict raw-output checks passed on two images but failed on a third; query reassignment did not fully eliminate the difference. This issue remains open, and no Hailo support claim follows from the export. See `rfdetr-baseline.md` and `experiments/rfdetr-nano-cpu/`. Earlier sections describe historical milestones.
+
+## Hardware milestone, 5 December 2026
+
+Received Pi 5 16 GB + AI HAT+ 26 TOPS, connected by SSH, installed official hailo-all stack. Firmware/driver/runtime 4.23.0; HAILO8 detected. Ran vendor-precompiled YOLOv8n v2.16.0 HEF on the same 100-image set: AP 0.44023, AP50 0.60566, mean preprocess+infer API+box conversion 12.80596 ms, batch1, two warmups excluded. Temperature 44.4–45.5 C, throttled=0x0. Full evidence and 100 prediction images in `experiments/yolov8n-hailo8/`; setup guide `raspberry-pi.md`. All 14 local tests pass, including new inverse-letterbox/category checks. No RF-DETR HEF compilation or split Hailo inference yet.

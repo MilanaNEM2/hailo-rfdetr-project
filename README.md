@@ -90,3 +90,7 @@ The fixed 228-image COCO starter set and recorded baseline predictions are inclu
 RF-DETR Nano has now processed the fixed 100-image COCO set. Setup, recorded metrics and export limitations: [docs/rfdetr-baseline.md](docs/rfdetr-baseline.md). In VS Code, use **Terminal > Run Task > Run RF-DETR Nano (20 images)** to repeat a small run after installing its separate environment.
 
 The fixed test/calibration images and labels arrive with `git clone` / `git pull --ff-only`. View the [recorded prediction contact sheet](experiments/rfdetr-nano-cpu/predictions-preview.jpg), [all annotated images](experiments/rfdetr-nano-cpu/annotated/) and [dataset guide](datasets/coco2017/README.md). Treat these as a shared frozen snapshot; save new runs to `artifacts/` and submit code changes through feature branches.
+
+## Raspberry Pi + Hailo-8 hardware run
+
+Hardware is now received and verified. YOLOv8n ran on all 100 fixed images on Pi + Hailo-8: AP@[.50:.95] 44.02%, AP50 60.57%, mean decoded-image processing 12.81 ms. Setup and interpretation: [docs/raspberry-pi.md](docs/raspberry-pi.md). [Prediction preview](experiments/yolov8n-hailo8/predictions-preview.jpg). This vendor-precompiled YOLO run does not establish RF-DETR deployment or a controlled speedup versus laptop RF-DETR.

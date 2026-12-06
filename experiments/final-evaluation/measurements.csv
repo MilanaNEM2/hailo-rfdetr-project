@@ -1,0 +1,3 @@
+mode,images,map50_95_percent,map50_percent,mean_model_decode_ms,median_model_decode_ms,p95_model_decode_ms,power_w,energy_j_per_image
+CPU float ONNX,200,53.65613713407485,70.82517269794569,403.8872511250031,401.69373499998073,417.34254884989923,not measured,not measured
+CPU + Hailo MLP0 + MLP1,200,52.982971869878504,69.8977952415461,384.3270006400064,383.0641520003155,391.7697959497218,not measured,not measured

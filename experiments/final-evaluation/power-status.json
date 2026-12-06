@@ -1,0 +1,7 @@
+{
+  "status": "NOT_MEASURED_MISSING_EXTERNAL_METER",
+  "required_by_topic": true,
+  "user_confirmed_meter_unavailable": true,
+  "scope_required": "Whole Raspberry Pi plus Hailo, same supply, CPU and hybrid modes",
+  "prohibition": "Do not substitute nominal TDP or infer energy savings from latency."
+}

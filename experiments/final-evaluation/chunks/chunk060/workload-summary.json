@@ -1,0 +1,302 @@
+{
+  "status": "COMPLETE",
+  "image_count": 10,
+  "start": 60,
+  "image_ids": [
+    164602,
+    168593,
+    177893,
+    179141,
+    183716,
+    186637,
+    187362,
+    187513,
+    189820,
+    190307
+  ],
+  "repeats": 1,
+  "mean_ms": {
+    "original": {
+      "model_ms": 394.6300433000033,
+      "total_ms": 403.9713386000585
+    },
+    "dual": {
+      "model_ms": 375.28225420001036,
+      "total_ms": 384.59568799994486,
+      "cpu_pre_ms": 18.024118100083797,
+      "first_npu_ms": 5.894900900011635,
+      "cpu_bridge_ms": 10.104434199956813,
+      "second_npu_ms": 6.003250599951571,
+      "cpu_back_ms": 335.2244672000779
+    }
+  },
+  "metrics": {},
+  "manifest_sha256": "01cfdb9c093b05cd7c503d58a5de9b6e1cc39943cd1c9768706442484a7d0a68",
+  "comparisons": {
+    "original": {
+      "dual_minus_baseline_ms": -19.37565060011366,
+      "image_cluster_bootstrap_95ci_ms": [
+        -24.190738700190195,
+        -15.016429500064987
+      ]
+    }
+  },
+  "raw_rows": [
+    {
+      "repeat": 0,
+      "index": 0,
+      "image_id": 164602,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 390.1517799999965,
+      "total_ms": 399.57644900005107
+    },
+    {
+      "repeat": 0,
+      "index": 0,
+      "image_id": 164602,
+      "position": 1,
+      "mode": "dual",
+      "model_ms": 375.5976769998597,
+      "total_ms": 384.92979100010416,
+      "cpu_pre_ms": 14.690361999782908,
+      "first_npu_ms": 5.882929000108561,
+      "cpu_bridge_ms": 10.070925000036368,
+      "second_npu_ms": 6.019577000188292,
+      "cpu_back_ms": 338.90143899998293
+    },
+    {
+      "repeat": 0,
+      "index": 1,
+      "image_id": 168593,
+      "position": 0,
+      "mode": "dual",
+      "model_ms": 371.1318680002478,
+      "total_ms": 380.364537999867,
+      "cpu_pre_ms": 14.659547000064777,
+      "first_npu_ms": 5.879837000065891,
+      "cpu_bridge_ms": 10.05516599980183,
+      "second_npu_ms": 5.99954000017533,
+      "cpu_back_ms": 334.5078709999143
+    },
+    {
+      "repeat": 0,
+      "index": 1,
+      "image_id": 168593,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 391.48164200014435,
+      "total_ms": 400.97905199991146
+    },
+    {
+      "repeat": 0,
+      "index": 2,
+      "image_id": 177893,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 390.55414699987523,
+      "total_ms": 399.8758170000656
+    },
+    {
+      "repeat": 0,
+      "index": 2,
+      "image_id": 177893,
+      "position": 1,
+      "mode": "dual",
+      "model_ms": 370.6581300002654,
+      "total_ms": 379.9345960001119,
+      "cpu_pre_ms": 14.618955000059941,
+      "first_npu_ms": 5.894929000078264,
+      "cpu_bridge_ms": 10.067813999739883,
+      "second_npu_ms": 5.991596000058053,
+      "cpu_back_ms": 334.0532809997967
+    },
+    {
+      "repeat": 0,
+      "index": 3,
+      "image_id": 179141,
+      "position": 0,
+      "mode": "dual",
+      "model_ms": 372.74415499996394,
+      "total_ms": 382.1771200000512,
+      "cpu_pre_ms": 14.895638000325562,
+      "first_npu_ms": 5.889391999971849,
+      "cpu_bridge_ms": 10.101776999817957,
+      "second_npu_ms": 6.000244000006205,
+      "cpu_back_ms": 335.8284000000822
+    },
+    {
+      "repeat": 0,
+      "index": 3,
+      "image_id": 179141,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 407.4947929998416,
+      "total_ms": 416.7624810002053
+    },
+    {
+      "repeat": 0,
+      "index": 4,
+      "image_id": 183716,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 389.68730000033247,
+      "total_ms": 398.9590999999564
+    },
+    {
+      "repeat": 0,
+      "index": 4,
+      "image_id": 183716,
+      "position": 1,
+      "mode": "dual",
+      "model_ms": 370.11692900023263,
+      "total_ms": 379.57659799985777,
+      "cpu_pre_ms": 15.375524000319274,
+      "first_npu_ms": 5.894781999813858,
+      "cpu_bridge_ms": 10.154035000141448,
+      "second_npu_ms": 6.001947999720869,
+      "cpu_back_ms": 332.65756600030727
+    },
+    {
+      "repeat": 0,
+      "index": 5,
+      "image_id": 186637,
+      "position": 0,
+      "mode": "dual",
+      "model_ms": 372.4618419996659,
+      "total_ms": 381.71110499979477,
+      "cpu_pre_ms": 15.97439100032716,
+      "first_npu_ms": 5.924373999732779,
+      "cpu_bridge_ms": 10.091850000208069,
+      "second_npu_ms": 5.987669999740319,
+      "cpu_back_ms": 334.45331600023565
+    },
+    {
+      "repeat": 0,
+      "index": 5,
+      "image_id": 186637,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 402.48685500000647,
+      "total_ms": 411.73491700010345
+    },
+    {
+      "repeat": 0,
+      "index": 6,
+      "image_id": 187362,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 393.0240929998945,
+      "total_ms": 402.2538449999047
+    },
+    {
+      "repeat": 0,
+      "index": 6,
+      "image_id": 187362,
+      "position": 1,
+      "mode": "dual",
+      "model_ms": 377.27930499977447,
+      "total_ms": 386.65550099995016,
+      "cpu_pre_ms": 22.404102999644238,
+      "first_npu_ms": 5.896409000342828,
+      "cpu_bridge_ms": 10.093860999859317,
+      "second_npu_ms": 5.982500999834883,
+      "cpu_back_ms": 332.87078300008943
+    },
+    {
+      "repeat": 0,
+      "index": 7,
+      "image_id": 187513,
+      "position": 0,
+      "mode": "dual",
+      "model_ms": 378.21772799998143,
+      "total_ms": 387.41288699975485,
+      "cpu_pre_ms": 22.546529000010196,
+      "first_npu_ms": 5.88905699987663,
+      "cpu_bridge_ms": 10.14060099987546,
+      "second_npu_ms": 6.062224000288552,
+      "cpu_back_ms": 333.54852100001153
+    },
+    {
+      "repeat": 0,
+      "index": 7,
+      "image_id": 187513,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 393.1955180000841,
+      "total_ms": 402.527547000318
+    },
+    {
+      "repeat": 0,
+      "index": 8,
+      "image_id": 189820,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 393.96658900022885,
+      "total_ms": 403.3960440001465
+    },
+    {
+      "repeat": 0,
+      "index": 8,
+      "image_id": 189820,
+      "position": 1,
+      "mode": "dual",
+      "model_ms": 386.2822030000643,
+      "total_ms": 395.6094169998323,
+      "cpu_pre_ms": 22.468159000254673,
+      "first_npu_ms": 5.907187000047998,
+      "cpu_bridge_ms": 10.124712000106229,
+      "second_npu_ms": 5.992926999624615,
+      "cpu_back_ms": 341.7573850001645
+    },
+    {
+      "repeat": 0,
+      "index": 9,
+      "image_id": 190307,
+      "position": 0,
+      "mode": "dual",
+      "model_ms": 378.332705000048,
+      "total_ms": 387.5853270001244,
+      "cpu_pre_ms": 22.607973000049242,
+      "first_npu_ms": 5.89011300007769,
+      "cpu_bridge_ms": 10.143600999981572,
+      "second_npu_ms": 5.994278999878588,
+      "cpu_back_ms": 333.66611000019475
+    },
+    {
+      "repeat": 0,
+      "index": 9,
+      "image_id": 190307,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 394.257715999629,
+      "total_ms": 403.6481339999227
+    }
+  ],
+  "hashes": {
+    "original": "af42c866b8dd541e04a02dee85f1fb97d7b216f7f09ff8877870ab3d272a48a2",
+    "pre0": "451eb432f30f5e8045d7ce7695d935f03b98e81cf1f5d952353ae4308beede27",
+    "back0": "a81f2b6a38259b9f607a45d3804d5fb8efad7719c7fdfb6823c1589389e290a3",
+    "pre1": "f8b01ec2835b1af3d1a28369207e19a92323eb3d6fcac9c3612c2cbcdd46694a",
+    "back1": "6e756f75d4449e5ec6581f39182c68726940b898e6aec46de9d5c206758d0d35",
+    "bridge": "c561bc1ae11b3a62d067f3600c79fab6fb84d7430ecf1dd968287f819c4a6d0b",
+    "hef0": "3524c4d69d4c4d6133ec18347dfd185e565809c8c7f28c9a3fb137e02912186c",
+    "hef1": "46515128abc687c544a49cc7f13467e4176b03842f842322e3dce9ad8d9d8d7a"
+  },
+  "input_sha256": "1361699d2acca913a28801b4471776b6b4ed6f928bdd8340b27d04365d3f5cd1",
+  "telemetry_before": {
+    "measure_temp": "temp=47.7'C",
+    "get_throttled": "throttled=0x0"
+  },
+  "telemetry_after": {
+    "measure_temp": "temp=53.8'C",
+    "get_throttled": "throttled=0x0"
+  },
+  "hailort": "4.23.0",
+  "onnxruntime": "1.32.0",
+  "scheduling": "NONE; sequential explicit activate/infer/deactivate",
+  "scheduler": "manual",
+  "order": "Cyclic by image and repeat; profile has equal counts in each position per image",
+  "scope": "Frozen tensor through model and box decode; no preprocessing, IO, loading or rendering.",
+  "limitations": "Fixed development set. Separate float-trained calibration for each HEF; joint quantization quality must be judged by actual task AP. No power measurement."
+}

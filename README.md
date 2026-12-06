@@ -6,7 +6,13 @@ Investigate which RF-DETR computations can run on Hailo-8 and which must remain 
 
 ## Current status
 
-Hardware has **not been received**. This repository starts the hardware-independent work: related-work notes, dataset protocol, ONNX operator inventory, explicit graph extraction and CPU numerical validation. The demo is a tiny synthetic network, **not RF-DETR**, a detector, or a Hailo emulator. No Hailo speed, mAP, power or successful RF-DETR export/compile result is claimed.
+Hardware is received and verified: Raspberry Pi 5 + Hailo-8 AI HAT+ 26 TOPS. The selected RF-DETR Nano configuration runs encoder MLP0 and MLP1 on Hailo with CPU pre/attention bridge/back, manual scheduling and four ORT threads.
+
+**Final project holdout: 200 new images, 1438 annotations.** CPU/hybrid mAP is **53.656% / 52.983%**. Mean model + decoding is **403.89 / 384.33 ms**, a **4.84% latency reduction** with a **0.673 percentage-point AP loss**. p95 is **417.34 / 391.77 ms**. Native PyTorch and CPU ONNX AP agree to about3e-8 on the same images. Preprocessing and file IO are outside these timing numbers.
+
+[Final report](docs/final-evaluation.md) · [Measurement table](experiments/final-evaluation/measurements.csv) · [Predictions](experiments/final-evaluation/predictions-preview.jpg) · [Frozen configuration](experiments/final-evaluation/frozen-config.json).
+
+Whole-board power and energy are **not measured**; the required external meter is unavailable. [Measurement procedure](docs/power-measurement.md). Historical development results below use other subsets/protocols and must not be mixed with the final holdout.
 
 ## Open in VS Code
 
@@ -107,7 +113,7 @@ DFC 3.34 is installed and the patch front now parses, quantizes on128 train imag
 
 A second real CPU/Hailo/CPU prototype moves the first MLP residual block to Hailo. All100 images complete: AP54.577%, CPU54.515%; it is currently slower. Balanced repeated patch timing finds no reliable speed difference. [Methods, limitations and reproduction](docs/partition-search.md), [recorded evidence](experiments/rfdetr-partition-search/), [MLP predictions](experiments/rfdetr-partition-search/rfdetr-mlp0-pi/predictions-preview.jpg).
 
-## Latest: thread control and small measured speedup
+## Earlier thread control and small measured speedup
 
 Allowing inactive ORT pools to sleep and disabling CPU QKV fusion gives 100-image AP54.695% versus CPU54.515%. Balanced repeated model+decode timing: CPU399.84ms, hybrid388.48ms, about2.84% less time; paired95% CI excludes zero. This is the combined configuration, not isolated NPU benefit. [Methods and reproduction](docs/thread-control.md), [results](experiments/rfdetr-thread-control/). Earlier slower runs remain as historical controls.
 
@@ -117,7 +123,7 @@ Four-way follow-up now isolates the offload benefit: model-only means originalCP
 
 Encoder layer1 now also compiles and runs on Hailo. Its100-image AP is55.081% versus CPU54.515%; balanced model-only timing391.17/379.07ms, about3.09% less time. First-sweep p95 worsens despite a better mean. This offloads only layer1; both blocks together are not yet validated. [Methods and reproduction](docs/mlp1-offload.md), [results](experiments/rfdetr-mlp1/).
 
-## Latest: two MLPs jointly deployed
+## Earlier two-MLP development measurement
 
 Both first encoder MLPs now run on Hailo with CPU attention between them. Joint100-image AP54.640% versus CPU54.515%. Balanced same-run model+decode means: CPU403.22ms, MLP0-only394.34ms, MLP1-only392.17ms, both387.59ms. About3.88% less time than CPU; both also beat each single-block path. [Methods and reproduction](docs/dual-mlp.md), [results](experiments/rfdetr-dual-mlp/), [prediction preview](experiments/rfdetr-dual-mlp/hardware/predictions-preview.jpg).
 

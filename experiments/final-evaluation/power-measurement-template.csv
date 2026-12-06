@@ -1,0 +1,1 @@
+trial,mode,meter_model,meter_accuracy,sampling_hz,ambient_c,window_start_utc,window_end_utc,image_count,mean_voltage_v,mean_current_a,mean_power_w,integrated_energy_j,energy_per_image_j,notes

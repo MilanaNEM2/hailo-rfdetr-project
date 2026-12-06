@@ -77,3 +77,7 @@ Extracted CPU attention bridge; five-part float recomposition exact on100 images
 ## Unexpected shutdown and guarded runs, 6 December 2026
 
 Board restarted; cause unknown. Old ABBA batch has only two completed blocks, no final comparison. Added external watchdog for CPU/Hailo sensors, power flags, commanded-fan/RPM mismatch, read failures and20-second chunk deadline;65C project stop limits,45C cooldown target, no automatic restart. Scheduler CLI now starts only one guarded chunk. Direct dual workload requires guard by default.21tests pass; real deadline and one-image two-HEF guarded run validated without deliberate overheating. See `guarded-runs.md`.
+
+## Final selected configuration and 200-image holdout, 6 December 2026
+
+Completed guarded scheduler ABBA: CPU-adjusted round-robin benefit only0.51ms on five development images; retained manual scheduling. Frozen two-MLP model/HEF/code hashes before new-image inference. Prepared200 disjoint new val2017 images,1438 annotations. All20 batches completed. Native PyTorch AP0.536561400; CPU ONNX0.536561371; hybrid0.529829719. Mean model+decode403.887/384.327ms, reduction4.843%; p95417.343/391.770ms. Paired difference-19.56ms, exploratory95%CI[-20.69,-18.46]. Accuracy cost0.673percentage points. Maximum observed CPU57.85C, Hailo40.76C, no current power/throttle flags. Power requirement remains unmeasured because user has no external meter.23tests pass. Final table, predictions, guard telemetry and report in `experiments/final-evaluation/` and `final-evaluation.md`.

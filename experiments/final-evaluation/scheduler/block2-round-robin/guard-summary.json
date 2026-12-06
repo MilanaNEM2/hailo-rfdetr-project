@@ -1,0 +1,43 @@
+{
+  "status": "COMPLETE",
+  "command": [
+    "/home/project/hailo-rfdetr-project/.venv-hailo/bin/python",
+    "/home/project/hailo-rfdetr-project/scripts/run_dual_mlp.py",
+    "--profile",
+    "--dual-only",
+    "--repeats",
+    "1",
+    "--limit",
+    "5",
+    "--scheduler",
+    "round-robin",
+    "--output-dir",
+    "/home/project/hailo-rfdetr-project/artifacts/rfdetr-safe-scheduler-final-dev/block2-round-robin/workload"
+  ],
+  "limits": {
+    "output_dir": "/home/project/hailo-rfdetr-project/artifacts/rfdetr-safe-scheduler-final-dev/block2-round-robin/guard",
+    "cpu_stop": 65,
+    "npu_stop": 65,
+    "cool_below": 45,
+    "max_seconds": 20,
+    "cooldown_timeout": 180,
+    "min_rest": 20,
+    "command": [
+      "--",
+      "/home/project/hailo-rfdetr-project/.venv-hailo/bin/python",
+      "/home/project/hailo-rfdetr-project/scripts/run_dual_mlp.py",
+      "--profile",
+      "--dual-only",
+      "--repeats",
+      "1",
+      "--limit",
+      "5",
+      "--scheduler",
+      "round-robin",
+      "--output-dir",
+      "/home/project/hailo-rfdetr-project/artifacts/rfdetr-safe-scheduler-final-dev/block2-round-robin/workload"
+    ]
+  },
+  "workload_exit_code": 0,
+  "workload_seconds": 7.686718424999981
+}

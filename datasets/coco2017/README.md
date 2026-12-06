@@ -39,3 +39,7 @@ Optional local preview:
 Open `data/coco/preview-evaluation20.jpg`. Green rectangles are **ground truth**, not predictions. The preview command decodes/verifies all selected JPEGs and checks dimensions. COCO `bbox` is `[x, y, width, height]` in original-image pixels. Keep crowd flags and original category IDs for evaluation.
 
 Evaluation ground truth: `data/coco/annotations/instances_val2017_100.json`. Calibration metadata: `instances_train2017_128.json`. Do not evaluate on calibration images. To reproduce the calibration preview, pass `--manifest datasets/coco2017/calibration128.json --output data/coco/preview-calibration20.jpg`.
+
+## Frozen final project holdout
+
+`holdout200.json` lists200 additional val2017 images selected once with seed20261206, excluding all development100 and calibration128 IDs. It includes1438 annotations. JPEGs are in `data/coco/holdout2017/`, labels in `data/coco/annotations/instances_val2017_holdout200.json`. Original COCO licenses and source metadata remain in the subset annotations. Final model selection was frozen before inference on this set; do not resample or tune on its results. This is a project holdout within COCO, not an unseen new domain. See `docs/final-evaluation.md`.

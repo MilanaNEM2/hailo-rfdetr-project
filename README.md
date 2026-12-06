@@ -116,3 +116,7 @@ Four-way follow-up now isolates the offload benefit: model-only means originalCP
 ## Second MLP individually validated
 
 Encoder layer1 now also compiles and runs on Hailo. Its100-image AP is55.081% versus CPU54.515%; balanced model-only timing391.17/379.07ms, about3.09% less time. First-sweep p95 worsens despite a better mean. This offloads only layer1; both blocks together are not yet validated. [Methods and reproduction](docs/mlp1-offload.md), [results](experiments/rfdetr-mlp1/).
+
+## Latest: two MLPs jointly deployed
+
+Both first encoder MLPs now run on Hailo with CPU attention between them. Joint100-image AP54.640% versus CPU54.515%. Balanced same-run model+decode means: CPU403.22ms, MLP0-only394.34ms, MLP1-only392.17ms, both387.59ms. About3.88% less time than CPU; both also beat each single-block path. [Methods and reproduction](docs/dual-mlp.md), [results](experiments/rfdetr-dual-mlp/), [prediction preview](experiments/rfdetr-dual-mlp/hardware/predictions-preview.jpg).

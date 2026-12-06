@@ -69,3 +69,7 @@ Four-way same-run control,20images x4repeats, cyclic order, all ORT pools no-spi
 ## Second MLP individually validated, 6 December 2026
 
 Generalized extraction to select an encoder layer and separate output paths. Layer1 float CPU recomposition exact on100 images,128disjoint train-image features calibrated. HEF1360666bytes compiles and runs.100-image AP0.550812435 versus CPU0.545152025; first-sweep model+decode400.08/391.75ms but p95 worsens403.32/410.99ms. Balanced four-way model-only original391.17ms, rewritten390.84ms, CPU split391.52ms, hybrid379.07ms; isolated savings12.46ms with95%CI[-12.85,-12.15]. Only layer1 is offloaded; combined layer0+layer1 remains future work. See `mlp1-offload.md`.
+
+## Joint two-MLP deployment, 6 December 2026
+
+Extracted CPU attention bridge; five-part float recomposition exact on100 images. Both HEFs execute in one VDevice with explicit sequential activation. Actual joint100-image AP0.546402873 versus CPU0.545152025; mean model+decode400.71/381.35ms. Balanced four-way CPU403.22ms, MLP0-only394.34ms, MLP1-only392.17ms, both387.59ms. Joint-vs-CPU difference-15.63ms,95%CI[-16.53,-14.78]ms, about3.88%; joint beats both single paths. CPU back336ms remains bottleneck. No throttling. Evidence and limits in `dual-mlp.md`.

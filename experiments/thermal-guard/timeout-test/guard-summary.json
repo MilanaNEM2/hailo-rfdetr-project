@@ -1,0 +1,23 @@
+{
+  "status": "STOPPED",
+  "command": [
+    "/bin/sleep",
+    "10"
+  ],
+  "limits": {
+    "output_dir": "artifacts/guard-timeout-test",
+    "cpu_stop": 65,
+    "npu_stop": 65,
+    "cool_below": 45,
+    "max_seconds": 1.0,
+    "cooldown_timeout": 180,
+    "min_rest": 10.0,
+    "command": [
+      "--",
+      "/bin/sleep",
+      "10"
+    ]
+  },
+  "reason": "chunk_time_limit",
+  "workload_exit_code": -2
+}

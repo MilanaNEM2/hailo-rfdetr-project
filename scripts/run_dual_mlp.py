@@ -1,11 +1,12 @@
 """Evaluate two real Hailo MLPs with a CPU attention bridge, or profile four modes.
 
-Explicit sequential activation uses scheduling NONE. Activation/deactivation,
-host quantization, transfer and layout work are included in timed execution.
+Choose explicit activation (NONE) or automatic ROUND_ROBIN scheduling.
+Activation/scheduler, host quantization, transfer and layout work are timed.
 """
 import argparse
 from contextlib import ExitStack
 import json
+import os
 import subprocess
 import time
 import numpy as np
@@ -19,8 +20,16 @@ def main():
     p.add_argument('--profile',action='store_true')
     p.add_argument('--limit',type=int,default=100)
     p.add_argument('--output-dir',default='artifacts/rfdetr-dual-mlp-pi')
+    p.add_argument('--scheduler',choices=['manual','round-robin'],default='manual')
+    p.add_argument('--dual-only',action='store_true',help='Profile only original CPU and two-block hybrid')
+    p.add_argument('--repeats',type=int,default=None,help='Optional short profile repeat count (1..4)')
+    p.add_argument('--allow-unguarded',action='store_true',help='Explicit historical reproduction without supervisor')
     args=p.parse_args()
+    if os.environ.get('HAILO_GUARDED_RUN')!='1' and not args.allow_unguarded:
+        p.error('Use scripts/guarded_run.py or scripts/safe_scheduler_chunk.py. Direct long runs are disabled by default.')
     if not 1<=args.limit<=100:p.error('limit must be 1..100')
+    if args.repeats is not None and (not args.profile or not 1<=args.repeats<=4):
+        p.error('--repeats requires --profile and must be 1..4')
     out=ROOT/args.output_dir;out.mkdir(parents=True,exist_ok=True)
     paths={'original':'models/rfdetr-nano-onnx/rfdetr-nano.onnx',
            'pre0':'models/rfdetr-noqkvfusion/pre-cut/front.onnx',
@@ -40,19 +49,25 @@ def main():
     manifest=json.loads((ROOT/'datasets/coco2017/evaluation100.json').read_text())
     assert metadata['image_ids']==[i['image_id'] for i in manifest['images']]
     count=min(20,args.limit) if args.profile else args.limit
-    repeats=4 if args.profile else 1
+    repeats=(args.repeats or 4) if args.profile else 1
     modes=['original','mlp0','mlp1','dual'] if args.profile else ['original','dual']
+    if args.dual_only:modes=['original','dual']
     telemetry=lambda:{k:subprocess.check_output(['vcgencmd',k],text=True).strip()
                       for k in ['measure_temp','get_throttled']}
     before=telemetry();rows=[];predictions={m:[] for m in modes}
     hefs=[hp.HEF(str(ROOT/f'models/rfdetr-mlp{i}.hef')) for i in range(2)]
-    params=hp.VDevice.create_params();params.scheduling_algorithm=hp.HailoSchedulingAlgorithm.NONE
+    params=hp.VDevice.create_params()
+    params.scheduling_algorithm=(hp.HailoSchedulingAlgorithm.NONE if args.scheduler=='manual'
+                                 else hp.HailoSchedulingAlgorithm.ROUND_ROBIN)
     with hp.VDevice(params) as device, ExitStack() as stack:
         endpoints=[]
         for hef in hefs:
             iv=hef.get_input_vstream_infos()[0];ov=hef.get_output_vstream_infos()[0]
             if tuple(iv.shape)!=(4,145,384):raise ValueError('Unexpected MLP input layout')
             group=device.configure(hef,hp.ConfigureParams.create_from_hef(hef,interface=hp.HailoStreamInterface.PCIe))[0]
+            if args.scheduler=='round-robin':
+                group.set_scheduler_threshold(1)
+                group.set_scheduler_timeout(0)
             ip=hp.InputVStreamParams.make(group,quantized=False,format_type=hp.FormatType.FLOAT32)
             op=hp.OutputVStreamParams.make(group,quantized=False,format_type=hp.FormatType.FLOAT32)
             for v in op.values():v.user_buffer_format.order=hp.FormatOrder.NHWC
@@ -62,8 +77,11 @@ def main():
         def npu(i,tokens):
             group,pipe,input_name,output_name=endpoints[i]
             x=np.ascontiguousarray(tokens.reshape(1,4,145,384))
-            with group.activate(group.create_params()):
+            if args.scheduler=='round-robin':
                 y=pipe.infer({input_name:x})[output_name]
+            else:
+                with group.activate(group.create_params()):
+                    y=pipe.infer({input_name:x})[output_name]
             return np.ascontiguousarray(y.reshape(4,145,384))
 
         def run(mode,x):
@@ -97,6 +115,13 @@ def main():
                         model_ms=(inferred-start)*1000,total_ms=(end-start)*1000,**stages))
                     if not args.profile:predictions[mode].extend(dets)
                 if not args.profile:print(f'Image {i+1}/{count}',flush=True)
+                # Persist completed images outside timing; an interrupted chunk
+                # is never mistaken for a completed accuracy/benchmark report.
+                checkpoint=dict(status='PARTIAL',repeat=repeat,completed_index=i,
+                                raw_rows=rows,predictions=predictions if not args.profile else None)
+                temporary=out/'checkpoint.tmp'
+                temporary.write_text(json.dumps(checkpoint))
+                temporary.replace(out/'checkpoint.json')
             print('Repeat',repeat+1,flush=True)
     metrics={}
     if not args.profile:
@@ -122,8 +147,10 @@ def main():
         comparisons=comparisons,raw_rows=rows,hashes={**{k:sha(ROOT/v) for k,v in paths.items()},
         **{f'hef{i}':sha(ROOT/f'models/rfdetr-mlp{i}.hef') for i in range(2)}},input_sha256=sha(source),
         telemetry_before=before,telemetry_after=telemetry(),hailort=hp.__version__,onnxruntime=ort.__version__,
-        scheduling='NONE; two configured HEFs, sequential explicit activate/infer/deactivate per invocation',
-        order='Cyclic by image and repeat; profile uses each position once per image',
+        scheduling=('NONE; sequential explicit activate/infer/deactivate' if args.scheduler=='manual'
+                    else 'ROUND_ROBIN; threshold1 timeout0ms; no explicit activation'),
+        scheduler=args.scheduler,
+        order='Cyclic by image and repeat; profile has equal counts in each position per image',
         scope='Frozen tensor through model and box decode; no preprocessing, IO, loading or rendering.',
         limitations='Fixed development set. Separate float-trained calibration for each HEF; joint quantization quality must be judged by actual task AP. No power measurement.')
     (out/'summary.json').write_text(json.dumps(report,indent=2)+'\n')

@@ -1,0 +1,4 @@
+{"cpu_c": 35.3, "npu0_c": 32.86454391479492, "npu1_c": 33.21864700317383, "fan_pwm": 0, "fan_rpm": 0, "throttled": 0, "phase": "before", "unix_time": 1796525947.8052533}
+{"cpu_c": 35.3, "npu0_c": 33.016300201416016, "npu1_c": 33.168060302734375, "fan_pwm": 0, "fan_rpm": 0, "throttled": 0, "phase": "running", "unix_time": 1796525947.8114886}
+{"cpu_c": 34.75, "npu0_c": 32.96571731567383, "npu1_c": 33.21864700317383, "fan_pwm": 0, "fan_rpm": 0, "throttled": 0, "phase": "running", "unix_time": 1796525948.3162327}
+{"cpu_c": 34.75, "npu0_c": 32.96571731567383, "npu1_c": 33.26923370361328, "fan_pwm": 0, "fan_rpm": 0, "throttled": 0, "phase": "running", "unix_time": 1796525948.8232887}

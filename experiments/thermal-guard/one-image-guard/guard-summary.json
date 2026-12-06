@@ -1,0 +1,33 @@
+{
+  "status": "COMPLETE",
+  "command": [
+    ".venv-hailo/bin/python",
+    "-u",
+    "scripts/run_dual_mlp.py",
+    "--limit",
+    "1",
+    "--output-dir",
+    "artifacts/rfdetr-guard-one-image"
+  ],
+  "limits": {
+    "output_dir": "artifacts/guard-one-image",
+    "cpu_stop": 65,
+    "npu_stop": 65,
+    "cool_below": 45,
+    "max_seconds": 20,
+    "cooldown_timeout": 180,
+    "min_rest": 20,
+    "command": [
+      "--",
+      ".venv-hailo/bin/python",
+      "-u",
+      "scripts/run_dual_mlp.py",
+      "--limit",
+      "1",
+      "--output-dir",
+      "artifacts/rfdetr-guard-one-image"
+    ]
+  },
+  "workload_exit_code": 0,
+  "workload_seconds": 10.686575069000014
+}

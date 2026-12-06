@@ -73,3 +73,7 @@ Generalized extraction to select an encoder layer and separate output paths. Lay
 ## Joint two-MLP deployment, 6 December 2026
 
 Extracted CPU attention bridge; five-part float recomposition exact on100 images. Both HEFs execute in one VDevice with explicit sequential activation. Actual joint100-image AP0.546402873 versus CPU0.545152025; mean model+decode400.71/381.35ms. Balanced four-way CPU403.22ms, MLP0-only394.34ms, MLP1-only392.17ms, both387.59ms. Joint-vs-CPU difference-15.63ms,95%CI[-16.53,-14.78]ms, about3.88%; joint beats both single paths. CPU back336ms remains bottleneck. No throttling. Evidence and limits in `dual-mlp.md`.
+
+## Unexpected shutdown and guarded runs, 6 December 2026
+
+Board restarted; cause unknown. Old ABBA batch has only two completed blocks, no final comparison. Added external watchdog for CPU/Hailo sensors, power flags, commanded-fan/RPM mismatch, read failures and20-second chunk deadline;65C project stop limits,45C cooldown target, no automatic restart. Scheduler CLI now starts only one guarded chunk. Direct dual workload requires guard by default.21tests pass; real deadline and one-image two-HEF guarded run validated without deliberate overheating. See `guarded-runs.md`.

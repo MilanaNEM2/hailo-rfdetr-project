@@ -70,3 +70,20 @@ both prediction sets and a contact sheet are in
 
 Next: compare QKV-disabled full CPU and recomposed CPU under the same settings
 before attributing savings to Hailo, then investigate additional MLP segments.
+
+## Follow-up: isolated Hailo contribution
+
+A four-way control now compares the original CPU graph, the QKV-disabled full CPU graph, those same CPU pre/middle/back parts, and the hybrid replacing only the middle with the existing HEF. All five resident ORT sessions use four threads with spinning disabled. Twenty fixed images, four repeats, 80 trials per mode; each mode occupies each execution position once per image. Two warmups per mode are excluded.
+
+| Model-only mean | Time |
+|---|---:|
+| Original CPU | 389.22 ms |
+| QKV-disabled full CPU | 389.35 ms |
+| QKV-disabled CPU pre + float middle + back | 389.00 ms |
+| Same pre/back + Hailo middle | 377.61 ms |
+
+Hybrid minus CPU split: -11.39 ms, image-cluster bootstrap 95% CI [-11.86,-10.82] ms, about 2.93% less time. Hybrid minus original: -11.61 ms, CI [-12.07,-11.10] ms. The full rewritten graph and the CPU split are numerically close for every checked output in all 80 trials. Their mean execution times are nearly identical. This supports a real offload benefit for this MLP on this fixed workload, rather than a speed improvement caused solely by the CPU rewrite. The quantized hybrid is not expected to match raw float outputs; its separate 100-image AP is recorded above.
+
+CPU and hybrid split paths share identical pre/back binaries. Exact hashes, 320 timing rows and telemetry are in `experiments/rfdetr-thread-control/hailo-contribution.json`. Temperature before/after 41.7/65.9 C; throttle flags zero. Timing here excludes box decoding, so absolute numbers differ from earlier model-plus-decoding measurements. Confidence intervals are exploratory and apply to this development subset, not unseen images or other devices. No power claim.
+
+Repeat on Pi: `.venv-hailo/bin/python scripts/profile_hailo_contribution.py`. Models follow the preceding preparation guides. The next optimization can investigate other MLP blocks while retaining these CPU controls.

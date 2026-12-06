@@ -61,3 +61,7 @@ Five prefix candidates were tested across three exact-layout variants. Embedding
 ## Thread-pool control and first small speedup, 6 December 2026
 
 CPU-only recomposition control found a large default-spinning penalty; disabling active waiting removes the split-vs-simplified mean gap. Combined no-spin plus QKV-disabled CPU parts with the same MLP HEF now complete100 images at AP0.546954375 (CPU0.545152025). Balanced20x3 timing399.84/388.48ms, paired difference-11.36ms,95%CI[-13.26,-8.41]ms. About2.84% reduction, not isolated NPU attribution. No throttling. See `thread-control.md`.
+
+## Isolated Hailo contribution, 6 December 2026
+
+Four-way same-run control,20images x4repeats, cyclic order, all ORT pools no-spin: original389.22ms, rewritten389.35ms, CPU split389.00ms, hybrid377.61ms model-only. Hybrid-vs-identical-CPU-split difference-11.39ms,95%CI[-11.86,-10.82]ms. CPU recomposition checks pass. This isolates a small actual MLP offload benefit on the development workload. Raw320rows and model hashes saved in `experiments/rfdetr-thread-control/hailo-contribution.json`.

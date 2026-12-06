@@ -1,0 +1,1025 @@
+{
+  "name": "rfdetr_norm1",
+  "net_params": {
+    "version": "1.0",
+    "stage": "HN",
+    "clusters_placement": [
+      []
+    ],
+    "clusters_to_skip": [],
+    "output_layers_order": [
+      "rfdetr_norm1/format_conversion1",
+      "rfdetr_norm1/normalization1"
+    ],
+    "is_transformer": false,
+    "transposed_net": false,
+    "net_scopes": [
+      "rfdetr_norm1"
+    ],
+    "lora_adapters": []
+  },
+  "layers": {
+    "rfdetr_norm1/const_input1": {
+      "type": "const_input",
+      "input": [],
+      "output": [
+        "rfdetr_norm1/concat1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          1,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          1,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/embeddings/Expand_output_0"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "input_tiles": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "rfdetr_norm1/const_input2": {
+      "type": "const_input",
+      "input": [],
+      "output": [
+        "rfdetr_norm1/ew_add1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          577,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          577,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/embeddings/Add_input"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "input_tiles": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "rfdetr_norm1/const_input3": {
+      "type": "const_input",
+      "input": [],
+      "output": [
+        "rfdetr_norm1/concat2"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          1,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          1,
+          384
+        ]
+      ],
+      "original_names": [
+        "window_unroll/cls"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "input_tiles": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "rfdetr_norm1/const_input4": {
+      "type": "const_input",
+      "input": [],
+      "output": [
+        "rfdetr_norm1/concat2"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          1,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          1,
+          384
+        ]
+      ],
+      "original_names": [
+        "window_unroll/cls2"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "input_tiles": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "rfdetr_norm1/const_input5": {
+      "type": "const_input",
+      "input": [],
+      "output": [
+        "rfdetr_norm1/concat2"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          1,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          1,
+          384
+        ]
+      ],
+      "original_names": [
+        "window_unroll/cls4"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "input_tiles": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "rfdetr_norm1/const_input6": {
+      "type": "const_input",
+      "input": [],
+      "output": [
+        "rfdetr_norm1/concat2"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          1,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          1,
+          384
+        ]
+      ],
+      "original_names": [
+        "window_unroll/cls6"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "input_tiles": [
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "rfdetr_norm1/input_layer1": {
+      "type": "input_layer",
+      "input": [],
+      "output": [
+        "rfdetr_norm1/space_to_depth1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          384,
+          384,
+          3
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          384,
+          384,
+          3
+        ]
+      ],
+      "original_names": [
+        "input"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "transposed": false,
+      "engine": "nn_core",
+      "io_type": "standard"
+    },
+    "rfdetr_norm1/space_to_depth1": {
+      "type": "space_to_depth",
+      "input": [
+        "rfdetr_norm1/input_layer1"
+      ],
+      "output": [
+        "rfdetr_norm1/conv1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          384,
+          384,
+          3
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          576,
+          768
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "spatial_flatten_output": true,
+        "block_sizes": [
+          16,
+          16
+        ],
+        "space_to_depth_type": "serial"
+      }
+    },
+    "rfdetr_norm1/conv1": {
+      "type": "conv",
+      "input": [
+        "rfdetr_norm1/space_to_depth1"
+      ],
+      "output": [
+        "rfdetr_norm1/concat1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          576,
+          768
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          576,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv",
+        "/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/Reshape",
+        "/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/Transpose"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "kernel_shape": [
+          1,
+          1,
+          768,
+          384
+        ],
+        "strides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "padding": "VALID",
+        "groups": 1,
+        "layer_disparity": 1,
+        "input_disparity": 1,
+        "batch_norm": false,
+        "elementwise_add": false,
+        "activation": "linear"
+      }
+    },
+    "rfdetr_norm1/concat1": {
+      "type": "concat",
+      "input": [
+        "rfdetr_norm1/const_input1",
+        "rfdetr_norm1/conv1"
+      ],
+      "output": [
+        "rfdetr_norm1/ew_add1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          1,
+          384
+        ],
+        [
+          -1,
+          1,
+          576,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          577,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/embeddings/Concat"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "concat_axis": "spatial_w"
+      }
+    },
+    "rfdetr_norm1/ew_add1": {
+      "type": "ew_add",
+      "input": [
+        "rfdetr_norm1/concat1",
+        "rfdetr_norm1/const_input2"
+      ],
+      "output": [
+        "rfdetr_norm1/slice1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          577,
+          384
+        ],
+        [
+          -1,
+          1,
+          577,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          577,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/embeddings/Add"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "activation": "linear"
+      }
+    },
+    "rfdetr_norm1/slice1": {
+      "type": "slice",
+      "input": [
+        "rfdetr_norm1/ew_add1"
+      ],
+      "output": [
+        "rfdetr_norm1/feature_shuffle1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          577,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          576,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/embeddings/Slice_1"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "height_slice": [
+          0,
+          1,
+          1
+        ],
+        "width_slice": [
+          1,
+          577,
+          1
+        ],
+        "features_slice": [
+          0,
+          384,
+          1
+        ],
+        "groups": 1
+      }
+    },
+    "rfdetr_norm1/feature_shuffle1": {
+      "type": "feature_shuffle",
+      "input": [
+        "rfdetr_norm1/slice1"
+      ],
+      "output": [
+        "rfdetr_norm1/slice2",
+        "rfdetr_norm1/slice3",
+        "rfdetr_norm1/slice4",
+        "rfdetr_norm1/slice5"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          576,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          576,
+          384
+        ],
+        [
+          -1,
+          1,
+          576,
+          384
+        ],
+        [
+          -1,
+          1,
+          576,
+          384
+        ],
+        [
+          -1,
+          1,
+          576,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/embeddings/Reshape_1",
+        "/backbone/backbone.0/encoder/encoder/embeddings/Transpose",
+        "window_unroll/flatten_windows"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "groups": 12,
+        "groups_slice": []
+      }
+    },
+    "rfdetr_norm1/slice2": {
+      "type": "slice",
+      "input": [
+        "rfdetr_norm1/feature_shuffle1"
+      ],
+      "output": [
+        "rfdetr_norm1/concat2"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          576,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          144,
+          384
+        ]
+      ],
+      "original_names": [
+        "window_unroll/slice0"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "height_slice": [
+          0,
+          1,
+          1
+        ],
+        "width_slice": [
+          0,
+          144,
+          1
+        ],
+        "features_slice": [
+          0,
+          384,
+          1
+        ],
+        "groups": 1
+      }
+    },
+    "rfdetr_norm1/slice3": {
+      "type": "slice",
+      "input": [
+        "rfdetr_norm1/feature_shuffle1"
+      ],
+      "output": [
+        "rfdetr_norm1/concat2"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          576,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          144,
+          384
+        ]
+      ],
+      "original_names": [
+        "window_unroll/slice1"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "height_slice": [
+          0,
+          1,
+          1
+        ],
+        "width_slice": [
+          144,
+          288,
+          1
+        ],
+        "features_slice": [
+          0,
+          384,
+          1
+        ],
+        "groups": 1
+      }
+    },
+    "rfdetr_norm1/slice4": {
+      "type": "slice",
+      "input": [
+        "rfdetr_norm1/feature_shuffle1"
+      ],
+      "output": [
+        "rfdetr_norm1/concat2"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          576,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          144,
+          384
+        ]
+      ],
+      "original_names": [
+        "window_unroll/slice2"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "height_slice": [
+          0,
+          1,
+          1
+        ],
+        "width_slice": [
+          288,
+          432,
+          1
+        ],
+        "features_slice": [
+          0,
+          384,
+          1
+        ],
+        "groups": 1
+      }
+    },
+    "rfdetr_norm1/slice5": {
+      "type": "slice",
+      "input": [
+        "rfdetr_norm1/feature_shuffle1"
+      ],
+      "output": [
+        "rfdetr_norm1/concat2"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          576,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          144,
+          384
+        ]
+      ],
+      "original_names": [
+        "window_unroll/slice3"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "height_slice": [
+          0,
+          1,
+          1
+        ],
+        "width_slice": [
+          432,
+          576,
+          1
+        ],
+        "features_slice": [
+          0,
+          384,
+          1
+        ],
+        "groups": 1
+      }
+    },
+    "rfdetr_norm1/concat2": {
+      "type": "concat",
+      "input": [
+        "rfdetr_norm1/const_input3",
+        "rfdetr_norm1/slice2",
+        "rfdetr_norm1/const_input4",
+        "rfdetr_norm1/slice3",
+        "rfdetr_norm1/const_input5",
+        "rfdetr_norm1/slice4",
+        "rfdetr_norm1/const_input6",
+        "rfdetr_norm1/slice5"
+      ],
+      "output": [
+        "rfdetr_norm1/format_conversion1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          1,
+          384
+        ],
+        [
+          -1,
+          1,
+          144,
+          384
+        ],
+        [
+          -1,
+          1,
+          1,
+          384
+        ],
+        [
+          -1,
+          1,
+          144,
+          384
+        ],
+        [
+          -1,
+          1,
+          1,
+          384
+        ],
+        [
+          -1,
+          1,
+          144,
+          384
+        ],
+        [
+          -1,
+          1,
+          1,
+          384
+        ],
+        [
+          -1,
+          1,
+          144,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          580,
+          384
+        ]
+      ],
+      "original_names": [
+        "window_unroll/concat_sequence"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "concat_axis": "spatial_w"
+      }
+    },
+    "rfdetr_norm1/format_conversion1": {
+      "type": "format_conversion",
+      "input": [
+        "rfdetr_norm1/concat2"
+      ],
+      "output": [
+        "rfdetr_norm1/layer_normalization1",
+        "rfdetr_norm1/output_layer1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          580,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          384,
+          384
+        ],
+        [
+          -1,
+          1,
+          384,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/embeddings/Concat_1"
+      ],
+      "compilation_params": {
+        "hw_layer_type_list": [
+          "lcu"
+        ]
+      },
+      "quantization_params": {},
+      "params": {
+        "conversion_type": "spatial_reshape",
+        "groups": 1,
+        "spatial_reshape_sizes": [
+          1,
+          384,
+          384
+        ],
+        "input_windows": [
+          1,
+          1,
+          1
+        ],
+        "output_windows": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "rfdetr_norm1/layer_normalization1": {
+      "type": "layer_normalization",
+      "input": [
+        "rfdetr_norm1/format_conversion1"
+      ],
+      "output": [
+        "rfdetr_norm1/normalization1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          384,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          384,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/norm1/LayerNormalization"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "reduce_axes": [
+          3
+        ],
+        "rms_norm": false,
+        "groups": 1
+      }
+    },
+    "rfdetr_norm1/normalization1": {
+      "type": "normalization",
+      "input": [
+        "rfdetr_norm1/layer_normalization1"
+      ],
+      "output": [
+        "rfdetr_norm1/output_layer2"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          384,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          384,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/norm1/LayerNormalization"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "elementwise_add": false,
+        "activation": "linear"
+      }
+    },
+    "rfdetr_norm1/output_layer1": {
+      "type": "output_layer",
+      "input": [
+        "rfdetr_norm1/format_conversion1"
+      ],
+      "output": [],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          384,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          384,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/embeddings/Concat_1_output_0"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "transposed": false,
+      "engine": "nn_core",
+      "io_type": "standard"
+    },
+    "rfdetr_norm1/output_layer2": {
+      "type": "output_layer",
+      "input": [
+        "rfdetr_norm1/normalization1"
+      ],
+      "output": [],
+      "input_shapes": [
+        [
+          -1,
+          1,
+          384,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          1,
+          384,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/norm1/LayerNormalization_output_0"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "transposed": false,
+      "engine": "nn_core",
+      "io_type": "standard"
+    }
+  }
+}

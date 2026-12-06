@@ -108,9 +108,10 @@ that the smallest possible split must improve speed.
 | Median model + box decoding | 396.37 ms | 405.41 ms |
 | p95 model + box decoding | 402.23 ms | 411.38 ms |
 
-This split is about **2.68% slower** in this exploratory run. Moving just the
-patch projection does not pay for the added transfers, layout/host-quantization
-work and the remaining CPU computation. The small +0.143 percentage-point AP
+This first sweep was **2.68% slower**. A later balanced repeated measurement
+(CPU 404.02 ms, hybrid 402.99 ms; paired difference 95% CI -3.13 to +1.03 ms)
+does not establish a reliable speed difference. The patch projection alone has
+not demonstrated an end-to-end speedup. See `partition-search.md`. The small +0.143 percentage-point AP
 change on 100 images is not evidence that quantization generally improves accuracy;
 AP50 and AP75 move in the other direction. Expand validation before a quality claim.
 

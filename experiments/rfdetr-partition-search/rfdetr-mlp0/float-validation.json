@@ -1,0 +1,518 @@
+{
+  "status": "PASS",
+  "middle_nodes": 12,
+  "before": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/Add_output_0",
+  "after": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/Add_1_output_0",
+  "middle_shape": [
+    1,
+    4,
+    145,
+    384
+  ],
+  "input_bytes": 890880,
+  "output_bytes": 890880,
+  "image_count": 100,
+  "checks": [
+    {
+      "index": 0,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 1,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 2,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 3,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 4,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 5,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 6,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 7,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 8,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 9,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 10,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 11,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 12,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 13,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 14,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 15,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 16,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 17,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 18,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 19,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 20,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 21,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 22,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 23,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 24,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 25,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 26,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 27,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 28,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 29,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 30,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 31,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 32,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 33,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 34,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 35,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 36,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 37,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 38,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 39,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 40,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 41,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 42,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 43,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 44,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 45,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 46,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 47,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 48,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 49,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 50,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 51,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 52,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 53,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 54,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 55,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 56,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 57,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 58,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 59,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 60,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 61,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 62,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 63,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 64,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 65,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 66,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 67,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 68,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 69,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 70,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 71,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 72,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 73,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 74,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 75,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 76,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 77,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 78,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 79,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 80,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 81,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 82,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 83,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 84,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 85,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 86,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 87,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 88,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 89,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 90,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 91,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 92,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 93,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 94,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 95,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 96,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 97,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 98,
+      "allclose": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 99,
+      "allclose": true,
+      "max_abs_error": 0.0
+    }
+  ],
+  "limitations": "CPU float three-part validation against simplified graph. No DFC/hardware result implied."
+}

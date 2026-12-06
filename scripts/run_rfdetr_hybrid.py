@@ -51,6 +51,10 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--limit',type=int,default=100)
     p.add_argument('--output-dir',default='artifacts/rfdetr-hybrid-pi')
+    p.add_argument('--hef',default='models/rfdetr-patch-front.hef')
+    p.add_argument('--back',default='models/rfdetr-patch-split/back.onnx')
+    p.add_argument('--pre',default=None,help='Optional CPU pre-part for an internal NPU segment')
+    p.add_argument('--alternate-order',action='store_true',help='Alternate CPU/hybrid first per image')
     args = p.parse_args()
     if not 1<=args.limit<=100:
         p.error('limit must be 1..100')
@@ -75,13 +79,16 @@ def main():
     options.intra_op_num_threads=4
     options.inter_op_num_threads=1
     full_path=ROOT/'models/rfdetr-nano-onnx/rfdetr-nano.onnx'
-    back_path=ROOT/'models/rfdetr-patch-split/back.onnx'
-    hef_path=ROOT/'models/rfdetr-patch-front.hef'
+    back_path=ROOT/args.back
+    hef_path=ROOT/args.hef
     full=ort.InferenceSession(str(full_path),options,providers=['CPUExecutionProvider'])
     back=ort.InferenceSession(str(back_path),options,providers=['CPUExecutionProvider'])
+    pre=ort.InferenceSession(str(ROOT/args.pre),options,providers=['CPUExecutionProvider']) if args.pre else None
     assert [o.name for o in full.get_outputs()]==['dets','labels']
     assert [o.name for o in back.get_outputs()]==['dets','labels']
     hef=hp.HEF(str(hef_path))
+    if len(hef.get_input_vstream_infos())!=1 or len(hef.get_output_vstream_infos())!=1 or len(back.get_inputs())!=1:
+        raise ValueError('This runner requires a single complete frontier; multi-output cuts need an explicit verified name map')
     iv,ov=hef.get_input_vstream_infos()[0],hef.get_output_vstream_infos()[0]
     predictions={'cpu':[],'hybrid':[]}
     rows=[]
@@ -97,19 +104,33 @@ def main():
         with hp.InferVStreams(group,ip,op) as pipe,group.activate(group.create_params()):
             boundary_captured=[]
             def hybrid(tensor):
-                features=pipe.infer({iv.name:np.ascontiguousarray(tensor.transpose(0,2,3,1))})[ov.name]
-                if features.shape!=(1,24,24,384):
-                    raise ValueError(f'Unexpected boundary layout: {features.shape}')
+                if pre is None:
+                    npu_input=np.ascontiguousarray(tensor.transpose(0,2,3,1))
+                else:
+                    tokens=pre.run(None,{'input':tensor})[0]
+                    if tokens.shape!=(4,145,384) or tuple(iv.shape)!=(4,145,384):
+                        raise ValueError('Internal-segment token layout is not the verified MLP0 contract')
+                    npu_input=np.ascontiguousarray(tokens.reshape(1,4,145,384))
+                features=pipe.infer({iv.name:npu_input})[ov.name]
                 if not boundary_captured:
                     np.savez_compressed(out/'boundary-first.npz',features=features)
                     boundary_captured.append(True)
-                return back.run(None,{back.get_inputs()[0].name:np.ascontiguousarray(features.transpose(0,3,1,2))})
+                shape=back.get_inputs()[0].shape
+                if shape==[1,384,24,24]:
+                    bridge=np.ascontiguousarray(features.transpose(0,3,1,2))
+                elif shape in ([1,577,384],[4,145,384]):
+                    # Parsed token outputs are NHWC with token/spatial axes, channels last.
+                    bridge=np.ascontiguousarray(features).reshape(shape)
+                else:
+                    raise ValueError(f'Unverified output layout for this candidate: {shape}')
+                return back.run(None,{back.get_inputs()[0].name:bridge})
             for _ in range(2):
                 full.run(None,{'input':inputs[:1].copy()});hybrid(inputs[:1].copy())
             for i,item in enumerate(manifest['images'][:args.limit]):
                 tensor=inputs[i:i+1].copy()
                 row={'image_id':item['image_id']}
-                for mode in ['cpu','hybrid']:
+                order=['hybrid','cpu'] if args.alternate_order and i%2 else ['cpu','hybrid']
+                for mode in order:
                     start=time.perf_counter()
                     raw=full.run(None,{'input':tensor}) if mode=='cpu' else hybrid(tensor)
                     inferred=time.perf_counter()
@@ -118,10 +139,11 @@ def main():
                     row[f'{mode}_model_ms']=(inferred-start)*1000
                     row[f'{mode}_with_decode_ms']=(ended-start)*1000
                     predictions[mode].extend(dets)
+                    if mode=='hybrid':hybrid_dets=dets
                 with Image.open(ROOT/item['relative_path']) as image:
                     drawing=image.convert('RGB')
                 draw=ImageDraw.Draw(drawing)
-                for d in dets:
+                for d in hybrid_dets:
                     if d['score']>=.4:
                         x,y,w,h=d['bbox'];draw.rectangle((x,y,x+w,y+h),outline='red',width=2)
                         draw.text((x,max(0,y-12)),f"{gt.cats[d['category_id']]['name']} {d['score']:.2f}",fill='red')
@@ -144,10 +166,13 @@ def main():
         'metrics':metrics,'timing_ms':timing,'hef_sha256':sha(hef_path),'full_onnx_sha256':sha(full_path),
         'back_onnx_sha256':sha(back_path),'evaluation_tensors_sha256':metadata['sha256'],
         'hailort':hp.__version__,'onnxruntime':ort.__version__,'threads':4,'batch_size':1,'warmup_excluded':2,
-        'boundary':'HEF NHWC float-dequantized -> transpose -> ONNX back NCHW float32',
+        'hef_file':args.hef,'back_file':args.back,'back_input_shape':back.get_inputs()[0].shape,
+        'pre_file':args.pre,'pre_sha256':sha(ROOT/args.pre) if args.pre else None,
+        'order':'Alternating first mode by image' if args.alternate_order else 'CPU first on every image',
+        'boundary':'HEF dequantized NHWC -> explicitly validated image/token layout -> ONNX CPU back',
         'telemetry_before':before,'telemetry_after':telemetry(),
         'timing_scope':'Already preprocessed tensor through model and NumPy box decoding. Excludes JPEG decoding, resize/normalization, disk IO, rendering/loading. Hybrid includes host quantization, HailoRT/PCIe, boundary transpose and CPU back.',
-        'limitations':'Conservative patch-projection split, not full RF-DETR on NPU. Small development set; no power measurement. CPU always precedes hybrid per image; exploratory timing, not randomized benchmark.'}
+        'limitations':'Only the selected segment runs on NPU, not full RF-DETR. Small development set; no power measurement. Single exploratory sweep; order recorded separately.'}
     (out/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
     sheet=Image.new('RGB',(1200,900),'white')
     for i,item in enumerate(manifest['images'][:min(20,args.limit)]):

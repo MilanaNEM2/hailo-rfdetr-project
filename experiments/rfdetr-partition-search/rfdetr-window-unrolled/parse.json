@@ -1,0 +1,43 @@
+{
+  "dfc_version": "3.34.0",
+  "target": "hailo8",
+  "candidates": [
+    {
+      "name": "embeddings",
+      "front_sha256": "dfb0a4bef7003595decc803139c84d74ab47a8feafa18c0e5c18252c6c269c54",
+      "status": "PARSED_NOT_COMPILED",
+      "seconds": 1.0694300830000003
+    },
+    {
+      "name": "norm1",
+      "front_sha256": "e490ba8a3e4f90534d8d506a8a6871d41c5b7353438436601f3178745de77c5c",
+      "status": "PARSED_NOT_COMPILED",
+      "seconds": 0.820343917999999
+    },
+    {
+      "name": "qkv",
+      "front_sha256": "aae1d49acdff7b733e4fcd0a31ec93bc8f5ba7f31f97d52d81c86f0b5975a10a",
+      "status": "ERROR",
+      "error_type": "ParsingWithRecommendationException",
+      "error": "Parsing failed. The errors found in the graph are:\n UnsupportedFeatureSplitterLayerError in op _v_2657: Feature splitter vertex _v_2657 is splitting input over unsupported axis -1\n UnsupportedShuffleLayerError in op /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Reshape: Failed to determine type of layer to create in node /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Reshape\nPlease try to parse the model again, using these end node names: _v_2656",
+      "seconds": 0.5677630170000008
+    },
+    {
+      "name": "block1",
+      "front_sha256": "91c109340554b94493327e3a652bfed143336159f54faf4ba815da2101e5f0a1",
+      "status": "ERROR",
+      "error_type": "ParsingWithRecommendationException",
+      "error": "Parsing failed. The errors found in the graph are:\n UnsupportedFeatureSplitterLayerError in op _v_2657: Feature splitter vertex _v_2657 is splitting input over unsupported axis -1\n UnsupportedSoftmaxLayerError in op /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Softmax: Unsupported softmax\nPlease try to parse the model again, using these end node names: /backbone/backbone.0/encoder/encoder/embeddings/Concat_1, _v_2656",
+      "seconds": 0.8966135559999984
+    },
+    {
+      "name": "block3",
+      "front_sha256": "f6a18070c59e2a8a44964a55df738c7dba460ba20f128861098072cf6e048b91",
+      "status": "ERROR",
+      "error_type": "ParsingWithRecommendationException",
+      "error": "Parsing failed. The errors found in the graph are:\n UnsupportedFeatureSplitterLayerError in op _v_2657: Feature splitter vertex _v_2657 is splitting input over unsupported axis -1\n UnsupportedFeatureSplitterLayerError in op _v_2664: Feature splitter vertex _v_2664 is splitting input over unsupported axis -1\n UnsupportedFeatureSplitterLayerError in op _v_2671: Feature splitter vertex _v_2671 is splitting input over unsupported axis -1\n UnsupportedSoftmaxLayerError in op /backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Softmax: Unsupported softmax\n UnsupportedSoftmaxLayerError in op /backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/Softmax: Unsupported softmax\n UnsupportedSoftmaxLayerError in op /backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/Softmax: Unsupported softmax\nPlease try to parse the model again, using these end node names: /backbone/backbone.0/encoder/encoder/embeddings/Concat_1, _v_2656",
+      "seconds": 2.0791185490000004
+    }
+  ],
+  "limitations": "Parsing is not compilation or evidence of hardware speed/accuracy."
+}

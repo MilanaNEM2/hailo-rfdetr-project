@@ -28,6 +28,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--har', default='artifacts/dfc-parse-front/rfdetr_patch_front.har')
     p.add_argument('--output-dir', default='artifacts/dfc-build-front')
+    p.add_argument('--calibration',default='artifacts/rfdetr-calibration/calibration128-nhwc.npy')
+    p.add_argument('--input-shape',default='384,384,3',help='Parsed HWC shape, excluding batch')
+    p.add_argument('--hef-name',default='rfdetr-patch-front.hef')
     args = p.parse_args()
     out = ROOT/args.output_dir
     out.mkdir(parents=True, exist_ok=True)
@@ -43,15 +46,16 @@ def main():
         report['dfc_version'] = importlib.metadata.version('hailo-dataflow-compiler')
         if report['dfc_version'].split('.')[0] != '3':
             raise RuntimeError('Requires DFC3.x for Hailo8')
-        calibration_path = ROOT/'artifacts/rfdetr-calibration/calibration128-nhwc.npy'
+        calibration_path = ROOT/args.calibration
         metadata = json.loads((calibration_path.parent/'metadata.json').read_text())
         if metadata['split'] != 'train2017' or not metadata['evaluation_disjoint']:
             raise ValueError('Calibration provenance invalid')
         if sha(calibration_path) != metadata['sha256']:
             raise ValueError('Calibration array checksum mismatch')
         data = np.load(calibration_path, mmap_mode='r')
-        if data.shape != (128,384,384,3) or data.dtype != np.float32 or not np.isfinite(data).all():
-            raise ValueError('Expected finite normalized NHWC calibration128')
+        input_shape=tuple(map(int,args.input_shape.split(',')))
+        if len(input_shape)!=3 or data.shape != (128,*input_shape) or data.dtype != np.float32 or not np.isfinite(data).all():
+            raise ValueError('Expected finite float32 calibration128 matching explicit parsed input shape')
         har = ROOT/args.har
         report['parsed_har_sha256'] = sha(har)
         report['calibration_sha256'] = metadata['sha256']
@@ -61,7 +65,7 @@ def main():
         inputs = [v for v in hn['layers'].values() if v['type'] == 'input_layer']
         shapes = [v.get('output_shapes') for v in inputs]
         report['parsed_input_shapes'] = shapes
-        if len(inputs) != 1 or inputs[0]['output_shapes'][0] != [-1,384,384,3]:
+        if len(inputs) != 1 or inputs[0]['output_shapes'][0] != [-1,*input_shape]:
             raise ValueError(f'Confirm parsed NHWC input contract before optimization: {shapes}')
         script = ('model_optimization_flavor(optimization_level=0, compression_level=0)\n'
                   'model_optimization_config(calibration, calibset_size=128, batch_size=1)\n')
@@ -79,7 +83,7 @@ def main():
         report['stage'] = 'compile'
         print('Compiling the quantized front for HAILO8...',flush=True)
         hef = runner.compile()
-        path = out/'rfdetr-patch-front.hef'
+        path = out/args.hef_name
         path.write_bytes(hef)
         report.update(status='COMPILED_NOT_HARDWARE_VALIDATED',stage='compile_complete',
                       hef_sha256=sha(path),hef_bytes=len(hef))

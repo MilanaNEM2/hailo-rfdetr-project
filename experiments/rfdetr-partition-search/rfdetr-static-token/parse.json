@@ -1,0 +1,45 @@
+{
+  "dfc_version": "3.34.0",
+  "target": "hailo8",
+  "candidates": [
+    {
+      "name": "embeddings",
+      "front_sha256": "dfb0a4bef7003595decc803139c84d74ab47a8feafa18c0e5c18252c6c269c54",
+      "status": "PARSED_NOT_COMPILED",
+      "seconds": 1.0271048350000012
+    },
+    {
+      "name": "norm1",
+      "front_sha256": "b8b77fff9c4ab189526355523f6142ce625ffe9d1707116e510ecde2b479a4ff",
+      "status": "ERROR",
+      "error_type": "UnsupportedModelError",
+      "error": "Unsupported dimensions at concat layer concat2 (translated from /backbone/backbone.0/encoder/encoder/embeddings/Concat_1) with output shapes\nconst_input3: output_shape=[-1, 4, 1, 384]\nfeature_shuffle1: output_shape=[-1, 1, 576, 384]\n. The concat layer operates on the feature dim (#3) and all other spatial dimensions (#0, #1, #2) must all be equal.",
+      "seconds": 0.4651667989999986
+    },
+    {
+      "name": "qkv",
+      "front_sha256": "622543635346cbf59737625a2d87f4d8ba1fe555a426369e9dee839578211484",
+      "status": "ERROR",
+      "error_type": "UnsupportedModelError",
+      "error": "Unsupported dimensions at concat layer concat2 (translated from /backbone/backbone.0/encoder/encoder/embeddings/Concat_1) with output shapes\nconst_input3: output_shape=[-1, 4, 1, 384]\nfeature_shuffle1: output_shape=[-1, 1, 576, 384]\n. The concat layer operates on the feature dim (#3) and all other spatial dimensions (#0, #1, #2) must all be equal.",
+      "seconds": 0.5032729749999998
+    },
+    {
+      "name": "block1",
+      "front_sha256": "98c4b0e4d4d4653b502f4f50509be11f1935b9936f0a2544333bb665518819a4",
+      "status": "ERROR",
+      "error_type": "UnsupportedModelError",
+      "error": "Unsupported dimensions at concat layer rfdetr_block1/concat2 (translated from /backbone/backbone.0/encoder/encoder/embeddings/Concat_1) with output shapes\nrfdetr_block1/const_input3: output_shape=[-1, 4, 1, 384]\nrfdetr_block1/feature_shuffle1: output_shape=[-1, 1, 576, 384]\n. The concat layer operates on the feature dim (#3) and all other spatial dimensions (#0, #1, #2) must all be equal.",
+      "seconds": 0.8748111520000013
+    },
+    {
+      "name": "block3",
+      "front_sha256": "8a56ae0c28c9e55e619fde06bd8687b25bdea235dbba41a14e16257af7f7dbaf",
+      "status": "ERROR",
+      "error_type": "UnsupportedModelError",
+      "error": "Unsupported dimensions at concat layer rfdetr_block3/concat2 (translated from /backbone/backbone.0/encoder/encoder/embeddings/Concat_1) with output shapes\nrfdetr_block3/const_input3: output_shape=[-1, 4, 1, 384]\nrfdetr_block3/feature_shuffle1: output_shape=[-1, 1, 576, 384]\n. The concat layer operates on the feature dim (#3) and all other spatial dimensions (#0, #1, #2) must all be equal.",
+      "seconds": 2.0456425110000005
+    }
+  ],
+  "limitations": "Parsing is not compilation or evidence of hardware speed/accuracy."
+}

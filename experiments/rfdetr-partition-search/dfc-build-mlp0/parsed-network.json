@@ -1,0 +1,357 @@
+{
+  "name": "rfdetr_mlp0",
+  "net_params": {
+    "version": "1.0",
+    "stage": "HN",
+    "clusters_placement": [
+      []
+    ],
+    "clusters_to_skip": [],
+    "output_layers_order": [
+      "rfdetr_mlp0/ew_add1"
+    ],
+    "is_transformer": false,
+    "transposed_net": false,
+    "net_scopes": [
+      "rfdetr_mlp0"
+    ],
+    "lora_adapters": []
+  },
+  "layers": {
+    "rfdetr_mlp0/input_layer1": {
+      "type": "input_layer",
+      "input": [],
+      "output": [
+        "rfdetr_mlp0/layer_normalization1",
+        "rfdetr_mlp0/ew_add1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          4,
+          145,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          4,
+          145,
+          384
+        ],
+        [
+          -1,
+          4,
+          145,
+          384
+        ]
+      ],
+      "original_names": [
+        "tokens"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "transposed": false,
+      "engine": "nn_core",
+      "io_type": "standard"
+    },
+    "rfdetr_mlp0/layer_normalization1": {
+      "type": "layer_normalization",
+      "input": [
+        "rfdetr_mlp0/input_layer1"
+      ],
+      "output": [
+        "rfdetr_mlp0/normalization1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          4,
+          145,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          4,
+          145,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/norm2/LayerNormalization"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "reduce_axes": [
+          3
+        ],
+        "rms_norm": false,
+        "groups": 1
+      }
+    },
+    "rfdetr_mlp0/normalization1": {
+      "type": "normalization",
+      "input": [
+        "rfdetr_mlp0/layer_normalization1"
+      ],
+      "output": [
+        "rfdetr_mlp0/conv1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          4,
+          145,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          4,
+          145,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/norm2/LayerNormalization"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "elementwise_add": false,
+        "activation": "linear"
+      }
+    },
+    "rfdetr_mlp0/conv1": {
+      "type": "conv",
+      "input": [
+        "rfdetr_mlp0/normalization1"
+      ],
+      "output": [
+        "rfdetr_mlp0/conv2"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          4,
+          145,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          4,
+          145,
+          1536
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/fc1/MatMul",
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/fc1/Add",
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/activation/Div",
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/activation/Erf",
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/activation/Add",
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/activation/Mul",
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/activation/Mul_1"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "kernel_shape": [
+          1,
+          1,
+          384,
+          1536
+        ],
+        "strides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "padding": "VALID",
+        "groups": 1,
+        "layer_disparity": 1,
+        "input_disparity": 1,
+        "batch_norm": false,
+        "elementwise_add": false,
+        "activation": "gelu"
+      }
+    },
+    "rfdetr_mlp0/conv2": {
+      "type": "conv",
+      "input": [
+        "rfdetr_mlp0/conv1"
+      ],
+      "output": [
+        "rfdetr_mlp0/mul_and_add1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          4,
+          145,
+          1536
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          4,
+          145,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/fc2/MatMul",
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/fc2/Add"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "kernel_shape": [
+          1,
+          1,
+          1536,
+          384
+        ],
+        "strides": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "dilations": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "padding": "VALID",
+        "groups": 1,
+        "layer_disparity": 1,
+        "input_disparity": 1,
+        "batch_norm": false,
+        "elementwise_add": false,
+        "activation": "linear"
+      }
+    },
+    "rfdetr_mlp0/mul_and_add1": {
+      "type": "normalization",
+      "input": [
+        "rfdetr_mlp0/conv2"
+      ],
+      "output": [
+        "rfdetr_mlp0/ew_add1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          4,
+          145,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          4,
+          145,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/layer_scale2/Mul"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "elementwise_add": false,
+        "activation": "linear"
+      }
+    },
+    "rfdetr_mlp0/ew_add1": {
+      "type": "ew_add",
+      "input": [
+        "rfdetr_mlp0/mul_and_add1",
+        "rfdetr_mlp0/input_layer1"
+      ],
+      "output": [
+        "rfdetr_mlp0/output_layer1"
+      ],
+      "input_shapes": [
+        [
+          -1,
+          4,
+          145,
+          384
+        ],
+        [
+          -1,
+          4,
+          145,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          4,
+          145,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/Add_1"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "params": {
+        "activation": "linear"
+      }
+    },
+    "rfdetr_mlp0/output_layer1": {
+      "type": "output_layer",
+      "input": [
+        "rfdetr_mlp0/ew_add1"
+      ],
+      "output": [],
+      "input_shapes": [
+        [
+          -1,
+          4,
+          145,
+          384
+        ]
+      ],
+      "output_shapes": [
+        [
+          -1,
+          4,
+          145,
+          384
+        ]
+      ],
+      "original_names": [
+        "/backbone/backbone.0/encoder/encoder/encoder/layer.0/Add_1_output_0"
+      ],
+      "compilation_params": {},
+      "quantization_params": {},
+      "transposed": false,
+      "engine": "nn_core",
+      "io_type": "standard"
+    }
+  }
+}

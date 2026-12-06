@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-05T23:42:00.105563+00:00",
+  "stage": "compile",
+  "status": "ERROR",
+  "target": "hailo8",
+  "host": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "limitations": "Compiled front only. Hardware load and full detector accuracy still require separate validation.",
+  "dfc_version": "3.34.0",
+  "parsed_har_sha256": "f34fe2f9befd71ee8e269caa6d510ed70fb144ab9b8828ede83b9c61c4535d15",
+  "calibration_sha256": "7bbf7967cf49c0ef6fd5f5fe06661cb425afede6d9f950726f1fd81bcb6da7d9",
+  "parsed_input_shapes": [
+    [
+      [
+        -1,
+        384,
+        384,
+        3
+      ]
+    ]
+  ],
+  "optimization_policy": "CPU level0, compression0; vendor defaults otherwise; no extra normalization",
+  "calibration_samples_requested": 128,
+  "quantized_har_sha256": "aefe43a200f2683d7b673adb50f16763931b99ceb1b032d7702f7600f83b85b9",
+  "error_type": "BackendAllocatorException",
+  "error": "Compilation failed: Reshape is needed for layers: conv1, but adding a reshape has failed.",
+  "elapsed_seconds": 22.611170912
+}

@@ -97,8 +97,12 @@ Hardware is now received and verified. YOLOv8n ran on all 100 fixed images on Pi
 
 ## RF-DETR ONNX and split progress (6 December)
 
-[Diagnosis and reproduction](docs/rfdetr-onnx-and-split.md): the third-image mismatch is caused by an encoder TopK rank swap. Unmodified native/ONNX AP on 100 images differs by only 4.50e-7, although strict raw equality fails on10. A real patch-projection/front + remainder/back split matches full ONNX exactly on 100 images (200 checks), with an864KiB float boundary. Calibration inputs are prepared separately. DFC parsing is blocked because the compiler is not installed; no RF-DETR HEF or split NPU execution has been produced. [Reports and ONNX preview](experiments/rfdetr-onnx-validation/).
+[Diagnosis and reproduction](docs/rfdetr-onnx-and-split.md): the third-image mismatch is caused by an encoder TopK rank swap. Unmodified native/ONNX AP on 100 images differs by only 4.50e-7, although strict raw equality fails on10. A real patch-projection/front + remainder/back split matches full ONNX exactly on 100 images (200 checks), with an864KiB float boundary. Calibration inputs are prepared separately. That initial compiler blocker is resolved; actual compilation and hardware results follow below. [Reports and ONNX preview](experiments/rfdetr-onnx-validation/).
 
 ## Real RF-DETR Hailo + CPU prototype
 
-DFC 3.34 is installed and the patch front now parses, quantizes on128 train images and compiles to HEF. On the Pi, both full CPU and real Hailo-front/CPU-back processed100 images: AP54.515%/54.658%, mean model+decode396.74/407.36ms. This conservative split is 2.68% slower; preprocessing is excluded in both timings. [Build and interpretation](docs/dfc-and-hybrid.md), [hybrid preview](experiments/rfdetr-hybrid-pi/predictions-preview.jpg). The full-model DFC parser fails with an internal IndexError; that is recorded separately.
+DFC 3.34 is installed and the patch front now parses, quantizes on128 train images and compiles to HEF. On the Pi, both full CPU and real Hailo-front/CPU-back processed100 images: AP54.515%/54.658%, mean model+decode396.74/407.36ms. The first sweep was 2.68% slower, but balanced repeated timing finds no reliable difference; preprocessing is excluded in both timings. [Build and interpretation](docs/dfc-and-hybrid.md), [hybrid preview](experiments/rfdetr-hybrid-pi/predictions-preview.jpg). The full-model DFC parser fails with an internal IndexError; that is recorded separately.
+
+## Partition search and timing controls
+
+A second real CPU/Hailo/CPU prototype moves the first MLP residual block to Hailo. All100 images complete: AP54.577%, CPU54.515%; it is currently slower. Balanced repeated patch timing finds no reliable speed difference. [Methods, limitations and reproduction](docs/partition-search.md), [recorded evidence](experiments/rfdetr-partition-search/), [MLP predictions](experiments/rfdetr-partition-search/rfdetr-mlp0-pi/predictions-preview.jpg).

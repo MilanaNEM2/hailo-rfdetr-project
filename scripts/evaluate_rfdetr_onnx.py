@@ -14,6 +14,8 @@ from run_rfdetr import ROOT, file_hash, model_environment, save_json
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--limit', type=int, default=100)
+    p.add_argument('--onnx',default='models/rfdetr-nano-onnx/rfdetr-nano.onnx')
+    p.add_argument('--output-dir',default='artifacts/rfdetr-onnx-evaluation')
     args = p.parse_args()
     if not 1 <= args.limit <= 100:
         p.error('limit must be 1..100')
@@ -30,7 +32,7 @@ def main():
 
     torch.set_num_threads(4)
     torch.set_num_interop_threads(1)
-    out = ROOT/'artifacts/rfdetr-onnx-evaluation'
+    out = ROOT/args.output_dir
     (out/'annotated').mkdir(parents=True, exist_ok=True)
     manifest_path = ROOT/'datasets/coco2017/evaluation100.json'
     manifest = json.loads(manifest_path.read_text())
@@ -44,7 +46,7 @@ def main():
     options = ort.SessionOptions()
     options.intra_op_num_threads = 4
     options.inter_op_num_threads = 1
-    onnx_path = ROOT/'models/rfdetr-nano-onnx/rfdetr-nano.onnx'
+    onnx_path = ROOT/args.onnx
     session = ort.InferenceSession(str(onnx_path), options, providers=['CPUExecutionProvider'])
     if [v.name for v in session.get_outputs()] != ['dets', 'labels']:
         raise ValueError('Unrecognized output contract')

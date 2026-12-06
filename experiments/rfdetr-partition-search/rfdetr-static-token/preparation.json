@@ -1,0 +1,482 @@
+{
+  "source_sha256": "c976c7c74886d37f3700056539033ca1b9423c83ee6618ce3fbab9f1ba4bcfda",
+  "source_nodes": 769,
+  "original_comparison": [
+    {
+      "index": 0,
+      "outputs": [
+        {
+          "allclose": true,
+          "max_abs_error": 6.139278411865234e-05
+        },
+        {
+          "allclose": true,
+          "max_abs_error": 5.53131103515625e-05
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "outputs": [
+        {
+          "allclose": true,
+          "max_abs_error": 9.119510650634766e-05
+        },
+        {
+          "allclose": true,
+          "max_abs_error": 8.0108642578125e-05
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "outputs": [
+        {
+          "allclose": false,
+          "max_abs_error": 0.5783551931381226
+        },
+        {
+          "allclose": false,
+          "max_abs_error": 2.848679542541504
+        }
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "name": "embeddings",
+      "cut_index": 4,
+      "front_nodes": 5,
+      "boundary": [
+        {
+          "name": "/backbone/backbone.0/encoder/encoder/embeddings/Add_output_0",
+          "shape": [
+            1,
+            577,
+            384
+          ],
+          "bytes": 886272
+        }
+      ],
+      "boundary_bytes": 886272,
+      "contract": {
+        "front_inputs": [
+          "input"
+        ],
+        "back_outputs": [
+          "dets",
+          "labels"
+        ],
+        "boundary": [
+          {
+            "name": "/backbone/backbone.0/encoder/encoder/embeddings/Add_output_0",
+            "dtype": "FLOAT",
+            "shape": [
+              1,
+              577,
+              384
+            ]
+          }
+        ],
+        "status": "FLOAT_GRAPH_EXTRACTION_ONLY; neither part has been compiled for Hailo"
+      },
+      "float_checks": [
+        {
+          "index": 0,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 0,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 1,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 1,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 2,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 2,
+          "allclose": true,
+          "max_abs_error": 0.0
+        }
+      ],
+      "float_status": "PASS",
+      "front_sha256": "dfb0a4bef7003595decc803139c84d74ab47a8feafa18c0e5c18252c6c269c54"
+    },
+    {
+      "name": "norm1",
+      "cut_index": 11,
+      "front_nodes": 11,
+      "boundary": [
+        {
+          "name": "/backbone/backbone.0/encoder/encoder/embeddings/Concat_1_output_0",
+          "shape": [
+            4,
+            145,
+            384
+          ],
+          "bytes": 890880
+        },
+        {
+          "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/norm1/LayerNormalization_output_0",
+          "shape": [
+            4,
+            145,
+            384
+          ],
+          "bytes": 890880
+        }
+      ],
+      "boundary_bytes": 1781760,
+      "contract": {
+        "front_inputs": [
+          "input"
+        ],
+        "back_outputs": [
+          "dets",
+          "labels"
+        ],
+        "boundary": [
+          {
+            "name": "/backbone/backbone.0/encoder/encoder/embeddings/Concat_1_output_0",
+            "dtype": "FLOAT",
+            "shape": [
+              4,
+              145,
+              384
+            ]
+          },
+          {
+            "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/norm1/LayerNormalization_output_0",
+            "dtype": "FLOAT",
+            "shape": [
+              4,
+              145,
+              384
+            ]
+          }
+        ],
+        "status": "FLOAT_GRAPH_EXTRACTION_ONLY; neither part has been compiled for Hailo"
+      },
+      "float_checks": [
+        {
+          "index": 0,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 0,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 1,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 1,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 2,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 2,
+          "allclose": true,
+          "max_abs_error": 0.0
+        }
+      ],
+      "float_status": "PASS",
+      "front_sha256": "b8b77fff9c4ab189526355523f6142ce625ffe9d1707116e510ecde2b479a4ff"
+    },
+    {
+      "name": "qkv",
+      "cut_index": 17,
+      "front_nodes": 17,
+      "boundary": [
+        {
+          "name": "/backbone/backbone.0/encoder/encoder/embeddings/Concat_1_output_0",
+          "shape": [
+            4,
+            145,
+            384
+          ],
+          "bytes": 890880
+        },
+        {
+          "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Reshape_output_0",
+          "shape": [
+            4,
+            145,
+            6,
+            64
+          ],
+          "bytes": 890880
+        },
+        {
+          "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/query/Add_output_0",
+          "shape": [
+            4,
+            145,
+            384
+          ],
+          "bytes": 890880
+        },
+        {
+          "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/value/Add_output_0",
+          "shape": [
+            4,
+            145,
+            384
+          ],
+          "bytes": 890880
+        }
+      ],
+      "boundary_bytes": 3563520,
+      "contract": {
+        "front_inputs": [
+          "input"
+        ],
+        "back_outputs": [
+          "dets",
+          "labels"
+        ],
+        "boundary": [
+          {
+            "name": "/backbone/backbone.0/encoder/encoder/embeddings/Concat_1_output_0",
+            "dtype": "FLOAT",
+            "shape": [
+              4,
+              145,
+              384
+            ]
+          },
+          {
+            "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/Reshape_output_0",
+            "dtype": "FLOAT",
+            "shape": [
+              4,
+              145,
+              6,
+              64
+            ]
+          },
+          {
+            "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/query/Add_output_0",
+            "dtype": "FLOAT",
+            "shape": [
+              4,
+              145,
+              384
+            ]
+          },
+          {
+            "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/value/Add_output_0",
+            "dtype": "FLOAT",
+            "shape": [
+              4,
+              145,
+              384
+            ]
+          }
+        ],
+        "status": "FLOAT_GRAPH_EXTRACTION_ONLY; neither part has been compiled for Hailo"
+      },
+      "float_checks": [
+        {
+          "index": 0,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 0,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 1,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 1,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 2,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 2,
+          "allclose": true,
+          "max_abs_error": 0.0
+        }
+      ],
+      "float_status": "PASS",
+      "front_sha256": "622543635346cbf59737625a2d87f4d8ba1fe555a426369e9dee839578211484"
+    },
+    {
+      "name": "block1",
+      "cut_index": 45,
+      "front_nodes": 45,
+      "boundary": [
+        {
+          "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/Add_1_output_0",
+          "shape": [
+            4,
+            145,
+            384
+          ],
+          "bytes": 890880
+        }
+      ],
+      "boundary_bytes": 890880,
+      "contract": {
+        "front_inputs": [
+          "input"
+        ],
+        "back_outputs": [
+          "dets",
+          "labels"
+        ],
+        "boundary": [
+          {
+            "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/Add_1_output_0",
+            "dtype": "FLOAT",
+            "shape": [
+              4,
+              145,
+              384
+            ]
+          }
+        ],
+        "status": "FLOAT_GRAPH_EXTRACTION_ONLY; neither part has been compiled for Hailo"
+      },
+      "float_checks": [
+        {
+          "index": 0,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 0,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 1,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 1,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 2,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 2,
+          "allclose": true,
+          "max_abs_error": 0.0
+        }
+      ],
+      "float_status": "PASS",
+      "front_sha256": "98c4b0e4d4d4653b502f4f50509be11f1935b9936f0a2544333bb665518819a4"
+    },
+    {
+      "name": "block3",
+      "cut_index": 115,
+      "front_nodes": 115,
+      "boundary": [
+        {
+          "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.2/Add_1_output_0",
+          "shape": [
+            4,
+            145,
+            384
+          ],
+          "bytes": 890880
+        }
+      ],
+      "boundary_bytes": 890880,
+      "contract": {
+        "front_inputs": [
+          "input"
+        ],
+        "back_outputs": [
+          "dets",
+          "labels"
+        ],
+        "boundary": [
+          {
+            "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.2/Add_1_output_0",
+            "dtype": "FLOAT",
+            "shape": [
+              4,
+              145,
+              384
+            ]
+          }
+        ],
+        "status": "FLOAT_GRAPH_EXTRACTION_ONLY; neither part has been compiled for Hailo"
+      },
+      "float_checks": [
+        {
+          "index": 0,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 0,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 1,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 1,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 2,
+          "allclose": true,
+          "max_abs_error": 0.0
+        },
+        {
+          "index": 2,
+          "allclose": true,
+          "max_abs_error": 0.0
+        }
+      ],
+      "float_status": "PASS",
+      "front_sha256": "8a56ae0c28c9e55e619fde06bd8687b25bdea235dbba41a14e16257af7f7dbaf"
+    }
+  ],
+  "limitations": "Three-image float checks only. Simplification can change floating-point ordering; full task evaluation required before deployment."
+}

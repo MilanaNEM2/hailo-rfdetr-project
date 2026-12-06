@@ -21,6 +21,8 @@ def main():
     p.add_argument('--model', default='models/rfdetr-patch-split/front.onnx')
     p.add_argument('--output-dir', default='artifacts/dfc-parse-front')
     p.add_argument('--network-name', default='rfdetr_patch_front')
+    p.add_argument('--input-layout',choices=['NCHW','NHWC'],default='NCHW')
+    p.add_argument('--input-name',default='input')
     args = p.parse_args()
     path = ROOT/args.model
     out = ROOT/args.output_dir
@@ -47,7 +49,12 @@ def main():
                     from hailo_sdk_client import ClientRunner
                     report['stage'] = 'parse'
                     runner = ClientRunner(hw_arch='hailo8')
-                    runner.translate_onnx_model(str(path), args.network_name)
+                    extra={}
+                    if args.input_layout=='NHWC':
+                        from hailo_sdk_client.exposed_definitions import Dims
+                        extra['net_input_format']={args.input_name:[Dims.BATCH,Dims.HEIGHT,Dims.WIDTH,Dims.CHANNELS]}
+                    report['input_layout']=args.input_layout
+                    runner.translate_onnx_model(str(path), args.network_name,**extra)
                     runner.save_har(str(out/f'{args.network_name}.har'))
                     report.update(status='PARSED_NOT_COMPILED', stage='parse_complete')
     except Exception as error:

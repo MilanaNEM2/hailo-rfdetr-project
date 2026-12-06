@@ -106,3 +106,7 @@ DFC 3.34 is installed and the patch front now parses, quantizes on128 train imag
 ## Partition search and timing controls
 
 A second real CPU/Hailo/CPU prototype moves the first MLP residual block to Hailo. All100 images complete: AP54.577%, CPU54.515%; it is currently slower. Balanced repeated patch timing finds no reliable speed difference. [Methods, limitations and reproduction](docs/partition-search.md), [recorded evidence](experiments/rfdetr-partition-search/), [MLP predictions](experiments/rfdetr-partition-search/rfdetr-mlp0-pi/predictions-preview.jpg).
+
+## Latest: thread control and small measured speedup
+
+Allowing inactive ORT pools to sleep and disabling CPU QKV fusion gives 100-image AP54.695% versus CPU54.515%. Balanced repeated model+decode timing: CPU399.84ms, hybrid388.48ms, about2.84% less time; paired95% CI excludes zero. This is the combined configuration, not isolated NPU benefit. [Methods and reproduction](docs/thread-control.md), [results](experiments/rfdetr-thread-control/). Earlier slower runs remain as historical controls.

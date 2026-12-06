@@ -1,6 +1,6 @@
 # RF-DETR partition search, 6 December 2026
 
-Two real RF-DETR partitions now execute on Pi 5 + Hailo-8. Neither has demonstrated an end-to-end speedup. Only selected segments run on the NPU; this is not full RF-DETR NPU deployment.
+Historical partition search: two real RF-DETR partitions execute on Pi 5 + Hailo-8. These initial configurations did not demonstrate an end-to-end speedup. Later thread-pool and CPU-graph controls produce a small measured improvement; see `thread-control.md`. Only selected segments run on the NPU; this is not full RF-DETR NPU deployment.
 
 ## Measurements
 

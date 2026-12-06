@@ -1,0 +1,1282 @@
+{
+  "mean_model_ms": {
+    "original": 389.6306591665355,
+    "simplified": 413.18348663326105,
+    "split": 412.8102766666416
+  },
+  "image_count": 20,
+  "repeats": 3,
+  "disable_spinning": true,
+  "split_matches_simplified": true,
+  "raw_rows": [
+    {
+      "repeat": 0,
+      "index": 0,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 388.58855299986317
+    },
+    {
+      "repeat": 0,
+      "index": 0,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 411.89524499895924
+    },
+    {
+      "repeat": 0,
+      "index": 0,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.5972840008908
+    },
+    {
+      "repeat": 0,
+      "index": 1,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 412.2114860001602
+    },
+    {
+      "repeat": 0,
+      "index": 1,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 412.12274600002274
+    },
+    {
+      "repeat": 0,
+      "index": 1,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 388.9229600008548
+    },
+    {
+      "repeat": 0,
+      "index": 2,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 411.13119299916434
+    },
+    {
+      "repeat": 0,
+      "index": 2,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 388.943312000265
+    },
+    {
+      "repeat": 0,
+      "index": 2,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 411.92693099947064
+    },
+    {
+      "repeat": 0,
+      "index": 3,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 388.7784599992301
+    },
+    {
+      "repeat": 0,
+      "index": 3,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 411.70174599938036
+    },
+    {
+      "repeat": 0,
+      "index": 3,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.8788379983016
+    },
+    {
+      "repeat": 0,
+      "index": 4,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 412.76255999946443
+    },
+    {
+      "repeat": 0,
+      "index": 4,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 446.04994600013015
+    },
+    {
+      "repeat": 0,
+      "index": 4,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 391.3623059997917
+    },
+    {
+      "repeat": 0,
+      "index": 5,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 415.1099780010554
+    },
+    {
+      "repeat": 0,
+      "index": 5,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 389.08896000066306
+    },
+    {
+      "repeat": 0,
+      "index": 5,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 412.08928400010336
+    },
+    {
+      "repeat": 0,
+      "index": 6,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 389.0556269998342
+    },
+    {
+      "repeat": 0,
+      "index": 6,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 412.01772800013714
+    },
+    {
+      "repeat": 0,
+      "index": 6,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.07573099907313
+    },
+    {
+      "repeat": 0,
+      "index": 7,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 412.3026529996423
+    },
+    {
+      "repeat": 0,
+      "index": 7,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 411.9338950004021
+    },
+    {
+      "repeat": 0,
+      "index": 7,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 388.7055729992426
+    },
+    {
+      "repeat": 0,
+      "index": 8,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 411.52771300039603
+    },
+    {
+      "repeat": 0,
+      "index": 8,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 389.1046839999035
+    },
+    {
+      "repeat": 0,
+      "index": 8,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 412.8865600014251
+    },
+    {
+      "repeat": 0,
+      "index": 9,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 388.6791299992183
+    },
+    {
+      "repeat": 0,
+      "index": 9,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 412.38085799886903
+    },
+    {
+      "repeat": 0,
+      "index": 9,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.4511940006196
+    },
+    {
+      "repeat": 0,
+      "index": 10,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 411.22519499913324
+    },
+    {
+      "repeat": 0,
+      "index": 10,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 411.4884709997568
+    },
+    {
+      "repeat": 0,
+      "index": 10,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 389.07624000057695
+    },
+    {
+      "repeat": 0,
+      "index": 11,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 411.2018050000188
+    },
+    {
+      "repeat": 0,
+      "index": 11,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 389.20805400084646
+    },
+    {
+      "repeat": 0,
+      "index": 11,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 411.9834329994774
+    },
+    {
+      "repeat": 0,
+      "index": 12,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 407.32194799966237
+    },
+    {
+      "repeat": 0,
+      "index": 12,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 412.00841599857085
+    },
+    {
+      "repeat": 0,
+      "index": 12,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 412.1527300012531
+    },
+    {
+      "repeat": 0,
+      "index": 13,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 411.76554699995904
+    },
+    {
+      "repeat": 0,
+      "index": 13,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 411.52374999910535
+    },
+    {
+      "repeat": 0,
+      "index": 13,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 391.21497599990107
+    },
+    {
+      "repeat": 0,
+      "index": 14,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 411.33025199997064
+    },
+    {
+      "repeat": 0,
+      "index": 14,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 389.1853510012879
+    },
+    {
+      "repeat": 0,
+      "index": 14,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 411.93934199873183
+    },
+    {
+      "repeat": 0,
+      "index": 15,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 388.72601999901235
+    },
+    {
+      "repeat": 0,
+      "index": 15,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 411.63028799928725
+    },
+    {
+      "repeat": 0,
+      "index": 15,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.4451030000055
+    },
+    {
+      "repeat": 0,
+      "index": 16,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 412.0834349996585
+    },
+    {
+      "repeat": 0,
+      "index": 16,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 411.6509360010241
+    },
+    {
+      "repeat": 0,
+      "index": 16,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 389.10766699882515
+    },
+    {
+      "repeat": 0,
+      "index": 17,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 411.97702799945546
+    },
+    {
+      "repeat": 0,
+      "index": 17,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 389.11516799998935
+    },
+    {
+      "repeat": 0,
+      "index": 17,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 411.80028800044965
+    },
+    {
+      "repeat": 0,
+      "index": 18,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 388.8355950002733
+    },
+    {
+      "repeat": 0,
+      "index": 18,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 411.84432599948195
+    },
+    {
+      "repeat": 0,
+      "index": 18,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 413.8834120003594
+    },
+    {
+      "repeat": 0,
+      "index": 19,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 411.61834400008956
+    },
+    {
+      "repeat": 0,
+      "index": 19,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 412.77035899838666
+    },
+    {
+      "repeat": 0,
+      "index": 19,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 389.29100099994685
+    },
+    {
+      "repeat": 1,
+      "index": 0,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 411.47608600113017
+    },
+    {
+      "repeat": 1,
+      "index": 0,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 411.7830289997073
+    },
+    {
+      "repeat": 1,
+      "index": 0,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 388.8451869988785
+    },
+    {
+      "repeat": 1,
+      "index": 1,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 411.3299750006263
+    },
+    {
+      "repeat": 1,
+      "index": 1,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 389.1085399991425
+    },
+    {
+      "repeat": 1,
+      "index": 1,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 411.66955000153393
+    },
+    {
+      "repeat": 1,
+      "index": 2,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 389.41183499991894
+    },
+    {
+      "repeat": 1,
+      "index": 2,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 412.765898001453
+    },
+    {
+      "repeat": 1,
+      "index": 2,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.5011610010697
+    },
+    {
+      "repeat": 1,
+      "index": 3,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 412.7028619986959
+    },
+    {
+      "repeat": 1,
+      "index": 3,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 411.4564940009586
+    },
+    {
+      "repeat": 1,
+      "index": 3,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 390.0015179988259
+    },
+    {
+      "repeat": 1,
+      "index": 4,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 412.1486219992221
+    },
+    {
+      "repeat": 1,
+      "index": 4,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 389.09970599888766
+    },
+    {
+      "repeat": 1,
+      "index": 4,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 412.2256770006061
+    },
+    {
+      "repeat": 1,
+      "index": 5,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 388.61985499897855
+    },
+    {
+      "repeat": 1,
+      "index": 5,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 411.8228089992044
+    },
+    {
+      "repeat": 1,
+      "index": 5,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.6093280008499
+    },
+    {
+      "repeat": 1,
+      "index": 6,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 411.7694569995365
+    },
+    {
+      "repeat": 1,
+      "index": 6,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 411.5472180001234
+    },
+    {
+      "repeat": 1,
+      "index": 6,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 388.99893000052543
+    },
+    {
+      "repeat": 1,
+      "index": 7,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 411.6856979999284
+    },
+    {
+      "repeat": 1,
+      "index": 7,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 388.87070800046786
+    },
+    {
+      "repeat": 1,
+      "index": 7,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 411.8269579994376
+    },
+    {
+      "repeat": 1,
+      "index": 8,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 388.8563939999585
+    },
+    {
+      "repeat": 1,
+      "index": 8,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 412.2874380009307
+    },
+    {
+      "repeat": 1,
+      "index": 8,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 412.2307710003952
+    },
+    {
+      "repeat": 1,
+      "index": 9,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 411.8619390010281
+    },
+    {
+      "repeat": 1,
+      "index": 9,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 411.6104770000675
+    },
+    {
+      "repeat": 1,
+      "index": 9,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 388.8910229998146
+    },
+    {
+      "repeat": 1,
+      "index": 10,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 411.61423599987756
+    },
+    {
+      "repeat": 1,
+      "index": 10,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 388.9198189990566
+    },
+    {
+      "repeat": 1,
+      "index": 10,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 411.8225319998601
+    },
+    {
+      "repeat": 1,
+      "index": 11,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 389.3500039994251
+    },
+    {
+      "repeat": 1,
+      "index": 11,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 411.7334589991515
+    },
+    {
+      "repeat": 1,
+      "index": 11,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.5787930004444
+    },
+    {
+      "repeat": 1,
+      "index": 12,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 411.7529770010151
+    },
+    {
+      "repeat": 1,
+      "index": 12,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 411.34827499990934
+    },
+    {
+      "repeat": 1,
+      "index": 12,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 389.109189998635
+    },
+    {
+      "repeat": 1,
+      "index": 13,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 411.3346089998231
+    },
+    {
+      "repeat": 1,
+      "index": 13,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 390.52203800019925
+    },
+    {
+      "repeat": 1,
+      "index": 13,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 411.98810700007016
+    },
+    {
+      "repeat": 1,
+      "index": 14,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 388.6610989993642
+    },
+    {
+      "repeat": 1,
+      "index": 14,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 412.25379100069404
+    },
+    {
+      "repeat": 1,
+      "index": 14,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.2946829991415
+    },
+    {
+      "repeat": 1,
+      "index": 15,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 411.9134030006535
+    },
+    {
+      "repeat": 1,
+      "index": 15,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 411.3827389992366
+    },
+    {
+      "repeat": 1,
+      "index": 15,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 389.00963600099203
+    },
+    {
+      "repeat": 1,
+      "index": 16,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 411.47049800019886
+    },
+    {
+      "repeat": 1,
+      "index": 16,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 388.82856300006097
+    },
+    {
+      "repeat": 1,
+      "index": 16,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 411.97057099998347
+    },
+    {
+      "repeat": 1,
+      "index": 17,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 388.71547000053397
+    },
+    {
+      "repeat": 1,
+      "index": 17,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 411.72710899991216
+    },
+    {
+      "repeat": 1,
+      "index": 17,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.6974429998663
+    },
+    {
+      "repeat": 1,
+      "index": 18,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 418.9546249999694
+    },
+    {
+      "repeat": 1,
+      "index": 18,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 417.49259199968947
+    },
+    {
+      "repeat": 1,
+      "index": 18,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 390.7875940003578
+    },
+    {
+      "repeat": 1,
+      "index": 19,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 414.61121199972695
+    },
+    {
+      "repeat": 1,
+      "index": 19,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 388.77634100026626
+    },
+    {
+      "repeat": 1,
+      "index": 19,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 411.66364600030647
+    },
+    {
+      "repeat": 2,
+      "index": 0,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 411.06942599981267
+    },
+    {
+      "repeat": 2,
+      "index": 0,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 388.96198899965384
+    },
+    {
+      "repeat": 2,
+      "index": 0,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 412.0353130001604
+    },
+    {
+      "repeat": 2,
+      "index": 1,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 389.18610000109766
+    },
+    {
+      "repeat": 2,
+      "index": 1,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 412.32805299841857
+    },
+    {
+      "repeat": 2,
+      "index": 1,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 410.98977900037426
+    },
+    {
+      "repeat": 2,
+      "index": 2,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 411.59920300015074
+    },
+    {
+      "repeat": 2,
+      "index": 2,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 417.2985389996029
+    },
+    {
+      "repeat": 2,
+      "index": 2,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 400.3897719994711
+    },
+    {
+      "repeat": 2,
+      "index": 3,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 415.2287109991448
+    },
+    {
+      "repeat": 2,
+      "index": 3,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 390.8039280013327
+    },
+    {
+      "repeat": 2,
+      "index": 3,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 411.80998000163527
+    },
+    {
+      "repeat": 2,
+      "index": 4,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 389.09037799930957
+    },
+    {
+      "repeat": 2,
+      "index": 4,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 412.2417389990005
+    },
+    {
+      "repeat": 2,
+      "index": 4,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.2060749994271
+    },
+    {
+      "repeat": 2,
+      "index": 5,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 411.621704000936
+    },
+    {
+      "repeat": 2,
+      "index": 5,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 411.34940899974026
+    },
+    {
+      "repeat": 2,
+      "index": 5,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 388.7748429988278
+    },
+    {
+      "repeat": 2,
+      "index": 6,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 411.13383499941847
+    },
+    {
+      "repeat": 2,
+      "index": 6,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 388.7315840001975
+    },
+    {
+      "repeat": 2,
+      "index": 6,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 411.9953320005152
+    },
+    {
+      "repeat": 2,
+      "index": 7,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 388.77001000037126
+    },
+    {
+      "repeat": 2,
+      "index": 7,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 412.1403319986712
+    },
+    {
+      "repeat": 2,
+      "index": 7,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.42561199922056
+    },
+    {
+      "repeat": 2,
+      "index": 8,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 411.6420009995636
+    },
+    {
+      "repeat": 2,
+      "index": 8,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 413.3619770000223
+    },
+    {
+      "repeat": 2,
+      "index": 8,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 388.81856500120193
+    },
+    {
+      "repeat": 2,
+      "index": 9,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 415.40497099958884
+    },
+    {
+      "repeat": 2,
+      "index": 9,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 388.93880499927036
+    },
+    {
+      "repeat": 2,
+      "index": 9,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 412.2466839999106
+    },
+    {
+      "repeat": 2,
+      "index": 10,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 389.00039899999683
+    },
+    {
+      "repeat": 2,
+      "index": 10,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 411.43707599985646
+    },
+    {
+      "repeat": 2,
+      "index": 10,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.4389289989049
+    },
+    {
+      "repeat": 2,
+      "index": 11,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 411.5007609998429
+    },
+    {
+      "repeat": 2,
+      "index": 11,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 411.1984470000607
+    },
+    {
+      "repeat": 2,
+      "index": 11,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 388.8876769997296
+    },
+    {
+      "repeat": 2,
+      "index": 12,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 411.29198399903544
+    },
+    {
+      "repeat": 2,
+      "index": 12,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 389.18263999948977
+    },
+    {
+      "repeat": 2,
+      "index": 12,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 411.81014999892795
+    },
+    {
+      "repeat": 2,
+      "index": 13,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 388.736622999204
+    },
+    {
+      "repeat": 2,
+      "index": 13,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 413.07836799933284
+    },
+    {
+      "repeat": 2,
+      "index": 13,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.37939199870743
+    },
+    {
+      "repeat": 2,
+      "index": 14,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 411.78524200040556
+    },
+    {
+      "repeat": 2,
+      "index": 14,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 410.85631800160627
+    },
+    {
+      "repeat": 2,
+      "index": 14,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 389.25089899930754
+    },
+    {
+      "repeat": 2,
+      "index": 15,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 410.82130200084066
+    },
+    {
+      "repeat": 2,
+      "index": 15,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 388.75832699886814
+    },
+    {
+      "repeat": 2,
+      "index": 15,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 478.3760919999622
+    },
+    {
+      "repeat": 2,
+      "index": 16,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 389.60218300053384
+    },
+    {
+      "repeat": 2,
+      "index": 16,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 411.9587019995379
+    },
+    {
+      "repeat": 2,
+      "index": 16,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.02156700071646
+    },
+    {
+      "repeat": 2,
+      "index": 17,
+      "position": 0,
+      "mode": "simplified",
+      "model_ms": 411.8906679996144
+    },
+    {
+      "repeat": 2,
+      "index": 17,
+      "position": 1,
+      "mode": "split",
+      "model_ms": 424.86259399993287
+    },
+    {
+      "repeat": 2,
+      "index": 17,
+      "position": 2,
+      "mode": "original",
+      "model_ms": 388.46001000092656
+    },
+    {
+      "repeat": 2,
+      "index": 18,
+      "position": 0,
+      "mode": "split",
+      "model_ms": 411.78330600087065
+    },
+    {
+      "repeat": 2,
+      "index": 18,
+      "position": 1,
+      "mode": "original",
+      "model_ms": 388.8595839998743
+    },
+    {
+      "repeat": 2,
+      "index": 18,
+      "position": 2,
+      "mode": "simplified",
+      "model_ms": 411.6104410004482
+    },
+    {
+      "repeat": 2,
+      "index": 19,
+      "position": 0,
+      "mode": "original",
+      "model_ms": 388.94019899998966
+    },
+    {
+      "repeat": 2,
+      "index": 19,
+      "position": 1,
+      "mode": "simplified",
+      "model_ms": 411.63879800114955
+    },
+    {
+      "repeat": 2,
+      "index": 19,
+      "position": 2,
+      "mode": "split",
+      "model_ms": 411.46421000121336
+    }
+  ],
+  "hashes": {
+    "original": "af42c866b8dd541e04a02dee85f1fb97d7b216f7f09ff8877870ab3d272a48a2",
+    "simplified": "6b315a41495da18e78b44453c33294c576f6a709e79fd35701c2f0edcf6b44c4",
+    "pre": "660fb948c67a1317137be098ea44bbb5a397919ac2a743a4136196794a9f79d8",
+    "middle": "0239ec12bcec0b66231fe57dbec149dae5b851efe46b39d675d0f740e7f969e6",
+    "back": "08598064dc7b24396c077cdb3b0ab172aea2be9c71df50ea16f9312ed043cc02"
+  },
+  "scope": "Frozen tensor to raw outputs; excludes decoding, preprocessing and IO.",
+  "limitations": "Development timing only. Cyclic order balanced over repeats. No NPU calls or power measurement."
+}

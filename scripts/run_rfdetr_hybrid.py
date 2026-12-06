@@ -55,6 +55,7 @@ def main():
     p.add_argument('--back',default='models/rfdetr-patch-split/back.onnx')
     p.add_argument('--pre',default=None,help='Optional CPU pre-part for an internal NPU segment')
     p.add_argument('--alternate-order',action='store_true',help='Alternate CPU/hybrid first per image')
+    p.add_argument('--disable-spinning',action='store_true',help='Let inactive ORT worker pools sleep')
     args = p.parse_args()
     if not 1<=args.limit<=100:
         p.error('limit must be 1..100')
@@ -78,6 +79,9 @@ def main():
     options = ort.SessionOptions()
     options.intra_op_num_threads=4
     options.inter_op_num_threads=1
+    if args.disable_spinning:
+        options.add_session_config_entry('session.intra_op.allow_spinning','0')
+        options.add_session_config_entry('session.inter_op.allow_spinning','0')
     full_path=ROOT/'models/rfdetr-nano-onnx/rfdetr-nano.onnx'
     back_path=ROOT/args.back
     hef_path=ROOT/args.hef
@@ -167,6 +171,7 @@ def main():
         'back_onnx_sha256':sha(back_path),'evaluation_tensors_sha256':metadata['sha256'],
         'hailort':hp.__version__,'onnxruntime':ort.__version__,'threads':4,'batch_size':1,'warmup_excluded':2,
         'hef_file':args.hef,'back_file':args.back,'back_input_shape':back.get_inputs()[0].shape,
+        'disable_spinning':args.disable_spinning,
         'pre_file':args.pre,'pre_sha256':sha(ROOT/args.pre) if args.pre else None,
         'order':'Alternating first mode by image' if args.alternate_order else 'CPU first on every image',
         'boundary':'HEF dequantized NHWC -> explicitly validated image/token layout -> ONNX CPU back',

@@ -20,6 +20,7 @@ def main():
     p.add_argument('--back',default='models/rfdetr-patch-split/back.onnx')
     p.add_argument('--hef',default='models/rfdetr-patch-front.hef')
     p.add_argument('--output-dir',default='artifacts/rfdetr-profile')
+    p.add_argument('--disable-spinning',action='store_true')
     args=p.parse_args()
     if not 1<=args.images<=100 or not 1<=args.repeats<=10:p.error('Invalid count')
     import numpy as np
@@ -30,6 +31,9 @@ def main():
     meta=json.loads((path.parent/'metadata.json').read_text());assert sha(path)==meta['sha256']
     data=np.load(path,mmap_mode='r');manifest=json.loads((ROOT/'datasets/coco2017/evaluation100.json').read_text())
     opt=ort.SessionOptions();opt.intra_op_num_threads=4;opt.inter_op_num_threads=1
+    if args.disable_spinning:
+        opt.add_session_config_entry('session.intra_op.allow_spinning','0')
+        opt.add_session_config_entry('session.inter_op.allow_spinning','0')
     full=ort.InferenceSession(str(ROOT/'models/rfdetr-nano-onnx/rfdetr-nano.onnx'),opt,providers=['CPUExecutionProvider'])
     back=ort.InferenceSession(str(ROOT/args.back),opt,providers=['CPUExecutionProvider'])
     pre=ort.InferenceSession(str(ROOT/args.pre),opt,providers=['CPUExecutionProvider']) if args.pre else None
@@ -92,7 +96,7 @@ def main():
             operators[event.get('args',{}).get('op_name','unknown')]+=event.get('dur',0)/1000/5
             nodes[event['name']]+=event.get('dur',0)/1000/5
     report={'image_count':args.images,'repeats':args.repeats,'trials_per_mode':args.images*args.repeats,
-        'hef':args.hef,'back':args.back,'pre':args.pre,
+        'hef':args.hef,'back':args.back,'pre':args.pre,'disable_spinning':args.disable_spinning,
         'order':'Alternating first mode by image and repeat; two warmups per mode',
         'mean_ms':summary,'paired_delta_ms':float(delta.mean()),
         'image_cluster_bootstrap_95ci_ms':list(map(float,np.percentile(boot,[2.5,97.5]))),

@@ -57,3 +57,7 @@ Installed user-downloaded DFC 3.34 in isolated WSL Ubuntu/Python 3.12; pip check
 ## Partition search and repeated timing, 6 December 2026
 
 Five prefix candidates were tested across three exact-layout variants. Embeddings compile fails in allocator; normalization prefix parses but remains uncompiled; larger prefixes hit Split/Softmax restrictions. A 12-node first MLP residual block compiles and runs on real Hailo between two CPU parts. Float recomposition is exact on100 images; hardware AP54.577% versus CPU54.515%. Balanced MLP timing402.15/443.49ms shows slowdown. CPU QKV fusion control reduces hybrid to426.10ms but is timing-only. Repeated balanced patch timing404.02/402.99ms has a CI spanning zero, correcting the earlier single-sweep slowdown interpretation. See `partition-search.md` and `experiments/rfdetr-partition-search/`.
+
+## Thread-pool control and first small speedup, 6 December 2026
+
+CPU-only recomposition control found a large default-spinning penalty; disabling active waiting removes the split-vs-simplified mean gap. Combined no-spin plus QKV-disabled CPU parts with the same MLP HEF now complete100 images at AP0.546954375 (CPU0.545152025). Balanced20x3 timing399.84/388.48ms, paired difference-11.36ms,95%CI[-13.26,-8.41]ms. About2.84% reduction, not isolated NPU attribution. No throttling. See `thread-control.md`.

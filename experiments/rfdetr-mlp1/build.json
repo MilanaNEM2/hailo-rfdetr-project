@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-12-06T01:28:49.420065+00:00",
+  "stage": "compile_complete",
+  "status": "COMPILED_NOT_HARDWARE_VALIDATED",
+  "target": "hailo8",
+  "host": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "limitations": "Compiled front only. Hardware load and full detector accuracy still require separate validation.",
+  "dfc_version": "3.34.0",
+  "parsed_har_sha256": "2f4eb0c493376e12f7eb3551d7f9d448377f468e0a2d86c13a51e949ae82e16b",
+  "calibration_sha256": "0cbdfc3ed9a85d0a100eaf965e6eef0e93237aa4b325f06c7edaf82de1273dc5",
+  "parsed_input_shapes": [
+    [
+      [
+        -1,
+        4,
+        145,
+        384
+      ],
+      [
+        -1,
+        4,
+        145,
+        384
+      ]
+    ]
+  ],
+  "optimization_policy": "CPU level0, compression0; vendor defaults otherwise; no extra normalization",
+  "calibration_samples_requested": 128,
+  "quantized_har_sha256": "7627787f2bf84f0eff8940a82879807acb55ba498daed2d3476d5a1d6187bc11",
+  "hef_sha256": "46515128abc687c544a49cc7f13467e4176b03842f842322e3dce9ad8d9d8d7a",
+  "hef_bytes": 1360666,
+  "elapsed_seconds": 37.411764923
+}

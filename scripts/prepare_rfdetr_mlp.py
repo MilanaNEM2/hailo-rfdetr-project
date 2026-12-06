@@ -5,6 +5,7 @@ The middle accepts [1,4,145,384], an added size-one outer axis over the exact
 on each token, so this axis does not mix tokens or alter the trained weights.
 """
 from copy import deepcopy
+import argparse
 import json
 from pathlib import Path
 import sys
@@ -18,13 +19,20 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--layer',type=int,default=0)
+    parser.add_argument('--source',default='models/rfdetr-candidates/simplified.onnx')
+    parser.add_argument('--model-dir',default='models/rfdetr-mlp0')
+    parser.add_argument('--output-dir',default='artifacts/rfdetr-mlp0')
+    args=parser.parse_args()
+    if not 0<=args.layer<12:parser.error('Encoder layer must be 0..11')
     sys.path.insert(0,str(ROOT/'src'))
     from hailo_project.graph import split_model
-    source=ROOT/'models/rfdetr-candidates/simplified.onnx';model=onnx.load(source)
-    start=next(i for i,n in enumerate(model.graph.node) if n.name.endswith('/layer.0/norm2/LayerNormalization'))
-    end=next(i for i,n in enumerate(model.graph.node) if n.name.endswith('/layer.0/Add_1'))
+    source=ROOT/args.source;model=onnx.load(source)
+    start=next(i for i,n in enumerate(model.graph.node) if n.name.endswith(f'/layer.{args.layer}/norm2/LayerNormalization'))
+    end=next(i for i,n in enumerate(model.graph.node) if n.name.endswith(f'/layer.{args.layer}/Add_1'))
     before=model.graph.node[start].input[0];after=model.graph.node[end].output[0]
-    directory=ROOT/'models/rfdetr-mlp0';directory.mkdir(exist_ok=True)
+    directory=ROOT/args.model_dir;directory.mkdir(parents=True,exist_ok=True)
     split_model(source,[before],directory/'pre-cut');split_model(source,[after],directory/'post-cut')
     middle=[deepcopy(n) for n in model.graph.node[start:end+1]]
     allowed={'LayerNormalization','MatMul','Add','Div','Erf','Mul'}
@@ -36,12 +44,15 @@ def main():
         for i,name in enumerate(n.input):
             if name==before:n.input[i]='tokens'
     used={i for n in middle for i in n.input}
-    graph=helper.make_graph(middle,'rfdetr_mlp0',[helper.make_tensor_value_info('tokens',TensorProto.FLOAT,[1,4,145,384])],
+    graph=helper.make_graph(middle,f'rfdetr_mlp{args.layer}',[helper.make_tensor_value_info('tokens',TensorProto.FLOAT,[1,4,145,384])],
         [helper.make_tensor_value_info(after,TensorProto.FLOAT,[1,4,145,384])],
         initializer=[deepcopy(v) for k,v in constants.items() if k in used])
     m=helper.make_model(graph,opset_imports=list(model.opset_import));m.ir_version=model.ir_version
     onnx.checker.check_model(m);onnx.save(m,directory/'middle.onnx')
     opt=ort.SessionOptions();opt.intra_op_num_threads=4
+    opt.inter_op_num_threads=1
+    opt.add_session_config_entry('session.intra_op.allow_spinning','0')
+    opt.add_session_config_entry('session.inter_op.allow_spinning','0')
     paths={'full':source,'pre':directory/'pre-cut/front.onnx','middle':directory/'middle.onnx','back':directory/'post-cut/back.onnx'}
     sessions={k:ort.InferenceSession(str(v),opt,providers=['CPUExecutionProvider']) for k,v in paths.items()}
     inputs=np.load(ROOT/'artifacts/rfdetr-eval-inputs/evaluation100-nchw.npy',mmap_mode='r');checks=[]
@@ -52,8 +63,10 @@ def main():
         actual=sessions['back'].run(None,{after:transformed.reshape(4,145,384)})
         checks.append({'index':i,'allclose':all(np.allclose(x,y,rtol=1e-3,atol=1e-4) for x,y in zip(expected,actual)),
                        'max_abs_error':max(float(np.abs(x-y).max()) for x,y in zip(expected,actual))})
-    out=ROOT/'artifacts/rfdetr-mlp0';out.mkdir(exist_ok=True)
+    out=ROOT/args.output_dir;out.mkdir(parents=True,exist_ok=True)
     report={'status':'PASS' if all(x['allclose'] for x in checks) else 'NUMERICAL_MISMATCH',
+        'layer':args.layer,'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),
+        'model_hashes':{k:hashlib.sha256(v.read_bytes()).hexdigest() for k,v in paths.items()},
         'middle_nodes':len(middle),'before':before,'after':after,'middle_shape':[1,4,145,384],
         'input_bytes':4*145*384*4,'output_bytes':4*145*384*4,'image_count':100,'checks':checks,
         'limitations':'CPU float three-part validation against simplified graph. No DFC/hardware result implied.'}

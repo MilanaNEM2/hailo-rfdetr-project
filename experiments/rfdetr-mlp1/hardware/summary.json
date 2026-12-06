@@ -1,0 +1,70 @@
+{
+  "status": "COMPLETE",
+  "created_utc": "2026-12-06T01:32:01.039730+00:00",
+  "image_count": 100,
+  "metrics": {
+    "cpu": {
+      "ap50_95": 0.5451520245352679,
+      "ap50": 0.7250702933229657,
+      "ap75": 0.5904980497361944
+    },
+    "hybrid": {
+      "ap50_95": 0.5508124354187779,
+      "ap50": 0.7315871458565327,
+      "ap75": 0.5967599758022792
+    }
+  },
+  "timing_ms": {
+    "cpu_model_ms": {
+      "mean": 390.7064244900721,
+      "median": 389.64199399924837,
+      "p95": 394.0108612003314
+    },
+    "cpu_with_decode_ms": {
+      "mean": 400.0773591001416,
+      "median": 399.0124365009251,
+      "p95": 403.31686434947187
+    },
+    "hybrid_model_ms": {
+      "mean": 382.2493081799803,
+      "median": 376.6858010003489,
+      "p95": 401.6455985497487
+    },
+    "hybrid_with_decode_ms": {
+      "mean": 391.7500224997275,
+      "median": 386.08723299967096,
+      "p95": 410.9856939488054
+    }
+  },
+  "hef_sha256": "46515128abc687c544a49cc7f13467e4176b03842f842322e3dce9ad8d9d8d7a",
+  "full_onnx_sha256": "af42c866b8dd541e04a02dee85f1fb97d7b216f7f09ff8877870ab3d272a48a2",
+  "back_onnx_sha256": "6e756f75d4449e5ec6581f39182c68726940b898e6aec46de9d5c206758d0d35",
+  "evaluation_tensors_sha256": "c9a940cee61e6f2c446cd45109d2be63e2cdc04cb7e19f5ca65ebd40ff216043",
+  "hailort": "4.23.0",
+  "onnxruntime": "1.32.0",
+  "threads": 4,
+  "batch_size": 1,
+  "warmup_excluded": 2,
+  "hef_file": "models/rfdetr-mlp1.hef",
+  "back_file": "models/rfdetr-mlp1/post-cut/back.onnx",
+  "back_input_shape": [
+    4,
+    145,
+    384
+  ],
+  "disable_spinning": true,
+  "pre_file": "models/rfdetr-mlp1/pre-cut/front.onnx",
+  "pre_sha256": "f8b01ec2835b1af3d1a28369207e19a92323eb3d6fcac9c3612c2cbcdd46694a",
+  "order": "Alternating first mode by image",
+  "boundary": "HEF dequantized NHWC -> explicitly validated image/token layout -> ONNX CPU back",
+  "telemetry_before": {
+    "measure_temp": "temp=42.8'C",
+    "get_throttled": "throttled=0x0"
+  },
+  "telemetry_after": {
+    "measure_temp": "temp=58.2'C",
+    "get_throttled": "throttled=0x0"
+  },
+  "timing_scope": "Already preprocessed tensor through model and NumPy box decoding. Excludes JPEG decoding, resize/normalization, disk IO, rendering/loading. Hybrid includes host quantization, HailoRT/PCIe, boundary transpose and CPU back.",
+  "limitations": "Only the selected segment runs on NPU, not full RF-DETR. Small development set; no power measurement. Single exploratory sweep; order recorded separately."
+}

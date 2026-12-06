@@ -4,6 +4,7 @@ Run on the Pi. All ORT sessions use four threads with spinning disabled.
 Times cover frozen input tensor to raw outputs, with no decoding or image IO.
 """
 import json
+import argparse
 import subprocess
 import time
 import numpy as np
@@ -13,6 +14,9 @@ from run_rfdetr_hybrid import ROOT, sha
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--layer',type=int,choices=[0,1],default=0)
+    args=parser.parse_args()
     paths = {
         'original': 'models/rfdetr-nano-onnx/rfdetr-nano.onnx',
         'rewritten': 'models/rfdetr-noqkvfusion/simplified.onnx',
@@ -20,6 +24,10 @@ def main():
         'middle': 'models/rfdetr-mlp0/middle.onnx',
         'back': 'models/rfdetr-noqkvfusion/post-cut/back.onnx',
     }
+    if args.layer:
+        paths.update(pre=f'models/rfdetr-mlp{args.layer}/pre-cut/front.onnx',
+                     middle=f'models/rfdetr-mlp{args.layer}/middle.onnx',
+                     back=f'models/rfdetr-mlp{args.layer}/post-cut/back.onnx')
     opt = ort.SessionOptions()
     opt.intra_op_num_threads = 4
     opt.inter_op_num_threads = 1
@@ -31,7 +39,7 @@ def main():
     metadata = json.loads((source.parent/'metadata.json').read_text())
     assert sha(source) == metadata['sha256']
     inputs = np.load(source, mmap_mode='r')
-    hef_path = ROOT/'models/rfdetr-mlp0.hef'
+    hef_path = ROOT/f'models/rfdetr-mlp{args.layer}.hef'
     hef = hp.HEF(str(hef_path))
     iv, ov = hef.get_input_vstream_infos()[0], hef.get_output_vstream_infos()[0]
     if tuple(iv.shape) != (4,145,384):
@@ -85,7 +93,7 @@ def main():
         boot = rng.choice(delta,size=(10000,len(delta)),replace=True).mean(axis=1)
         differences[baseline] = dict(hybrid_minus_baseline_ms=float(delta.mean()),
             image_cluster_bootstrap_95ci_ms=list(map(float,np.percentile(boot,[2.5,97.5]))))
-    report = dict(mean_model_ms=means,hybrid_comparisons=differences,
+    report = dict(layer=args.layer,mean_model_ms=means,hybrid_comparisons=differences,
         image_count=20,repeats=4,trials_per_mode=80,
         cpu_split_matches_rewritten=all(checks),raw_rows=rows,
         hashes={**{k:sha(ROOT/p) for k,p in paths.items()},'hef':sha(hef_path)},
@@ -93,7 +101,8 @@ def main():
         order='Four cyclic orders; each mode occupies each position once per image.',
         scope='Model only; excludes decoding, preprocessing, IO and loading.',
         limitations='Fixed development subset; same HEF as previous run. CPU split and hybrid share pre/back. No power measurement; five resident ORT sessions, all no-spin.')
-    out = ROOT/'artifacts/rfdetr-hailo-contribution.json'
+    suffix=f'-mlp{args.layer}' if args.layer else ''
+    out = ROOT/f'artifacts/rfdetr-hailo-contribution{suffix}.json'
     out.write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k!='raw_rows'},indent=2))
     if not all(checks): raise SystemExit('CPU split validation failed')

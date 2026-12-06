@@ -65,3 +65,7 @@ CPU-only recomposition control found a large default-spinning penalty; disabling
 ## Isolated Hailo contribution, 6 December 2026
 
 Four-way same-run control,20images x4repeats, cyclic order, all ORT pools no-spin: original389.22ms, rewritten389.35ms, CPU split389.00ms, hybrid377.61ms model-only. Hybrid-vs-identical-CPU-split difference-11.39ms,95%CI[-11.86,-10.82]ms. CPU recomposition checks pass. This isolates a small actual MLP offload benefit on the development workload. Raw320rows and model hashes saved in `experiments/rfdetr-thread-control/hailo-contribution.json`.
+
+## Second MLP individually validated, 6 December 2026
+
+Generalized extraction to select an encoder layer and separate output paths. Layer1 float CPU recomposition exact on100 images,128disjoint train-image features calibrated. HEF1360666bytes compiles and runs.100-image AP0.550812435 versus CPU0.545152025; first-sweep model+decode400.08/391.75ms but p95 worsens403.32/410.99ms. Balanced four-way model-only original391.17ms, rewritten390.84ms, CPU split391.52ms, hybrid379.07ms; isolated savings12.46ms with95%CI[-12.85,-12.15]. Only layer1 is offloaded; combined layer0+layer1 remains future work. See `mlp1-offload.md`.

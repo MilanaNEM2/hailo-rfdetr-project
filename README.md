@@ -112,3 +112,7 @@ A second real CPU/Hailo/CPU prototype moves the first MLP residual block to Hail
 Allowing inactive ORT pools to sleep and disabling CPU QKV fusion gives 100-image AP54.695% versus CPU54.515%. Balanced repeated model+decode timing: CPU399.84ms, hybrid388.48ms, about2.84% less time; paired95% CI excludes zero. This is the combined configuration, not isolated NPU benefit. [Methods and reproduction](docs/thread-control.md), [results](experiments/rfdetr-thread-control/). Earlier slower runs remain as historical controls.
 
 Four-way follow-up now isolates the offload benefit: model-only means originalCPU389.22ms, rewrittenCPU389.35ms, CPU split389.00ms, hybrid377.61ms. Hybrid is11.39ms faster than the same CPU split, with exploratory95%CI[-11.86,-10.82]ms. See the follow-up in [thread controls](docs/thread-control.md).
+
+## Second MLP individually validated
+
+Encoder layer1 now also compiles and runs on Hailo. Its100-image AP is55.081% versus CPU54.515%; balanced model-only timing391.17/379.07ms, about3.09% less time. First-sweep p95 worsens despite a better mean. This offloads only layer1; both blocks together are not yet validated. [Methods and reproduction](docs/mlp1-offload.md), [results](experiments/rfdetr-mlp1/).

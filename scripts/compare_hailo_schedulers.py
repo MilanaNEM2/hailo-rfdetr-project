@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import re
 import numpy as np
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -18,12 +19,15 @@ def main():
     action.add_argument('--block',type=int,choices=range(4))
     action.add_argument('--collect',action='store_true')
     p.add_argument('--images',type=int,choices=range(1,6),default=3)
+    p.add_argument('--series',default='')
     args=p.parse_args()
+    if args.series and not re.fullmatch(r'[a-z0-9-]+',args.series):p.error('Invalid series name')
     if args.block is not None:
         subprocess.run([sys.executable,str(ROOT/'scripts/safe_scheduler_chunk.py'),
-                        '--block',str(args.block),'--images',str(args.images)],check=True)
+                        '--block',str(args.block),'--images',str(args.images),'--series',args.series],check=True)
         return
-    out=ROOT/'artifacts/rfdetr-safe-scheduler';blocks=[]
+    suffix=f'-{args.series}' if args.series else ''
+    out=ROOT/f'artifacts/rfdetr-safe-scheduler{suffix}';blocks=[]
     for i,scheduler in enumerate(['manual','round-robin','round-robin','manual']):
         directory=out/f'block{i}-{scheduler}'
         guard=directory/'guard/guard-summary.json';summary=directory/'workload/summary.json'

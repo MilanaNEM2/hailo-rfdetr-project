@@ -24,6 +24,10 @@ def main():
     p.add_argument('--dual-only',action='store_true',help='Profile only original CPU and two-block hybrid')
     p.add_argument('--repeats',type=int,default=None,help='Optional short profile repeat count (1..4)')
     p.add_argument('--allow-unguarded',action='store_true',help='Explicit historical reproduction without supervisor')
+    p.add_argument('--manifest',default='datasets/coco2017/evaluation100.json')
+    p.add_argument('--inputs',default='artifacts/rfdetr-eval-inputs/evaluation100-nchw.npy')
+    p.add_argument('--start',type=int,default=0)
+    p.add_argument('--skip-metrics',action='store_true',help='Save detections for one later whole-holdout evaluation')
     args=p.parse_args()
     if os.environ.get('HAILO_GUARDED_RUN')!='1' and not args.allow_unguarded:
         p.error('Use scripts/guarded_run.py or scripts/safe_scheduler_chunk.py. Direct long runs are disabled by default.')
@@ -43,12 +47,14 @@ def main():
     sessions={k:ort.InferenceSession(str(ROOT/v),opt,providers=['CPUExecutionProvider']) for k,v in paths.items()}
     def cpu(key,x):
         s=sessions[key];return s.run(None,{s.get_inputs()[0].name:x})
-    source=ROOT/'artifacts/rfdetr-eval-inputs/evaluation100-nchw.npy'
+    source=ROOT/args.inputs
     metadata=json.loads((source.parent/'metadata.json').read_text());assert sha(source)==metadata['sha256']
     data=np.load(source,mmap_mode='r')
-    manifest=json.loads((ROOT/'datasets/coco2017/evaluation100.json').read_text())
+    manifest=json.loads((ROOT/args.manifest).read_text())
     assert metadata['image_ids']==[i['image_id'] for i in manifest['images']]
+    if data.shape!=(len(manifest['images']),3,384,384):raise ValueError('Input tensor shape mismatch')
     count=min(20,args.limit) if args.profile else args.limit
+    if args.start<0 or args.start+count>len(manifest['images']):p.error('Chunk outside manifest')
     repeats=(args.repeats or 4) if args.profile else 1
     modes=['original','mlp0','mlp1','dual'] if args.profile else ['original','dual']
     if args.dual_only:modes=['original','dual']
@@ -105,8 +111,8 @@ def main():
         for mode in modes:
             for _ in range(2):run(mode,data[:1].copy())
         for repeat in range(repeats):
-            for i,item in enumerate(manifest['images'][:count]):
-                offset=(repeat+i)%len(modes);x=data[i:i+1].copy()
+            for i,item in enumerate(manifest['images'][args.start:args.start+count]):
+                offset=(repeat+i+args.start)%len(modes);x=data[args.start+i:args.start+i+1].copy()
                 for position,mode in enumerate(modes[offset:]+modes[:offset]):
                     start=time.perf_counter();raw,stages=run(mode,x);inferred=time.perf_counter()
                     dets=decode(*raw,item['width'],item['height'],item['image_id'],metadata['category_map'])
@@ -125,13 +131,17 @@ def main():
             print('Repeat',repeat+1,flush=True)
     metrics={}
     if not args.profile:
-        from pycocotools.coco import COCO
-        from pycocotools.cocoeval import COCOeval
-        gt_path=ROOT/manifest['subset_annotations'];assert sha(gt_path)==manifest['subset_annotations_sha256']
-        gt=COCO(str(gt_path))
         for mode,items in predictions.items():
             (out/f'{mode}-predictions.coco.json').write_text(json.dumps(items))
+        if not args.skip_metrics:
+            from pycocotools.coco import COCO
+            from pycocotools.cocoeval import COCOeval
+            gt_path=ROOT/manifest['subset_annotations'];assert sha(gt_path)==manifest['subset_annotations_sha256']
+            gt=COCO(str(gt_path))
+        for mode,items in predictions.items():
+            if args.skip_metrics:continue
             ev=COCOeval(gt,gt.loadRes(items),'bbox');ev.params.imgIds=metadata['image_ids'][:count]
+            ev.params.imgIds=metadata['image_ids'][args.start:args.start+count]
             ev.evaluate();ev.accumulate();ev.summarize()
             metrics[mode]=dict(ap50_95=float(ev.stats[0]),ap50=float(ev.stats[1]),ap75=float(ev.stats[2]))
     comparisons={}
@@ -143,7 +153,9 @@ def main():
             image_cluster_bootstrap_95ci_ms=list(map(float,np.percentile(boot,[2.5,97.5]))))
     means={m:{k:float(np.mean([r[k] for r in rows if r['mode']==m]))
               for k in next(r for r in rows if r['mode']==m) if k.endswith('_ms')} for m in modes}
-    report=dict(status='COMPLETE',image_count=count,repeats=repeats,mean_ms=means,metrics=metrics,
+    report=dict(status='COMPLETE',image_count=count,start=args.start,
+        image_ids=metadata['image_ids'][args.start:args.start+count],repeats=repeats,mean_ms=means,metrics=metrics,
+        manifest_sha256=sha(ROOT/args.manifest),
         comparisons=comparisons,raw_rows=rows,hashes={**{k:sha(ROOT/v) for k,v in paths.items()},
         **{f'hef{i}':sha(ROOT/f'models/rfdetr-mlp{i}.hef') for i in range(2)}},input_sha256=sha(source),
         telemetry_before=before,telemetry_after=telemetry(),hailort=hp.__version__,onnxruntime=ort.__version__,

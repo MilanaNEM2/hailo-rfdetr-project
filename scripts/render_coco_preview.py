@@ -11,8 +11,9 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('predictions',type=Path)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--manifest',default='datasets/coco2017/evaluation100.json')
     args=p.parse_args()
-    manifest=json.loads((ROOT/'datasets/coco2017/evaluation100.json').read_text())
+    manifest=json.loads((ROOT/args.manifest).read_text())
     gt=ROOT/manifest['subset_annotations'];assert sha(gt)==manifest['subset_annotations_sha256']
     categories={c['id']:c['name'] for c in json.loads(gt.read_text())['categories']}
     grouped=defaultdict(list)

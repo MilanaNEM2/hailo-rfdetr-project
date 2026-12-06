@@ -64,7 +64,7 @@ def main():
     torch.manual_seed(42)
     manifest_path = Path(args.manifest)
     manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
-    if manifest.get('purpose') != 'evaluation' or manifest.get('split') != 'val2017':
+    if manifest.get('purpose') not in {'evaluation','held-out final evaluation'} or manifest.get('split') != 'val2017':
         raise ValueError('Use a val2017 evaluation manifest, never the calibration list')
     images = manifest['images'][:args.limit]
     output = Path(args.output_dir)

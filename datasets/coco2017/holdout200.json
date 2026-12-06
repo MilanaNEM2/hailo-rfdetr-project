@@ -1,0 +1,1618 @@
+{
+  "dataset": "COCO2017",
+  "split": "val2017",
+  "purpose": "held-out final evaluation",
+  "seed": 20261206,
+  "count": 200,
+  "source_annotations_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+  "subset_annotations": "data/coco/annotations/instances_val2017_holdout200.json",
+  "subset_annotations_sha256": "442a993383bac5f7962d823188a2a039e2cbeed93e6387aea668285fb040a951",
+  "excluded_development_manifest_sha256": "e9bc643cd451c57d615cf6d38728467aa350097ee3c4961887cceab1089c2dc0",
+  "excluded_calibration_manifest_sha256": "6e5c9d400df07d4b6717c36cd86914dd9fc088ed42e3ac2b13f1fe82d55c56f3",
+  "development_and_calibration_disjoint": true,
+  "annotations": 1438,
+  "category_count": 78,
+  "images": [
+    {
+      "image_id": 885,
+      "file_name": "000000000885.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000000885.jpg",
+      "sha256": "1c67b783f78b18ddb5dd20aaba4d4aacaf98e5277051688a96da096afa9cdf1f"
+    },
+    {
+      "image_id": 1425,
+      "file_name": "000000001425.jpg",
+      "width": 640,
+      "height": 512,
+      "relative_path": "data/coco/holdout2017/000000001425.jpg",
+      "sha256": "71a37c25cdf944cf0a88b66d00a66cf899a88bd55c7ac80fcf1c76329d617e6c"
+    },
+    {
+      "image_id": 1818,
+      "file_name": "000000001818.jpg",
+      "width": 640,
+      "height": 425,
+      "relative_path": "data/coco/holdout2017/000000001818.jpg",
+      "sha256": "e638b349929d13bb27e148f4303a576e0a964ef81c0907d36748e0adb822a8e6"
+    },
+    {
+      "image_id": 3553,
+      "file_name": "000000003553.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000003553.jpg",
+      "sha256": "4286197d2b6fc18809a37a4ef3035109509fcf52782fb83894835faaa5743bea"
+    },
+    {
+      "image_id": 7784,
+      "file_name": "000000007784.jpg",
+      "width": 500,
+      "height": 375,
+      "relative_path": "data/coco/holdout2017/000000007784.jpg",
+      "sha256": "2b472f58ae604977c3c288320aed7fa8823043758e1b40b9cede91921d7154eb"
+    },
+    {
+      "image_id": 7818,
+      "file_name": "000000007818.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000007818.jpg",
+      "sha256": "1bb3ef4577a7c11c55545532c7ec81fe1336105e5f1b9f38e47129eae9365187"
+    },
+    {
+      "image_id": 10707,
+      "file_name": "000000010707.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000010707.jpg",
+      "sha256": "a361abb7579193709ef3debbec6298bf0c540bece429c4aadb19be82e04ab6a0"
+    },
+    {
+      "image_id": 16249,
+      "file_name": "000000016249.jpg",
+      "width": 500,
+      "height": 365,
+      "relative_path": "data/coco/holdout2017/000000016249.jpg",
+      "sha256": "6b8ddae2940c3f03b1cec347e49fb9cf1c944a6142d71dbe7c7a3c2187852b34"
+    },
+    {
+      "image_id": 19109,
+      "file_name": "000000019109.jpg",
+      "width": 640,
+      "height": 428,
+      "relative_path": "data/coco/holdout2017/000000019109.jpg",
+      "sha256": "5469f123ab838c9fdcc567c13148399dcb4cfa4eeee80e6e56a13627808a6d54"
+    },
+    {
+      "image_id": 19402,
+      "file_name": "000000019402.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000019402.jpg",
+      "sha256": "b08173e02dc865e7f13fecbcbed574b70271c07fef6023236d0dea8d6bf77619"
+    },
+    {
+      "image_id": 22589,
+      "file_name": "000000022589.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000022589.jpg",
+      "sha256": "a613ba4b6d895c6844d151efe922430660ef602ae40d4e16e1762f06b2d17335"
+    },
+    {
+      "image_id": 25139,
+      "file_name": "000000025139.jpg",
+      "width": 500,
+      "height": 334,
+      "relative_path": "data/coco/holdout2017/000000025139.jpg",
+      "sha256": "9c1c256049d80c05aec424d06263b1e0f204c3e5c20352a76b9897fa3ae581f3"
+    },
+    {
+      "image_id": 25986,
+      "file_name": "000000025986.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000025986.jpg",
+      "sha256": "721b718fe15a4f3739c0673acde4fa224ae7839f9317e7e66d256653551ea23b"
+    },
+    {
+      "image_id": 38210,
+      "file_name": "000000038210.jpg",
+      "width": 428,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000038210.jpg",
+      "sha256": "0317a0094f357ea07c293ee9c32e58a87e5e0a5438c6d9c09250266df1249a00"
+    },
+    {
+      "image_id": 48924,
+      "file_name": "000000048924.jpg",
+      "width": 640,
+      "height": 425,
+      "relative_path": "data/coco/holdout2017/000000048924.jpg",
+      "sha256": "7e4db164281de37dafa6d3a4e861f6777d0202661e92d11fb2b739e39fa8c391"
+    },
+    {
+      "image_id": 50844,
+      "file_name": "000000050844.jpg",
+      "width": 334,
+      "height": 500,
+      "relative_path": "data/coco/holdout2017/000000050844.jpg",
+      "sha256": "82e1bd15d418dffb439de80cf445b733a186286253732895c93d79464bcb6165"
+    },
+    {
+      "image_id": 51610,
+      "file_name": "000000051610.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000051610.jpg",
+      "sha256": "c4b6fdea9764b29e9ef8015c0bf6c1bb45c396f17fa0a425cafa9f2c32a025e6"
+    },
+    {
+      "image_id": 51712,
+      "file_name": "000000051712.jpg",
+      "width": 640,
+      "height": 368,
+      "relative_path": "data/coco/holdout2017/000000051712.jpg",
+      "sha256": "ee2064827182164ba79766e6ef5492397170c4d0466e6ae2980faca0ef7cc9e5"
+    },
+    {
+      "image_id": 52996,
+      "file_name": "000000052996.jpg",
+      "width": 640,
+      "height": 426,
+      "relative_path": "data/coco/holdout2017/000000052996.jpg",
+      "sha256": "0be041c42db05b3e7a7074e5fc857a7b5d616697504048f751ea5025e856f406"
+    },
+    {
+      "image_id": 54592,
+      "file_name": "000000054592.jpg",
+      "width": 640,
+      "height": 418,
+      "relative_path": "data/coco/holdout2017/000000054592.jpg",
+      "sha256": "850a7dbd3351b791b86e7be0b8f24f461e12141d648b89bf1aff5f10135516f4"
+    },
+    {
+      "image_id": 55150,
+      "file_name": "000000055150.jpg",
+      "width": 640,
+      "height": 426,
+      "relative_path": "data/coco/holdout2017/000000055150.jpg",
+      "sha256": "a3cc1286a509c3778a503994298b6cb5f7a9cd18133b531cf66564eb24604d8e"
+    },
+    {
+      "image_id": 58029,
+      "file_name": "000000058029.jpg",
+      "width": 640,
+      "height": 478,
+      "relative_path": "data/coco/holdout2017/000000058029.jpg",
+      "sha256": "bdaff927606e8238cc1fc099830c233851e8af4567238d9b5ba5cb5886e5b0f8"
+    },
+    {
+      "image_id": 61108,
+      "file_name": "000000061108.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000061108.jpg",
+      "sha256": "9b12f04a265e842ed75e9eb2c2de1c537cd3543baaf1d7e4f6f26f8b31624f4f"
+    },
+    {
+      "image_id": 62554,
+      "file_name": "000000062554.jpg",
+      "width": 640,
+      "height": 428,
+      "relative_path": "data/coco/holdout2017/000000062554.jpg",
+      "sha256": "2b9444ef969f3b95e53ba3e78ddd329c41c03fbc3c8e7e07034cdd6cb8bc9f41"
+    },
+    {
+      "image_id": 65074,
+      "file_name": "000000065074.jpg",
+      "width": 424,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000065074.jpg",
+      "sha256": "6a0b95b1b0802787e63c1a2fbb2902fb0d4b6967b4e1db03d2908feae1029d2c"
+    },
+    {
+      "image_id": 66561,
+      "file_name": "000000066561.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000066561.jpg",
+      "sha256": "9d6b1f7638ca075af1b8f5c740eb681199cdaf9adea67abc1671542687019ee9"
+    },
+    {
+      "image_id": 69106,
+      "file_name": "000000069106.jpg",
+      "width": 500,
+      "height": 334,
+      "relative_path": "data/coco/holdout2017/000000069106.jpg",
+      "sha256": "8cd75e90da41fdb33c6d810f6bd566f43f71110bb208c29e74f04c4cbbcc7f20"
+    },
+    {
+      "image_id": 73702,
+      "file_name": "000000073702.jpg",
+      "width": 464,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000073702.jpg",
+      "sha256": "67182c47763b3feec0e33a9f166c63a50b950bcef445826cab8d2e65c0e086dd"
+    },
+    {
+      "image_id": 74058,
+      "file_name": "000000074058.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000074058.jpg",
+      "sha256": "a619c4064a1a9af3f0d3c20abee5dc8bb05edda1ec0b240e28fb823b4fd9d204"
+    },
+    {
+      "image_id": 85478,
+      "file_name": "000000085478.jpg",
+      "width": 640,
+      "height": 403,
+      "relative_path": "data/coco/holdout2017/000000085478.jpg",
+      "sha256": "20004d41ba59465abacd9312107996b0f13f35ca9ab6c79c9dc0c72d5b23be18"
+    },
+    {
+      "image_id": 88269,
+      "file_name": "000000088269.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000088269.jpg",
+      "sha256": "72aa4d9bb5c19bdaa96ebec98fa875c330eec634aacbe53e44f113b903db36c7"
+    },
+    {
+      "image_id": 95862,
+      "file_name": "000000095862.jpg",
+      "width": 500,
+      "height": 375,
+      "relative_path": "data/coco/holdout2017/000000095862.jpg",
+      "sha256": "f9daa55cc53e682b1eb6456c1df2479b4c15d66d7ddfaf408661758c1131362b"
+    },
+    {
+      "image_id": 96825,
+      "file_name": "000000096825.jpg",
+      "width": 640,
+      "height": 503,
+      "relative_path": "data/coco/holdout2017/000000096825.jpg",
+      "sha256": "ebbe4e292f44ddc7a3723528726c01cc4511d686de6f69eb3d3ee05c44b0bd3d"
+    },
+    {
+      "image_id": 98287,
+      "file_name": "000000098287.jpg",
+      "width": 415,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000098287.jpg",
+      "sha256": "7fb01a7509f5a6055fbbf717a5fd67bf07c9134a98f4dc7da87dbbca52a4debd"
+    },
+    {
+      "image_id": 102707,
+      "file_name": "000000102707.jpg",
+      "width": 612,
+      "height": 612,
+      "relative_path": "data/coco/holdout2017/000000102707.jpg",
+      "sha256": "a4e68e6ae9eef4884fcc8d010ceaf4f72d55c234dc68a03c027f9aef2976436e"
+    },
+    {
+      "image_id": 104666,
+      "file_name": "000000104666.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000104666.jpg",
+      "sha256": "f3b813cb53d01a8ee122ea206701331b742732dedf1743803121d002187d4be4"
+    },
+    {
+      "image_id": 110282,
+      "file_name": "000000110282.jpg",
+      "width": 640,
+      "height": 418,
+      "relative_path": "data/coco/holdout2017/000000110282.jpg",
+      "sha256": "1c7ef576bd363223d4d0fb374272d157da94051efb3564f5ece7e4ceeec8e4da"
+    },
+    {
+      "image_id": 112110,
+      "file_name": "000000112110.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000112110.jpg",
+      "sha256": "3370e26f1dd9c7d62cb4ed0b279e3105ab79f8e6e05b30bcb20600c52003af36"
+    },
+    {
+      "image_id": 113867,
+      "file_name": "000000113867.jpg",
+      "width": 633,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000113867.jpg",
+      "sha256": "d895a9fa969ec8d05cd0811d6c1d0581403ab62bf7978033c30cad1e2486609f"
+    },
+    {
+      "image_id": 114907,
+      "file_name": "000000114907.jpg",
+      "width": 640,
+      "height": 425,
+      "relative_path": "data/coco/holdout2017/000000114907.jpg",
+      "sha256": "1ef6feb0a8d8886de8dc4db6e6c379cdd8fad15111a8edc570eeda66bcc17dba"
+    },
+    {
+      "image_id": 117908,
+      "file_name": "000000117908.jpg",
+      "width": 500,
+      "height": 320,
+      "relative_path": "data/coco/holdout2017/000000117908.jpg",
+      "sha256": "551b548d780b0b4b4ce2aabb19cb249c9eb836a28303bb1239363c7b977166a1"
+    },
+    {
+      "image_id": 119038,
+      "file_name": "000000119038.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000119038.jpg",
+      "sha256": "04fe4db6071f25f560b03f4ad62b81394923c4373f9a7ef311afc289f54e9ed5"
+    },
+    {
+      "image_id": 119641,
+      "file_name": "000000119641.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000119641.jpg",
+      "sha256": "4c194846e3c0bbac0667517f786ecfa4677d6687791a2a1123ecf72840370464"
+    },
+    {
+      "image_id": 121497,
+      "file_name": "000000121497.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000121497.jpg",
+      "sha256": "a70c905a3b5b393445f77649d399b6572a9b80b449b057920aca8d373e7a005d"
+    },
+    {
+      "image_id": 121506,
+      "file_name": "000000121506.jpg",
+      "width": 612,
+      "height": 612,
+      "relative_path": "data/coco/holdout2017/000000121506.jpg",
+      "sha256": "c343589eeba3701c2e6bc2b7f7f6c65eaaf9b2d998fd0402b90d82bdc69a0325"
+    },
+    {
+      "image_id": 122217,
+      "file_name": "000000122217.jpg",
+      "width": 425,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000122217.jpg",
+      "sha256": "7fcc6b0b9a125420374bb9fedc1f13a730c82b4e18814ffe825c2e41024d8ada"
+    },
+    {
+      "image_id": 122962,
+      "file_name": "000000122962.jpg",
+      "width": 640,
+      "height": 424,
+      "relative_path": "data/coco/holdout2017/000000122962.jpg",
+      "sha256": "cbe230270c69febc336549d68fccd0ca50f6754d58d8fe917b210c8c5f8ddf59"
+    },
+    {
+      "image_id": 127955,
+      "file_name": "000000127955.jpg",
+      "width": 640,
+      "height": 425,
+      "relative_path": "data/coco/holdout2017/000000127955.jpg",
+      "sha256": "1d15001814fecbba57cb47fe3b99ebbe99df5adef2974589882ddd0a7be06e4b"
+    },
+    {
+      "image_id": 133567,
+      "file_name": "000000133567.jpg",
+      "width": 640,
+      "height": 428,
+      "relative_path": "data/coco/holdout2017/000000133567.jpg",
+      "sha256": "aba5ed0528d69067d47bfd8338a85f048f2e0c38ca327ba937c05782f9ead100"
+    },
+    {
+      "image_id": 136772,
+      "file_name": "000000136772.jpg",
+      "width": 500,
+      "height": 334,
+      "relative_path": "data/coco/holdout2017/000000136772.jpg",
+      "sha256": "242886836ee682d105fdfac293c7eaf234c99d557a4ec7426c533fc6a66952fe"
+    },
+    {
+      "image_id": 138492,
+      "file_name": "000000138492.jpg",
+      "width": 427,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000138492.jpg",
+      "sha256": "d2776dc38a5007addc0dfe4e700d3b9224b06b10c4a1681b92c85066e889413a"
+    },
+    {
+      "image_id": 139871,
+      "file_name": "000000139871.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000139871.jpg",
+      "sha256": "042acf6d82a2c2aaed30d4330118f853ead3cb61fa6d7ce8c8c8074438462cb3"
+    },
+    {
+      "image_id": 139872,
+      "file_name": "000000139872.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000139872.jpg",
+      "sha256": "1004f177853f43360869c733685f0994ded85ad297d92a3b82809d2cd70a6669"
+    },
+    {
+      "image_id": 149406,
+      "file_name": "000000149406.jpg",
+      "width": 640,
+      "height": 638,
+      "relative_path": "data/coco/holdout2017/000000149406.jpg",
+      "sha256": "bb5adc5c3916aec1e6024432e428c6f6b216ab97c02c58590bbf80a5f6fe24bb"
+    },
+    {
+      "image_id": 152120,
+      "file_name": "000000152120.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000152120.jpg",
+      "sha256": "a31ad00100b2ab38a22f22fafca6d7db789493e459b6c2cd89004a0a4d00ea53"
+    },
+    {
+      "image_id": 153299,
+      "file_name": "000000153299.jpg",
+      "width": 461,
+      "height": 500,
+      "relative_path": "data/coco/holdout2017/000000153299.jpg",
+      "sha256": "229f4f5304f7177a5017f06b1672205adbc0c5eb16da33fc0f4773cd2f9ed13c"
+    },
+    {
+      "image_id": 156076,
+      "file_name": "000000156076.jpg",
+      "width": 640,
+      "height": 478,
+      "relative_path": "data/coco/holdout2017/000000156076.jpg",
+      "sha256": "49a087bb469f223f392b8f0b62fdf38a8022067f52e22de9f21f49cf546e56cc"
+    },
+    {
+      "image_id": 161861,
+      "file_name": "000000161861.jpg",
+      "width": 500,
+      "height": 375,
+      "relative_path": "data/coco/holdout2017/000000161861.jpg",
+      "sha256": "2d338c696931f6a42b61496d0a51fea75146efa5be1b666afc2919c00750089e"
+    },
+    {
+      "image_id": 161925,
+      "file_name": "000000161925.jpg",
+      "width": 480,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000161925.jpg",
+      "sha256": "862fd579f3e25dc1bc8d9cdbccd366458ea15d28778069607d7a8640b9d454b9"
+    },
+    {
+      "image_id": 163611,
+      "file_name": "000000163611.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000163611.jpg",
+      "sha256": "793dff8932d8307ad3aa50cf0f0d2250d275516937817dee8a777a6a25fcf4e9"
+    },
+    {
+      "image_id": 164602,
+      "file_name": "000000164602.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000164602.jpg",
+      "sha256": "bcc0f7303a2b0a9dfe5763b18c7be050166fe770d9ffeb72f0f97571f08179f1"
+    },
+    {
+      "image_id": 168593,
+      "file_name": "000000168593.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000168593.jpg",
+      "sha256": "4cde21e74bd39dc0fedff67ee01242c84574e08b6739bf3188180b5c35b250ca"
+    },
+    {
+      "image_id": 177893,
+      "file_name": "000000177893.jpg",
+      "width": 640,
+      "height": 428,
+      "relative_path": "data/coco/holdout2017/000000177893.jpg",
+      "sha256": "68af357d19364a3f1f8e6a0479d72dc5f2fcf7d65ebf1d0724d39c55e39d8390"
+    },
+    {
+      "image_id": 179141,
+      "file_name": "000000179141.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000179141.jpg",
+      "sha256": "71ea2fa40c837aade6840ef63b5c89be1fdfec32d9f992e453650176c0a7e416"
+    },
+    {
+      "image_id": 183716,
+      "file_name": "000000183716.jpg",
+      "width": 353,
+      "height": 500,
+      "relative_path": "data/coco/holdout2017/000000183716.jpg",
+      "sha256": "8bc3771733ce7e9c0f38bbd253ad3ed16d5337457fcff0248749454fe543ac77"
+    },
+    {
+      "image_id": 186637,
+      "file_name": "000000186637.jpg",
+      "width": 640,
+      "height": 425,
+      "relative_path": "data/coco/holdout2017/000000186637.jpg",
+      "sha256": "2b1667f8b83d0303c4378172b84cf7a2a8a954a7ab7aaab43a60ed4d9bab7123"
+    },
+    {
+      "image_id": 187362,
+      "file_name": "000000187362.jpg",
+      "width": 640,
+      "height": 425,
+      "relative_path": "data/coco/holdout2017/000000187362.jpg",
+      "sha256": "631cd7b6bddc0c29b4f8c18b96283544146b6817052e2fb722a438ea8d516659"
+    },
+    {
+      "image_id": 187513,
+      "file_name": "000000187513.jpg",
+      "width": 427,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000187513.jpg",
+      "sha256": "0229d24c0b96e5d38c859eaa099fa2fd57940da35e4a9f159e79af5d28ac3145"
+    },
+    {
+      "image_id": 189820,
+      "file_name": "000000189820.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000189820.jpg",
+      "sha256": "194f0aca3fbaed6f998e1f87d90ee64f8590bf29d39fdc4c250b79015731faab"
+    },
+    {
+      "image_id": 190307,
+      "file_name": "000000190307.jpg",
+      "width": 540,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000190307.jpg",
+      "sha256": "462b4190845ca027dc5d201f98ac07b4a90dd85a68108aea85167acdf475554e"
+    },
+    {
+      "image_id": 193245,
+      "file_name": "000000193245.jpg",
+      "width": 500,
+      "height": 375,
+      "relative_path": "data/coco/holdout2017/000000193245.jpg",
+      "sha256": "3e5e80ed875f946de9fc771a7ecc5ebf03248513b210ba0bbffa868884b9a051"
+    },
+    {
+      "image_id": 194506,
+      "file_name": "000000194506.jpg",
+      "width": 640,
+      "height": 498,
+      "relative_path": "data/coco/holdout2017/000000194506.jpg",
+      "sha256": "c5976e547eb2cc16a445afc9ba6f3284524b8ef00571ce67cc5a4eee1d6d2e91"
+    },
+    {
+      "image_id": 200961,
+      "file_name": "000000200961.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000200961.jpg",
+      "sha256": "26cdcb8e4613cbde04d1c3e9b6b9a3424e95e392df9abcf371a2bd5a50c825bd"
+    },
+    {
+      "image_id": 203389,
+      "file_name": "000000203389.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000203389.jpg",
+      "sha256": "eb7fba75eaa1e49014f1fe81dfef9561478502347d8fc60c90a131d0cb8815bc"
+    },
+    {
+      "image_id": 206025,
+      "file_name": "000000206025.jpg",
+      "width": 424,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000206025.jpg",
+      "sha256": "0c94a5de31e49ab1d5c88b1523d483ac89f26241cde4957437ef6cf32cdba909"
+    },
+    {
+      "image_id": 218249,
+      "file_name": "000000218249.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000218249.jpg",
+      "sha256": "940a7b30d361f1145f7780485aeb9015059f6fe2805d3075e9005c943d1c2767"
+    },
+    {
+      "image_id": 219485,
+      "file_name": "000000219485.jpg",
+      "width": 422,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000219485.jpg",
+      "sha256": "1be976782fadfff2a78b838f5ca8251e8adfc21482937c1a46df6136d994bd5c"
+    },
+    {
+      "image_id": 222299,
+      "file_name": "000000222299.jpg",
+      "width": 500,
+      "height": 375,
+      "relative_path": "data/coco/holdout2017/000000222299.jpg",
+      "sha256": "f172cb97c2176c8954ca652d32d1fb8a505556c99c97dd6c39dcca32d24360c2"
+    },
+    {
+      "image_id": 229553,
+      "file_name": "000000229553.jpg",
+      "width": 640,
+      "height": 488,
+      "relative_path": "data/coco/holdout2017/000000229553.jpg",
+      "sha256": "bff35262976dc1c3c08b79c5347299671f25f2d000177447b3acb08585bdd975"
+    },
+    {
+      "image_id": 230819,
+      "file_name": "000000230819.jpg",
+      "width": 640,
+      "height": 432,
+      "relative_path": "data/coco/holdout2017/000000230819.jpg",
+      "sha256": "ae5de19a43ae50fe4b201a98fd8380dfdf6457011b3dca1fd112b8ce3a5c6bfa"
+    },
+    {
+      "image_id": 231580,
+      "file_name": "000000231580.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000231580.jpg",
+      "sha256": "f4c3efedc90249f7671736c8a1eb3446ff13446a7160ab8e3965ff16c760dd7c"
+    },
+    {
+      "image_id": 232538,
+      "file_name": "000000232538.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000232538.jpg",
+      "sha256": "13a15467e62e8162eaaa1aa5d44696b1379a5a34d65eaeaa843a1b438e312a09"
+    },
+    {
+      "image_id": 234779,
+      "file_name": "000000234779.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000234779.jpg",
+      "sha256": "e970cc6cf1f21dbcda6dc8475bf06375e91948f7de358c25dcfd58025e102ba9"
+    },
+    {
+      "image_id": 235252,
+      "file_name": "000000235252.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000235252.jpg",
+      "sha256": "695345146f2a6b6716aa2b2f71c4a5acdab139218d0ea9959c40e7f2af1f6fb7"
+    },
+    {
+      "image_id": 250901,
+      "file_name": "000000250901.jpg",
+      "width": 640,
+      "height": 426,
+      "relative_path": "data/coco/holdout2017/000000250901.jpg",
+      "sha256": "b9baf2a439fcc6f58f9d1e6d8bc4726263bd70abc6c4e68a843d2ce7b13dce5f"
+    },
+    {
+      "image_id": 259597,
+      "file_name": "000000259597.jpg",
+      "width": 640,
+      "height": 312,
+      "relative_path": "data/coco/holdout2017/000000259597.jpg",
+      "sha256": "0979fa9c6ba626e03e7e73d40f26beeba561600a15afea899ebf5ea23c8e66ff"
+    },
+    {
+      "image_id": 259830,
+      "file_name": "000000259830.jpg",
+      "width": 425,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000259830.jpg",
+      "sha256": "6651f780761ad511ba3400e45a8a4e909439aec71227f1faac81211632f31d1a"
+    },
+    {
+      "image_id": 262682,
+      "file_name": "000000262682.jpg",
+      "width": 427,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000262682.jpg",
+      "sha256": "40e469d78ea8f94bdb8d8ed4c04351b49e46593e2c7b6db0433a72e6b1b2bd2f"
+    },
+    {
+      "image_id": 264968,
+      "file_name": "000000264968.jpg",
+      "width": 334,
+      "height": 500,
+      "relative_path": "data/coco/holdout2017/000000264968.jpg",
+      "sha256": "ee603e1220d1b99de201a8abfa271774be252a270033df835eef73640c9d0703"
+    },
+    {
+      "image_id": 267903,
+      "file_name": "000000267903.jpg",
+      "width": 640,
+      "height": 426,
+      "relative_path": "data/coco/holdout2017/000000267903.jpg",
+      "sha256": "2f4459f968105af1a662b78f8d2efc09afe023204556da38be748ac49acf0526"
+    },
+    {
+      "image_id": 275058,
+      "file_name": "000000275058.jpg",
+      "width": 427,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000275058.jpg",
+      "sha256": "cffdab202c9cc07314e225c6a85caaed78e2f49d54480ec0f3409eedddd81f3e"
+    },
+    {
+      "image_id": 284106,
+      "file_name": "000000284106.jpg",
+      "width": 640,
+      "height": 421,
+      "relative_path": "data/coco/holdout2017/000000284106.jpg",
+      "sha256": "c6e2d69d67f6c87377d64f761b3312293b7c2112d1714b5bf726b1aace24fef8"
+    },
+    {
+      "image_id": 286849,
+      "file_name": "000000286849.jpg",
+      "width": 333,
+      "height": 500,
+      "relative_path": "data/coco/holdout2017/000000286849.jpg",
+      "sha256": "b063cd3cdc0d236769f13a459ae17a919c71e94e39ba945cb095fa7c38589119"
+    },
+    {
+      "image_id": 287649,
+      "file_name": "000000287649.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000287649.jpg",
+      "sha256": "91fac4147044cc28c5b03a3822f085214a5cf2b60cbe209e5c9b63cda06fc3bd"
+    },
+    {
+      "image_id": 289586,
+      "file_name": "000000289586.jpg",
+      "width": 426,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000289586.jpg",
+      "sha256": "915f8d37726e95c51d35ee998c841a4d8e1dcd648990e2acec76ea4e9bd736b6"
+    },
+    {
+      "image_id": 290768,
+      "file_name": "000000290768.jpg",
+      "width": 612,
+      "height": 612,
+      "relative_path": "data/coco/holdout2017/000000290768.jpg",
+      "sha256": "8c28cd521121b74ba348ae30e1c624b07344ca128bdf2b27ede9bdce40c74486"
+    },
+    {
+      "image_id": 297562,
+      "file_name": "000000297562.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000297562.jpg",
+      "sha256": "17d5aaeae2d930fca6ac1245a8e6f737b0cfa2d77e8d0c246bcbdc4352a22fc5"
+    },
+    {
+      "image_id": 300155,
+      "file_name": "000000300155.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000300155.jpg",
+      "sha256": "ba12d2b7734c617540944d47ff68c89b94938d8d1962b4072f97d96a14a1d961"
+    },
+    {
+      "image_id": 301135,
+      "file_name": "000000301135.jpg",
+      "width": 428,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000301135.jpg",
+      "sha256": "cb645e1fd3db446a1edca77892935a2d3c4140fa9eb813630dfb1179c16440ba"
+    },
+    {
+      "image_id": 303566,
+      "file_name": "000000303566.jpg",
+      "width": 640,
+      "height": 426,
+      "relative_path": "data/coco/holdout2017/000000303566.jpg",
+      "sha256": "ca7de33d4784740725c0c5831d1ebe5d602d49442f8a0eb38c83d76360c34172"
+    },
+    {
+      "image_id": 308394,
+      "file_name": "000000308394.jpg",
+      "width": 640,
+      "height": 428,
+      "relative_path": "data/coco/holdout2017/000000308394.jpg",
+      "sha256": "f95ec5582f5310a2dd6effb247286f48ce479b5c44d94690faf586ab2e435215"
+    },
+    {
+      "image_id": 308466,
+      "file_name": "000000308466.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000308466.jpg",
+      "sha256": "2e53380d1df2d2a4be7742c7ed7e91328975db97b2918f89dee20e07d960f754"
+    },
+    {
+      "image_id": 311002,
+      "file_name": "000000311002.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000311002.jpg",
+      "sha256": "dfcab549fd7473061805dd9736ae0d1b0d008f18cddd55abe76e17c3405daae0"
+    },
+    {
+      "image_id": 311394,
+      "file_name": "000000311394.jpg",
+      "width": 480,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000311394.jpg",
+      "sha256": "630ac42e9d95acc23ae0dc0e43f024d9835e54b91f09b05eb5244e59404bf1dc"
+    },
+    {
+      "image_id": 314541,
+      "file_name": "000000314541.jpg",
+      "width": 640,
+      "height": 425,
+      "relative_path": "data/coco/holdout2017/000000314541.jpg",
+      "sha256": "2488efdc727a1ee1b50136a6b286a09761b2f188ac938fa89b729ad86268d915"
+    },
+    {
+      "image_id": 314709,
+      "file_name": "000000314709.jpg",
+      "width": 640,
+      "height": 426,
+      "relative_path": "data/coco/holdout2017/000000314709.jpg",
+      "sha256": "487977ae8e06409c8ce630bf56340f5816de6b0da878714b7f8d49f91f69d742"
+    },
+    {
+      "image_id": 320554,
+      "file_name": "000000320554.jpg",
+      "width": 500,
+      "height": 375,
+      "relative_path": "data/coco/holdout2017/000000320554.jpg",
+      "sha256": "52e4f5d0cc4bb16f6eebba15664fc934f340a2b91f5c31307c7f792ee95015ad"
+    },
+    {
+      "image_id": 326970,
+      "file_name": "000000326970.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000326970.jpg",
+      "sha256": "30b9cac3319a6458aa7d209b863f8860a7e7d7f028d39559dd8b20b96c112aa3"
+    },
+    {
+      "image_id": 327617,
+      "file_name": "000000327617.jpg",
+      "width": 379,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000327617.jpg",
+      "sha256": "ee9b8e35b94f07d4afeb109342e3f8c7cb11e46c540efc9f6b0daf84ce105b0d"
+    },
+    {
+      "image_id": 338428,
+      "file_name": "000000338428.jpg",
+      "width": 640,
+      "height": 366,
+      "relative_path": "data/coco/holdout2017/000000338428.jpg",
+      "sha256": "39faeb71402b36123dea3184df23c676991b14960e2cb17f3e2ef4449910941f"
+    },
+    {
+      "image_id": 343561,
+      "file_name": "000000343561.jpg",
+      "width": 640,
+      "height": 428,
+      "relative_path": "data/coco/holdout2017/000000343561.jpg",
+      "sha256": "419354910c2d301ff5d82f5dfcd3480ca12cd15f3381aa5a7adfa0b94bae5ee5"
+    },
+    {
+      "image_id": 345397,
+      "file_name": "000000345397.jpg",
+      "width": 500,
+      "height": 375,
+      "relative_path": "data/coco/holdout2017/000000345397.jpg",
+      "sha256": "273fee88751be2d7ecef6bbc300864a115778ee372bb77585145354d75cc06fd"
+    },
+    {
+      "image_id": 345469,
+      "file_name": "000000345469.jpg",
+      "width": 480,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000345469.jpg",
+      "sha256": "d75629108a0e46d3b1826862b5bae9a1b75ccc4c635411ec12167390c6f83f72"
+    },
+    {
+      "image_id": 347265,
+      "file_name": "000000347265.jpg",
+      "width": 427,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000347265.jpg",
+      "sha256": "4c60eee093fa352796acb750d77f360b71b5e0bbc4879d929e9113bb04c6454f"
+    },
+    {
+      "image_id": 348045,
+      "file_name": "000000348045.jpg",
+      "width": 588,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000348045.jpg",
+      "sha256": "2bf52dc1bc3ddeaaf84b2f926bcae30d72569afee82ea5e88d536321d66e9428"
+    },
+    {
+      "image_id": 350679,
+      "file_name": "000000350679.jpg",
+      "width": 640,
+      "height": 428,
+      "relative_path": "data/coco/holdout2017/000000350679.jpg",
+      "sha256": "0537f351c1e6a635677b02a01b09d1c87de545975ea1a3684c501c2ce4929014"
+    },
+    {
+      "image_id": 358923,
+      "file_name": "000000358923.jpg",
+      "width": 640,
+      "height": 428,
+      "relative_path": "data/coco/holdout2017/000000358923.jpg",
+      "sha256": "b39cab93ed8551306cb0aafc455d289ca5360cd5346ae37bb915fe650390f6ee"
+    },
+    {
+      "image_id": 360951,
+      "file_name": "000000360951.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000360951.jpg",
+      "sha256": "27d49fbfe39cbd55cf9af5bea2b1a0aba997ab6acc465d2beb0d118e82a57321"
+    },
+    {
+      "image_id": 363188,
+      "file_name": "000000363188.jpg",
+      "width": 640,
+      "height": 425,
+      "relative_path": "data/coco/holdout2017/000000363188.jpg",
+      "sha256": "59190452476d225d4848c3f874074340a2743456dfb95bc6e749e6b135ce862e"
+    },
+    {
+      "image_id": 367818,
+      "file_name": "000000367818.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000367818.jpg",
+      "sha256": "47d1e607d2b623aa2e55dce0fa64f4ac66dc03f2611d4375caffe84358728a2d"
+    },
+    {
+      "image_id": 368038,
+      "file_name": "000000368038.jpg",
+      "width": 640,
+      "height": 317,
+      "relative_path": "data/coco/holdout2017/000000368038.jpg",
+      "sha256": "85c263242862fad8952482f70cc64326d067c62e06f5a2aca1300126ba8bd234"
+    },
+    {
+      "image_id": 369442,
+      "file_name": "000000369442.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000369442.jpg",
+      "sha256": "bff8b39c4b5f76ae917e32062171db055c7e520e82e2ae7100c2328b95b38cc9"
+    },
+    {
+      "image_id": 370900,
+      "file_name": "000000370900.jpg",
+      "width": 640,
+      "height": 478,
+      "relative_path": "data/coco/holdout2017/000000370900.jpg",
+      "sha256": "33faecadaa385037010b7d5d145b988805200a340cc2173508608662cc722d4c"
+    },
+    {
+      "image_id": 376206,
+      "file_name": "000000376206.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000376206.jpg",
+      "sha256": "da6dc5bbfa9e31edf7b4f86d4ac27329484ea2e3bfd472e1f13853ebb0c127e7"
+    },
+    {
+      "image_id": 376307,
+      "file_name": "000000376307.jpg",
+      "width": 375,
+      "height": 500,
+      "relative_path": "data/coco/holdout2017/000000376307.jpg",
+      "sha256": "a21b620bce393bbad0b44bfecb475a8cc9abcd7f637dca09ed657bb4bd9c6d38"
+    },
+    {
+      "image_id": 377239,
+      "file_name": "000000377239.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000377239.jpg",
+      "sha256": "1b8fbf3bb1134cff5d6e1fb6c4ddbea036144b97cb93425bbea0db16c4d954bb"
+    },
+    {
+      "image_id": 384666,
+      "file_name": "000000384666.jpg",
+      "width": 500,
+      "height": 332,
+      "relative_path": "data/coco/holdout2017/000000384666.jpg",
+      "sha256": "6bd0f67e832ff599e0cee582194cc37d166548f33807e2774841b78ad3534f6f"
+    },
+    {
+      "image_id": 385029,
+      "file_name": "000000385029.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000385029.jpg",
+      "sha256": "58a441c306e752465afbd5c5c829c330eb3965dca8e3c3eeb92fa04a72f84d54"
+    },
+    {
+      "image_id": 388215,
+      "file_name": "000000388215.jpg",
+      "width": 640,
+      "height": 425,
+      "relative_path": "data/coco/holdout2017/000000388215.jpg",
+      "sha256": "1362deac1042cbbcb765909ad09b16ce788e1e946f296d5bfec8dafcf475ee90"
+    },
+    {
+      "image_id": 389804,
+      "file_name": "000000389804.jpg",
+      "width": 640,
+      "height": 425,
+      "relative_path": "data/coco/holdout2017/000000389804.jpg",
+      "sha256": "8fa87aceff2c44d7e8836e5abf72f0e988edf3c5fe6ded4d90a069018ea7ee57"
+    },
+    {
+      "image_id": 401862,
+      "file_name": "000000401862.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000401862.jpg",
+      "sha256": "82e64d65eb79042a20684d83a09c4aa90b98dd4616eab25c8bb1d40d45fa4cef"
+    },
+    {
+      "image_id": 407403,
+      "file_name": "000000407403.jpg",
+      "width": 346,
+      "height": 500,
+      "relative_path": "data/coco/holdout2017/000000407403.jpg",
+      "sha256": "7a22cbb635f1a89081df046549ad066422ca9cee3270b57f66627cd7a0d096c6"
+    },
+    {
+      "image_id": 410880,
+      "file_name": "000000410880.jpg",
+      "width": 500,
+      "height": 375,
+      "relative_path": "data/coco/holdout2017/000000410880.jpg",
+      "sha256": "c3f1e039b14bec40394cec0cdcaf31f06c71cbe2723276731b209a16d0d39f11"
+    },
+    {
+      "image_id": 411817,
+      "file_name": "000000411817.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000411817.jpg",
+      "sha256": "586beec9cea94bff35cc953ae63f759cfe3a354073565ab8cb6e7467cc93584e"
+    },
+    {
+      "image_id": 413395,
+      "file_name": "000000413395.jpg",
+      "width": 640,
+      "height": 421,
+      "relative_path": "data/coco/holdout2017/000000413395.jpg",
+      "sha256": "e101bdf508bf0a74adb38301dc97cb0612fa95a84e2a660eb97749b31edec18a"
+    },
+    {
+      "image_id": 416451,
+      "file_name": "000000416451.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000416451.jpg",
+      "sha256": "b4bd3443947e71587d18ec9dc2847a457206ada8b93f2e355eb1352c0b248cb7"
+    },
+    {
+      "image_id": 426297,
+      "file_name": "000000426297.jpg",
+      "width": 640,
+      "height": 425,
+      "relative_path": "data/coco/holdout2017/000000426297.jpg",
+      "sha256": "a7d85feeae39119db1e7a0ee64a9872aed61f41c59573c39e0b0399b90545bdd"
+    },
+    {
+      "image_id": 428280,
+      "file_name": "000000428280.jpg",
+      "width": 500,
+      "height": 333,
+      "relative_path": "data/coco/holdout2017/000000428280.jpg",
+      "sha256": "e1fe3a66ec23e9b0e7400e44ad69912499fdacdbd955454acb9ec9675883b022"
+    },
+    {
+      "image_id": 429690,
+      "file_name": "000000429690.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000429690.jpg",
+      "sha256": "8a4c7235c66fc0bc26814001bf43de9025e55cceb84b0f3eb4e4ee93d216fe98"
+    },
+    {
+      "image_id": 431896,
+      "file_name": "000000431896.jpg",
+      "width": 640,
+      "height": 428,
+      "relative_path": "data/coco/holdout2017/000000431896.jpg",
+      "sha256": "3a535d011fd955e02c9031140dd099261ac35da6bad4974325fafb959111897f"
+    },
+    {
+      "image_id": 435880,
+      "file_name": "000000435880.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000435880.jpg",
+      "sha256": "2d58fc1e5f143011c23d9109326053f79d9e8b237122a3250003b114aba79f10"
+    },
+    {
+      "image_id": 442306,
+      "file_name": "000000442306.jpg",
+      "width": 640,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000442306.jpg",
+      "sha256": "8cae3a123b9cd5076110ba7c2f5311a207ccd095e57f1ad080c5d7d1602d5851"
+    },
+    {
+      "image_id": 446522,
+      "file_name": "000000446522.jpg",
+      "width": 480,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000446522.jpg",
+      "sha256": "5be429c41a46270ced8ea13212b6f02302e00158d9a1040ea336ec5630237ed3"
+    },
+    {
+      "image_id": 448448,
+      "file_name": "000000448448.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000448448.jpg",
+      "sha256": "6505b2d9b9284b1d01e26bd6e892bceee1903eb358e8d3f0f49c27810ac80118"
+    },
+    {
+      "image_id": 450075,
+      "file_name": "000000450075.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000450075.jpg",
+      "sha256": "b94efb5e3bb2fa96be8a5e20008716fe2000e15b063cd39c515143ec829f8eee"
+    },
+    {
+      "image_id": 450202,
+      "file_name": "000000450202.jpg",
+      "width": 375,
+      "height": 500,
+      "relative_path": "data/coco/holdout2017/000000450202.jpg",
+      "sha256": "1d5116c1e06d2b53cda3e87af6a6798787d0b62214bbc925f35bf065870bcd6b"
+    },
+    {
+      "image_id": 453302,
+      "file_name": "000000453302.jpg",
+      "width": 500,
+      "height": 375,
+      "relative_path": "data/coco/holdout2017/000000453302.jpg",
+      "sha256": "1ad88a0c945dc492b63cec1cea8cb48630d74029f4f5be854b85e8032a50928b"
+    },
+    {
+      "image_id": 455219,
+      "file_name": "000000455219.jpg",
+      "width": 640,
+      "height": 426,
+      "relative_path": "data/coco/holdout2017/000000455219.jpg",
+      "sha256": "ca6639129ff14894a0ae6040186fe55a6cb63ef89bd84f31c3f8015e7ccc7d77"
+    },
+    {
+      "image_id": 458223,
+      "file_name": "000000458223.jpg",
+      "width": 640,
+      "height": 338,
+      "relative_path": "data/coco/holdout2017/000000458223.jpg",
+      "sha256": "b1dd74ccf72451429d9444fec031e55abf94038b8fcc94e4abc20f4cc74d22fa"
+    },
+    {
+      "image_id": 459467,
+      "file_name": "000000459467.jpg",
+      "width": 640,
+      "height": 423,
+      "relative_path": "data/coco/holdout2017/000000459467.jpg",
+      "sha256": "e035c556eef7aa2ba708d51224a56a602746b67b536ef70ac0e3123d1483133c"
+    },
+    {
+      "image_id": 460967,
+      "file_name": "000000460967.jpg",
+      "width": 604,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000460967.jpg",
+      "sha256": "5420e7f852e58b031dbbe67f2ada3ef659b45d4b021caadafd538efc9e67287b"
+    },
+    {
+      "image_id": 461573,
+      "file_name": "000000461573.jpg",
+      "width": 500,
+      "height": 376,
+      "relative_path": "data/coco/holdout2017/000000461573.jpg",
+      "sha256": "77ecd181ea28d6ed548ae2222e948ee759c83c75b6898ad1a4c6705149618e5e"
+    },
+    {
+      "image_id": 463037,
+      "file_name": "000000463037.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000463037.jpg",
+      "sha256": "7223596aa1f6d0e1cf2c2634a23671809975105dd03e59390474946b4f1eb914"
+    },
+    {
+      "image_id": 464689,
+      "file_name": "000000464689.jpg",
+      "width": 586,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000464689.jpg",
+      "sha256": "cb685bf3ccf9db9df9f762422fd9ef3452dcf3f6ab7a96d329a595767ced55b5"
+    },
+    {
+      "image_id": 464786,
+      "file_name": "000000464786.jpg",
+      "width": 640,
+      "height": 428,
+      "relative_path": "data/coco/holdout2017/000000464786.jpg",
+      "sha256": "4b14c0aa08c422043040fa7c55eefb6d8937cd477eb0baccd248b80b20bc1002"
+    },
+    {
+      "image_id": 469192,
+      "file_name": "000000469192.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000469192.jpg",
+      "sha256": "9f495ad3d8a4c1cf7ee9406c9d05b6337a58b45fd99a4b4fbace131f222182b0"
+    },
+    {
+      "image_id": 472375,
+      "file_name": "000000472375.jpg",
+      "width": 612,
+      "height": 612,
+      "relative_path": "data/coco/holdout2017/000000472375.jpg",
+      "sha256": "928f89bb03d6c06a883ba1b4eadeeea8db2764134445a3c70c5d1c33cf13ed39"
+    },
+    {
+      "image_id": 476491,
+      "file_name": "000000476491.jpg",
+      "width": 336,
+      "height": 500,
+      "relative_path": "data/coco/holdout2017/000000476491.jpg",
+      "sha256": "ec88d4895a9f697857b8ba6e38fba32fd2b7d62f44bbdc8c26be7be9c2d2cefa"
+    },
+    {
+      "image_id": 481404,
+      "file_name": "000000481404.jpg",
+      "width": 640,
+      "height": 424,
+      "relative_path": "data/coco/holdout2017/000000481404.jpg",
+      "sha256": "c4f51b05dc0a3c4fcd370b0ced872acc51f68df9770520d27915ce100222e6b5"
+    },
+    {
+      "image_id": 482477,
+      "file_name": "000000482477.jpg",
+      "width": 492,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000482477.jpg",
+      "sha256": "11756fa9063688cdbe68e468f5e1caa9d489ae1de4f435e953ef767bdc19a3f2"
+    },
+    {
+      "image_id": 485480,
+      "file_name": "000000485480.jpg",
+      "width": 640,
+      "height": 281,
+      "relative_path": "data/coco/holdout2017/000000485480.jpg",
+      "sha256": "07b815bd9a91828952f74e9bc9c7555a19666c9fd7f6c14efbd5fe70a73f4b26"
+    },
+    {
+      "image_id": 490413,
+      "file_name": "000000490413.jpg",
+      "width": 640,
+      "height": 238,
+      "relative_path": "data/coco/holdout2017/000000490413.jpg",
+      "sha256": "84c861cb5cda260415fdb0d8bd8798802c692316f2773f3b5e78a3392adad079"
+    },
+    {
+      "image_id": 491008,
+      "file_name": "000000491008.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000491008.jpg",
+      "sha256": "adba5d9ca186c6ad18cee3fe6a87b482167d2a39ac37178a9752aa3536d4bc8c"
+    },
+    {
+      "image_id": 491497,
+      "file_name": "000000491497.jpg",
+      "width": 375,
+      "height": 500,
+      "relative_path": "data/coco/holdout2017/000000491497.jpg",
+      "sha256": "a58776b09d34fb1c0072cbe1a01a20deb7f1c5dda0966369d1e6e4a5fec51757"
+    },
+    {
+      "image_id": 492878,
+      "file_name": "000000492878.jpg",
+      "width": 640,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000492878.jpg",
+      "sha256": "cd77b71fa218eea179e9a94733b0b6c353617952198f20fdd63ab47b88ba7792"
+    },
+    {
+      "image_id": 495448,
+      "file_name": "000000495448.jpg",
+      "width": 480,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000495448.jpg",
+      "sha256": "048eaf322b75935f7441845d441567d55ebcedea1a1c9f3cbe628b35bb01120d"
+    },
+    {
+      "image_id": 496722,
+      "file_name": "000000496722.jpg",
+      "width": 640,
+      "height": 360,
+      "relative_path": "data/coco/holdout2017/000000496722.jpg",
+      "sha256": "6abe364ecc4b12851db8a2ebf9beb5c680b872fc40018aa424b00cba8f305a78"
+    },
+    {
+      "image_id": 496854,
+      "file_name": "000000496854.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000496854.jpg",
+      "sha256": "e537a5602570eaa29fc40932434113959077e8fb69eb4b63a6c3cce1f3ce6933"
+    },
+    {
+      "image_id": 498807,
+      "file_name": "000000498807.jpg",
+      "width": 640,
+      "height": 426,
+      "relative_path": "data/coco/holdout2017/000000498807.jpg",
+      "sha256": "5178a90bdbd6a38bb29e9ad7c0f7051280a520eac5425d516d778a5871af776c"
+    },
+    {
+      "image_id": 498919,
+      "file_name": "000000498919.jpg",
+      "width": 432,
+      "height": 324,
+      "relative_path": "data/coco/holdout2017/000000498919.jpg",
+      "sha256": "207e1007cad81d6fdb5e4061c0a652c351b217c23570dbe0bac920929841d537"
+    },
+    {
+      "image_id": 500270,
+      "file_name": "000000500270.jpg",
+      "width": 640,
+      "height": 425,
+      "relative_path": "data/coco/holdout2017/000000500270.jpg",
+      "sha256": "e201c4bd2a7ea8d9e503cac62e380a765f56c8bfbde494514e51c364c0c11835"
+    },
+    {
+      "image_id": 502347,
+      "file_name": "000000502347.jpg",
+      "width": 500,
+      "height": 375,
+      "relative_path": "data/coco/holdout2017/000000502347.jpg",
+      "sha256": "ddab64360a241da922a5ad6e1ae09299ac50a18418368e3935b2565b94ded8ab"
+    },
+    {
+      "image_id": 507037,
+      "file_name": "000000507037.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000507037.jpg",
+      "sha256": "55d136b2a2337e5449736f32d346969be98bf1dec99a56a31602466cc7fd2b42"
+    },
+    {
+      "image_id": 507473,
+      "file_name": "000000507473.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000507473.jpg",
+      "sha256": "6a54f1e32faafa20c19bd026b84a5ab8cd36e0766fad3ce3cc7c28a4e426a61d"
+    },
+    {
+      "image_id": 508602,
+      "file_name": "000000508602.jpg",
+      "width": 500,
+      "height": 429,
+      "relative_path": "data/coco/holdout2017/000000508602.jpg",
+      "sha256": "7152ca666f3c765eb2e99dfaef8e9e62ecdd7159630fc1603f7f649266ee1f9b"
+    },
+    {
+      "image_id": 509258,
+      "file_name": "000000509258.jpg",
+      "width": 640,
+      "height": 428,
+      "relative_path": "data/coco/holdout2017/000000509258.jpg",
+      "sha256": "8ac0bda54a9d944586da32615c5de67d8dfeb629e83d27a6a07a718aabe8fd45"
+    },
+    {
+      "image_id": 516804,
+      "file_name": "000000516804.jpg",
+      "width": 480,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000516804.jpg",
+      "sha256": "b8b07cbe94babb1afb58bd304ff086099de8597a31ebc835ede71eed13b380b1"
+    },
+    {
+      "image_id": 518326,
+      "file_name": "000000518326.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000518326.jpg",
+      "sha256": "bda75025a5a34c45223c06f543b60690844947173b787e761e00f608003813e9"
+    },
+    {
+      "image_id": 519338,
+      "file_name": "000000519338.jpg",
+      "width": 640,
+      "height": 426,
+      "relative_path": "data/coco/holdout2017/000000519338.jpg",
+      "sha256": "6fed1680e1019621b6e13e81cb517a0ded2e3db49ae79225d484d46c934dda9e"
+    },
+    {
+      "image_id": 520301,
+      "file_name": "000000520301.jpg",
+      "width": 480,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000520301.jpg",
+      "sha256": "e04e39ceb5c3266e7492b0f3b0762ebf8dd5e762f479525bfaea412a64b49152"
+    },
+    {
+      "image_id": 521282,
+      "file_name": "000000521282.jpg",
+      "width": 424,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000521282.jpg",
+      "sha256": "fe479634b34b4c28fa13a52ba300e05e0ff22a4129edfb3b846d4226dd1f0ebb"
+    },
+    {
+      "image_id": 527427,
+      "file_name": "000000527427.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000527427.jpg",
+      "sha256": "c5e3f3f5bbd1990de2cae0d0a81e50a09db5963eb79c609b925959eb84a183ab"
+    },
+    {
+      "image_id": 527960,
+      "file_name": "000000527960.jpg",
+      "width": 640,
+      "height": 427,
+      "relative_path": "data/coco/holdout2017/000000527960.jpg",
+      "sha256": "8be06a8ebb4f0b7626a8315f158d65bf862e6817ad4a191b80edc5d662f98249"
+    },
+    {
+      "image_id": 529966,
+      "file_name": "000000529966.jpg",
+      "width": 640,
+      "height": 421,
+      "relative_path": "data/coco/holdout2017/000000529966.jpg",
+      "sha256": "04492338cfb6894b4b06321419d94c8f2b6170c97674f90b976f2e52f3ff8295"
+    },
+    {
+      "image_id": 530624,
+      "file_name": "000000530624.jpg",
+      "width": 640,
+      "height": 478,
+      "relative_path": "data/coco/holdout2017/000000530624.jpg",
+      "sha256": "7823ebc01012afee0fc555b20d87030c5cebe71c3cc82f0cb41c68bf8d44ca8e"
+    },
+    {
+      "image_id": 541634,
+      "file_name": "000000541634.jpg",
+      "width": 612,
+      "height": 612,
+      "relative_path": "data/coco/holdout2017/000000541634.jpg",
+      "sha256": "238f614674164a4c3d3d2e57980a2aa32788f03fc269daf80123ca9e2a1ed6d4"
+    },
+    {
+      "image_id": 544306,
+      "file_name": "000000544306.jpg",
+      "width": 612,
+      "height": 612,
+      "relative_path": "data/coco/holdout2017/000000544306.jpg",
+      "sha256": "d238afe7dd8d579c3891d35ca8eca2925e43d196f933e61ac6f93d418fe68987"
+    },
+    {
+      "image_id": 553990,
+      "file_name": "000000553990.jpg",
+      "width": 600,
+      "height": 400,
+      "relative_path": "data/coco/holdout2017/000000553990.jpg",
+      "sha256": "472936bccb8667be355d13173a1c0b2aeb4a4533855a69a1f97a6acc5d826239"
+    },
+    {
+      "image_id": 554266,
+      "file_name": "000000554266.jpg",
+      "width": 640,
+      "height": 253,
+      "relative_path": "data/coco/holdout2017/000000554266.jpg",
+      "sha256": "dbf8686ed7c2deb65ffa4f5f4839ffea16b29051ce23b50a846e7aaafeb53612"
+    },
+    {
+      "image_id": 555705,
+      "file_name": "000000555705.jpg",
+      "width": 640,
+      "height": 371,
+      "relative_path": "data/coco/holdout2017/000000555705.jpg",
+      "sha256": "33cbe32cfb91e75486c65ad18c5ae9e824127512a41a785e470fe418af1bca1b"
+    },
+    {
+      "image_id": 563267,
+      "file_name": "000000563267.jpg",
+      "width": 500,
+      "height": 375,
+      "relative_path": "data/coco/holdout2017/000000563267.jpg",
+      "sha256": "303eee066804f003fe6b1119002f60b7d783981b61f43d2cdf22bcce76a82a37"
+    },
+    {
+      "image_id": 564127,
+      "file_name": "000000564127.jpg",
+      "width": 428,
+      "height": 640,
+      "relative_path": "data/coco/holdout2017/000000564127.jpg",
+      "sha256": "91dfca6b81101adea577e69ee734ebe9331a2f49d95b0649ebdb2cc35c272f93"
+    },
+    {
+      "image_id": 564133,
+      "file_name": "000000564133.jpg",
+      "width": 640,
+      "height": 424,
+      "relative_path": "data/coco/holdout2017/000000564133.jpg",
+      "sha256": "e12af9d5e9ab35d17cf432951532ca019cdec750c85c902f891e05a0b7a50d06"
+    },
+    {
+      "image_id": 567740,
+      "file_name": "000000567740.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000567740.jpg",
+      "sha256": "7d5540f44438a85c429ed48e16f2d561384d20dd18f8efd589de54602141a48a"
+    },
+    {
+      "image_id": 572462,
+      "file_name": "000000572462.jpg",
+      "width": 612,
+      "height": 612,
+      "relative_path": "data/coco/holdout2017/000000572462.jpg",
+      "sha256": "4ea4df9f43ef85d3f3ffe88fb95c945ac89b2116df442c3ba30b3ef9dacb6e95"
+    },
+    {
+      "image_id": 572517,
+      "file_name": "000000572517.jpg",
+      "width": 640,
+      "height": 424,
+      "relative_path": "data/coco/holdout2017/000000572517.jpg",
+      "sha256": "91f4d327a8f83c8df2013b0962baf76794a4bbfefe939a7fc2bad545785d0d35"
+    },
+    {
+      "image_id": 578489,
+      "file_name": "000000578489.jpg",
+      "width": 640,
+      "height": 480,
+      "relative_path": "data/coco/holdout2017/000000578489.jpg",
+      "sha256": "6b202e24633cff5e2ca73be84378f8d7f442b040ed618499da83603faffab2fd"
+    },
+    {
+      "image_id": 578545,
+      "file_name": "000000578545.jpg",
+      "width": 640,
+      "height": 474,
+      "relative_path": "data/coco/holdout2017/000000578545.jpg",
+      "sha256": "3b1e4dc0f5d15f4d74b3d2926e15d80e996a7e6fb4302808bbf7ba84213e0d2e"
+    },
+    {
+      "image_id": 579970,
+      "file_name": "000000579970.jpg",
+      "width": 500,
+      "height": 336,
+      "relative_path": "data/coco/holdout2017/000000579970.jpg",
+      "sha256": "f3b44fc662acac1d9b29260e3589650e60050e5911ed0d6f5286f9ca4487c785"
+    },
+    {
+      "image_id": 580757,
+      "file_name": "000000580757.jpg",
+      "width": 640,
+      "height": 425,
+      "relative_path": "data/coco/holdout2017/000000580757.jpg",
+      "sha256": "99039df0eee886265a1aae2dbce6ffa960d3ae8593fa39cc469716bcfdc13176"
+    }
+  ],
+  "limitations": "New project holdout from COCO validation, not a new domain and not necessarily unseen in pretrained model development."
+}

@@ -1,0 +1,4 @@
+*.py text eol=lf
+# Preserve exact bytes for manifests and evidence referenced by SHA256.
+*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+*.jsonl -text whitespace=trailing-space,space-before-tab,cr-at-eol

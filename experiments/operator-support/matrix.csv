@@ -1,0 +1,41 @@
+operator,original_node_count,status,context,evidence_keys
+Add,154,COMPILED_AND_EXECUTED_IN_MLP_SUBGRAPH,Selected instances in layer0/layer1 MLP; compiler may lower/fuse them. Does not prove every shape or dynamic form is supported.,"['mlp0_build', 'mlp1_build', 'joint_hardware', 'configuration']"
+And,1,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Cast,34,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Concat,23,LAYOUT_DEPENDENT_PARSER_FAILURE_AND_REWRITE,Initial CLS Tile lowered to batch Concat fails (UnsupportedConcatLayerError). Exact constant/window rewrites let the norm1 prefix parse; that prefix is not compiled.,"['initial_prefix', 'rewritten_prefix']"
+Constant,425,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+ConstantOfShape,7,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Conv,9,COMPILED_AND_EXECUTED_IN_PATCH_SUBGRAPH,Patch projection Conv is lowered to SpaceToDepth plus1x1 Conv. This does not validate all nine full-model Conv nodes.,"['patch_build', 'patch_hardware']"
+Cos,4,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Div,33,COMPILED_AND_EXECUTED_IN_MLP_SUBGRAPH,Selected instances in layer0/layer1 MLP; compiler may lower/fuse them. Does not prove every shape or dynamic form is supported.,"['mlp0_build', 'mlp1_build', 'joint_hardware', 'configuration']"
+Equal,6,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Erf,12,COMPILED_AND_EXECUTED_IN_MLP_SUBGRAPH,Selected instances in layer0/layer1 MLP; compiler may lower/fuse them. Does not prove every shape or dynamic form is supported.,"['mlp0_build', 'mlp1_build', 'joint_hardware', 'configuration']"
+Exp,3,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Expand,9,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Gather,4,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+GatherElements,2,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Gemm,2,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Greater,2,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+GridSample,2,NOT_ISOLATED,Deformable-attention sampling stays on CPU; earlier parser failures prevented a direct isolated verdict in these experiments.,[]
+LayerNormalization,46,COMPILED_AND_EXECUTED_IN_MLP_SUBGRAPH,Selected instances in layer0/layer1 MLP; compiler may lower/fuse them. Does not prove every shape or dynamic form is supported.,"['mlp0_build', 'mlp1_build', 'joint_hardware', 'configuration']"
+Less,1,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+MatMul,129,COMPILED_AND_EXECUTED_IN_MLP_SUBGRAPH,Selected instances in layer0/layer1 MLP; compiler may lower/fuse them. Does not prove every shape or dynamic form is supported. Only fixed-weight fc1/fc2 instances are validated; activation-by-activation attention MatMul is not isolated.,"['mlp0_build', 'mlp1_build', 'joint_hardware', 'configuration']"
+Mul,108,COMPILED_AND_EXECUTED_IN_MLP_SUBGRAPH,Selected instances in layer0/layer1 MLP; compiler may lower/fuse them. Does not prove every shape or dynamic form is supported.,"['mlp0_build', 'mlp1_build', 'joint_hardware', 'configuration']"
+Not,3,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+ReduceMax,1,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+ReduceSum,3,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Relu,7,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Reshape,107,PARSER_AND_ALLOCATOR_LAYOUT_FAILURES,QKV prefix cannot classify attention Reshape; embeddings parse and quantize but allocator cannot add a needed Conv reshape. No claim that all Reshape nodes are unsupported.,"['rewritten_prefix', 'embedding_build']"
+Shape,23,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Sigmoid,8,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Sin,4,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Slice,58,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Softmax,16,SPECIFIC_ATTENTION_PARSER_FAILURE,"Rewritten first/third-block prefixes report UnsupportedSoftmaxLayerError in encoder attention. This is a graph/layout-specific result, not a universal Softmax ban.",['rewritten_prefix']
+Split,1,VARIANT_SPECIFIC_PARSER_FAILURE,"The onnxsim QKV-fused variant fails on feature Split axis-1. The original model has one Split, which was not separately tested; do not generalize this failure to every Split.",['rewritten_prefix']
+Sqrt,42,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Sub,2,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Tile,2,LAYOUT_DEPENDENT_PARSER_FAILURE_AND_REWRITE,Initial CLS Tile lowered to batch Concat fails (UnsupportedConcatLayerError). Exact constant/window rewrites let the norm1 prefix parse; that prefix is not compiled.,"['initial_prefix', 'rewritten_prefix']"
+TopK,1,NOT_ISOLATED,CPU path; ranking discontinuity diagnosed across float runtimes. No isolated DFC compilation verdict for TopK.,[]
+Transpose,101,FULL_GRAPH_INTERNAL_PARSER_EXCEPTION,Full graph raises IndexError in transpose output-format handling. This is not a clean unsupported-operator diagnosis.,"['full_parse', 'full_trace']"
+Unsqueeze,19,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]
+Where,8,NOT_ISOLATED,Remains on CPU in this partition; no isolated NPU support verdict.,[]

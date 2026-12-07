@@ -1,0 +1,397 @@
+{
+  "source_sha256": "af42c866b8dd541e04a02dee85f1fb97d7b216f7f09ff8877870ab3d272a48a2",
+  "original_nodes": 1422,
+  "operator_types": 40,
+  "dfc_version": "3.34.0",
+  "target": "hailo8",
+  "runtime": "4.23.0",
+  "rows": [
+    {
+      "operator": "Add",
+      "original_node_count": 154,
+      "status": "COMPILED_AND_EXECUTED_IN_MLP_SUBGRAPH",
+      "context": "Selected instances in layer0/layer1 MLP; compiler may lower/fuse them. Does not prove every shape or dynamic form is supported.",
+      "evidence_keys": [
+        "mlp0_build",
+        "mlp1_build",
+        "joint_hardware",
+        "configuration"
+      ]
+    },
+    {
+      "operator": "And",
+      "original_node_count": 1,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Cast",
+      "original_node_count": 34,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Concat",
+      "original_node_count": 23,
+      "status": "LAYOUT_DEPENDENT_PARSER_FAILURE_AND_REWRITE",
+      "context": "Initial CLS Tile lowered to batch Concat fails (UnsupportedConcatLayerError). Exact constant/window rewrites let the norm1 prefix parse; that prefix is not compiled.",
+      "evidence_keys": [
+        "initial_prefix",
+        "rewritten_prefix"
+      ]
+    },
+    {
+      "operator": "Constant",
+      "original_node_count": 425,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "ConstantOfShape",
+      "original_node_count": 7,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Conv",
+      "original_node_count": 9,
+      "status": "COMPILED_AND_EXECUTED_IN_PATCH_SUBGRAPH",
+      "context": "Patch projection Conv is lowered to SpaceToDepth plus1x1 Conv. This does not validate all nine full-model Conv nodes.",
+      "evidence_keys": [
+        "patch_build",
+        "patch_hardware"
+      ]
+    },
+    {
+      "operator": "Cos",
+      "original_node_count": 4,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Div",
+      "original_node_count": 33,
+      "status": "COMPILED_AND_EXECUTED_IN_MLP_SUBGRAPH",
+      "context": "Selected instances in layer0/layer1 MLP; compiler may lower/fuse them. Does not prove every shape or dynamic form is supported.",
+      "evidence_keys": [
+        "mlp0_build",
+        "mlp1_build",
+        "joint_hardware",
+        "configuration"
+      ]
+    },
+    {
+      "operator": "Equal",
+      "original_node_count": 6,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Erf",
+      "original_node_count": 12,
+      "status": "COMPILED_AND_EXECUTED_IN_MLP_SUBGRAPH",
+      "context": "Selected instances in layer0/layer1 MLP; compiler may lower/fuse them. Does not prove every shape or dynamic form is supported.",
+      "evidence_keys": [
+        "mlp0_build",
+        "mlp1_build",
+        "joint_hardware",
+        "configuration"
+      ]
+    },
+    {
+      "operator": "Exp",
+      "original_node_count": 3,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Expand",
+      "original_node_count": 9,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Gather",
+      "original_node_count": 4,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "GatherElements",
+      "original_node_count": 2,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Gemm",
+      "original_node_count": 2,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Greater",
+      "original_node_count": 2,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "GridSample",
+      "original_node_count": 2,
+      "status": "NOT_ISOLATED",
+      "context": "Deformable-attention sampling stays on CPU; earlier parser failures prevented a direct isolated verdict in these experiments.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "LayerNormalization",
+      "original_node_count": 46,
+      "status": "COMPILED_AND_EXECUTED_IN_MLP_SUBGRAPH",
+      "context": "Selected instances in layer0/layer1 MLP; compiler may lower/fuse them. Does not prove every shape or dynamic form is supported.",
+      "evidence_keys": [
+        "mlp0_build",
+        "mlp1_build",
+        "joint_hardware",
+        "configuration"
+      ]
+    },
+    {
+      "operator": "Less",
+      "original_node_count": 1,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "MatMul",
+      "original_node_count": 129,
+      "status": "COMPILED_AND_EXECUTED_IN_MLP_SUBGRAPH",
+      "context": "Selected instances in layer0/layer1 MLP; compiler may lower/fuse them. Does not prove every shape or dynamic form is supported. Only fixed-weight fc1/fc2 instances are validated; activation-by-activation attention MatMul is not isolated.",
+      "evidence_keys": [
+        "mlp0_build",
+        "mlp1_build",
+        "joint_hardware",
+        "configuration"
+      ]
+    },
+    {
+      "operator": "Mul",
+      "original_node_count": 108,
+      "status": "COMPILED_AND_EXECUTED_IN_MLP_SUBGRAPH",
+      "context": "Selected instances in layer0/layer1 MLP; compiler may lower/fuse them. Does not prove every shape or dynamic form is supported.",
+      "evidence_keys": [
+        "mlp0_build",
+        "mlp1_build",
+        "joint_hardware",
+        "configuration"
+      ]
+    },
+    {
+      "operator": "Not",
+      "original_node_count": 3,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "ReduceMax",
+      "original_node_count": 1,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "ReduceSum",
+      "original_node_count": 3,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Relu",
+      "original_node_count": 7,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Reshape",
+      "original_node_count": 107,
+      "status": "PARSER_AND_ALLOCATOR_LAYOUT_FAILURES",
+      "context": "QKV prefix cannot classify attention Reshape; embeddings parse and quantize but allocator cannot add a needed Conv reshape. No claim that all Reshape nodes are unsupported.",
+      "evidence_keys": [
+        "rewritten_prefix",
+        "embedding_build"
+      ]
+    },
+    {
+      "operator": "Shape",
+      "original_node_count": 23,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Sigmoid",
+      "original_node_count": 8,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Sin",
+      "original_node_count": 4,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Slice",
+      "original_node_count": 58,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Softmax",
+      "original_node_count": 16,
+      "status": "SPECIFIC_ATTENTION_PARSER_FAILURE",
+      "context": "Rewritten first/third-block prefixes report UnsupportedSoftmaxLayerError in encoder attention. This is a graph/layout-specific result, not a universal Softmax ban.",
+      "evidence_keys": [
+        "rewritten_prefix"
+      ]
+    },
+    {
+      "operator": "Split",
+      "original_node_count": 1,
+      "status": "VARIANT_SPECIFIC_PARSER_FAILURE",
+      "context": "The onnxsim QKV-fused variant fails on feature Split axis-1. The original model has one Split, which was not separately tested; do not generalize this failure to every Split.",
+      "evidence_keys": [
+        "rewritten_prefix"
+      ]
+    },
+    {
+      "operator": "Sqrt",
+      "original_node_count": 42,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Sub",
+      "original_node_count": 2,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Tile",
+      "original_node_count": 2,
+      "status": "LAYOUT_DEPENDENT_PARSER_FAILURE_AND_REWRITE",
+      "context": "Initial CLS Tile lowered to batch Concat fails (UnsupportedConcatLayerError). Exact constant/window rewrites let the norm1 prefix parse; that prefix is not compiled.",
+      "evidence_keys": [
+        "initial_prefix",
+        "rewritten_prefix"
+      ]
+    },
+    {
+      "operator": "TopK",
+      "original_node_count": 1,
+      "status": "NOT_ISOLATED",
+      "context": "CPU path; ranking discontinuity diagnosed across float runtimes. No isolated DFC compilation verdict for TopK.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Transpose",
+      "original_node_count": 101,
+      "status": "FULL_GRAPH_INTERNAL_PARSER_EXCEPTION",
+      "context": "Full graph raises IndexError in transpose output-format handling. This is not a clean unsupported-operator diagnosis.",
+      "evidence_keys": [
+        "full_parse",
+        "full_trace"
+      ]
+    },
+    {
+      "operator": "Unsqueeze",
+      "original_node_count": 19,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    },
+    {
+      "operator": "Where",
+      "original_node_count": 8,
+      "status": "NOT_ISOLATED",
+      "context": "Remains on CPU in this partition; no isolated NPU support verdict.",
+      "evidence_keys": []
+    }
+  ],
+  "evidence": {
+    "full_parse": {
+      "path": "experiments/rfdetr-dfc/parse-full.json",
+      "canonical_sha256": "b0beaf0d81801e4616d2d4f4f27ca65df18aecf6a7958451accc993ad99caff7",
+      "hash_scope": "Sorted compact JSON or newline-normalized UTF8 text; independent of checkout line endings"
+    },
+    "full_trace": {
+      "path": "experiments/rfdetr-dfc/parse-full-traceback.txt",
+      "canonical_sha256": "9766d3bd7f6c788c917bb83eb70571efea83304764275edea49371fca8c9d609",
+      "hash_scope": "Sorted compact JSON or newline-normalized UTF8 text; independent of checkout line endings"
+    },
+    "initial_prefix": {
+      "path": "experiments/rfdetr-partition-search/rfdetr-cut-scan/parse.json",
+      "canonical_sha256": "da3f6999b9de903421753a0c07bbd093d0269a271fe74709f6ad65d0527209f5",
+      "hash_scope": "Sorted compact JSON or newline-normalized UTF8 text; independent of checkout line endings"
+    },
+    "rewritten_prefix": {
+      "path": "experiments/rfdetr-partition-search/rfdetr-window-unrolled/parse.json",
+      "canonical_sha256": "793b671d01afc46b497b29eda182cf4e1e3a8056aa1ef918c9978f7fac546033",
+      "hash_scope": "Sorted compact JSON or newline-normalized UTF8 text; independent of checkout line endings"
+    },
+    "embedding_build": {
+      "path": "experiments/rfdetr-partition-search/dfc-build-embeddings/report.json",
+      "canonical_sha256": "34eaf511fc0b0f477156f8905e571dcc5be77bc355e692dec9286b882abba0d9",
+      "hash_scope": "Sorted compact JSON or newline-normalized UTF8 text; independent of checkout line endings"
+    },
+    "patch_build": {
+      "path": "experiments/rfdetr-dfc/build-front.json",
+      "canonical_sha256": "c93e1b7a47e7fde775d04fc562d83f2bf6ead5e1f6ef6de7f82673d8d6532df5",
+      "hash_scope": "Sorted compact JSON or newline-normalized UTF8 text; independent of checkout line endings"
+    },
+    "patch_hardware": {
+      "path": "experiments/rfdetr-hybrid-pi/summary.json",
+      "canonical_sha256": "17a080c22a3979477b3a632d49655837ccb0822c2242d54d71adbb8bdfaecc00",
+      "hash_scope": "Sorted compact JSON or newline-normalized UTF8 text; independent of checkout line endings"
+    },
+    "mlp0_build": {
+      "path": "experiments/rfdetr-partition-search/dfc-build-mlp0/report.json",
+      "canonical_sha256": "88eda69c718316617e362253ffc7a78f2b59a9655cf468f34bcf1f7312e5cbce",
+      "hash_scope": "Sorted compact JSON or newline-normalized UTF8 text; independent of checkout line endings"
+    },
+    "mlp1_build": {
+      "path": "experiments/rfdetr-mlp1/build.json",
+      "canonical_sha256": "de97c6f4e52bd664fa0b0ece7eec8146a374b919689cf79f6972afc4b3300dd4",
+      "hash_scope": "Sorted compact JSON or newline-normalized UTF8 text; independent of checkout line endings"
+    },
+    "joint_hardware": {
+      "path": "experiments/final-evaluation/summary.json",
+      "canonical_sha256": "901168f57c0f6a2bf4d1f8f1079a686239e851f6606a6e8a6e93bf78e9cd45c6",
+      "hash_scope": "Sorted compact JSON or newline-normalized UTF8 text; independent of checkout line endings"
+    },
+    "configuration": {
+      "path": "experiments/final-evaluation/frozen-config.json",
+      "canonical_sha256": "09757b0988d26ae0a037605b304c1f7acb2bbb028d728c3c14996af700af14cd",
+      "hash_scope": "Sorted compact JSON or newline-normalized UTF8 text; independent of checkout line endings"
+    }
+  },
+  "limitations": "Observed results only, scoped to the exact graph variants/layouts and toolchain. Parsed is not compiled; compiled is not hardware-validated. NOT_ISOLATED is not unsupported."
+}

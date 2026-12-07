@@ -14,6 +14,12 @@ Hardware is received and verified: Raspberry Pi 5 + Hailo-8 AI HAT+ 26 TOPS. The
 
 Whole-board power and energy are **not measured**; the required external meter is unavailable. [Measurement procedure](docs/power-measurement.md). Historical development results below use other subsets/protocols and must not be mixed with the final holdout.
 
+## Baseline and operator analysis (7 December)
+
+On the same200-image holdout, vendor YOLOv8n at640x640 achieves **43.79% mAP**, **9.44ms** mean model/API+decoding and **14.55ms p95**. Its letterbox-inclusive mean is12.27ms. RF-DETR uses384x384; compare native deployment tradeoffs, not an isolated cross-model acceleration factor. [YOLO comparison](docs/yolo-holdout-comparison.md), [raw results](experiments/yolov8n-holdout200/).
+
+The selected two MLPs account for **2.7368 /31.7536 dense-equivalent GFLOPs, or8.6188%**, using Conv/MatMul/Gemm and2operations/MAC. This excludes normalization/nonlinear/index/memory work. [FLOP accounting](docs/flops-accounting.md). The [operator evidence matrix](docs/operator-support.md) covers40 operator types and separates actual compiled subgraphs, graph-specific failures and untested cases.
+
 ## Open in VS Code
 
 Open `hailo-rfdetr.code-workspace` (File > Open Workspace from File). This is an independent Git repository inside the existing lab workspace. Use only this folder for this project. It can later be moved as a whole, including its `.git` directory.

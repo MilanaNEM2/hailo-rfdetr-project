@@ -1,0 +1,2059 @@
+{
+  "status": "COMPLETE",
+  "model": "Vendor-precompiled YOLOv8n",
+  "image_count": 200,
+  "image_ids": [
+    885,
+    1425,
+    1818,
+    3553,
+    7784,
+    7818,
+    10707,
+    16249,
+    19109,
+    19402,
+    22589,
+    25139,
+    25986,
+    38210,
+    48924,
+    50844,
+    51610,
+    51712,
+    52996,
+    54592,
+    55150,
+    58029,
+    61108,
+    62554,
+    65074,
+    66561,
+    69106,
+    73702,
+    74058,
+    85478,
+    88269,
+    95862,
+    96825,
+    98287,
+    102707,
+    104666,
+    110282,
+    112110,
+    113867,
+    114907,
+    117908,
+    119038,
+    119641,
+    121497,
+    121506,
+    122217,
+    122962,
+    127955,
+    133567,
+    136772,
+    138492,
+    139871,
+    139872,
+    149406,
+    152120,
+    153299,
+    156076,
+    161861,
+    161925,
+    163611,
+    164602,
+    168593,
+    177893,
+    179141,
+    183716,
+    186637,
+    187362,
+    187513,
+    189820,
+    190307,
+    193245,
+    194506,
+    200961,
+    203389,
+    206025,
+    218249,
+    219485,
+    222299,
+    229553,
+    230819,
+    231580,
+    232538,
+    234779,
+    235252,
+    250901,
+    259597,
+    259830,
+    262682,
+    264968,
+    267903,
+    275058,
+    284106,
+    286849,
+    287649,
+    289586,
+    290768,
+    297562,
+    300155,
+    301135,
+    303566,
+    308394,
+    308466,
+    311002,
+    311394,
+    314541,
+    314709,
+    320554,
+    326970,
+    327617,
+    338428,
+    343561,
+    345397,
+    345469,
+    347265,
+    348045,
+    350679,
+    358923,
+    360951,
+    363188,
+    367818,
+    368038,
+    369442,
+    370900,
+    376206,
+    376307,
+    377239,
+    384666,
+    385029,
+    388215,
+    389804,
+    401862,
+    407403,
+    410880,
+    411817,
+    413395,
+    416451,
+    426297,
+    428280,
+    429690,
+    431896,
+    435880,
+    442306,
+    446522,
+    448448,
+    450075,
+    450202,
+    453302,
+    455219,
+    458223,
+    459467,
+    460967,
+    461573,
+    463037,
+    464689,
+    464786,
+    469192,
+    472375,
+    476491,
+    481404,
+    482477,
+    485480,
+    490413,
+    491008,
+    491497,
+    492878,
+    495448,
+    496722,
+    496854,
+    498807,
+    498919,
+    500270,
+    502347,
+    507037,
+    507473,
+    508602,
+    509258,
+    516804,
+    518326,
+    519338,
+    520301,
+    521282,
+    527427,
+    527960,
+    529966,
+    530624,
+    541634,
+    544306,
+    553990,
+    554266,
+    555705,
+    563267,
+    564127,
+    564133,
+    567740,
+    572462,
+    572517,
+    578489,
+    578545,
+    579970,
+    580757
+  ],
+  "manifest_sha256": "01cfdb9c093b05cd7c503d58a5de9b6e1cc39943cd1c9768706442484a7d0a68",
+  "hef_sha256": "e893b0f9dcae366fe1bc9ebce25e32ad889acf2bc58cfe1f73a572f78f7ec055",
+  "hef_source": "Hailo Model Zoo Compiled/v2.16.0/hailo8/yolov8n.hef",
+  "input_shape": [
+    1,
+    640,
+    640,
+    3
+  ],
+  "ap50_95": 0.43794772727276104,
+  "ap50": 0.5857450770256121,
+  "ap75": 0.4831217456931016,
+  "timing_ms": {
+    "preprocess_ms": {
+      "mean": 2.8339433450031493,
+      "median": 2.0672595000235106,
+      "p95": 5.853072199982988
+    },
+    "infer_api_ms": {
+      "mean": 7.347237119997487,
+      "median": 7.127877000002059,
+      "p95": 8.438592899996419
+    },
+    "decode_ms": {
+      "mean": 2.091306254999523,
+      "median": 1.3256930000409284,
+      "p95": 6.368737649954426
+    },
+    "infer_decode_ms": {
+      "mean": 9.43854337499701,
+      "median": 8.4383344999992,
+      "p95": 14.549928550010803
+    },
+    "total_ms": {
+      "mean": 12.272486720000161,
+      "median": 10.9445429999937,
+      "p95": 17.911760700008017
+    }
+  },
+  "maximum_observed_c": {
+    "cpu_c": 35.85,
+    "npu0_c": 32.66219711303711,
+    "npu1_c": 32.96571731567383
+  },
+  "nms_score_threshold": 0.001,
+  "nms_iou_threshold": 0.7,
+  "warmups_per_chunk": 2,
+  "chunk_size": 50,
+  "timing_scope": "infer_decode excludes RGB loading and letterbox; total adds letterbox. Both exclude JPEG IO, drawing, loading, warmups and guard rest. infer API includes transfers, runtime and NMS.",
+  "limitations": "Same device and200images as RF-DETR, but different model and native resolution/resize. This is a deployment tradeoff, not a controlled RF-DETR NPU speedup. Power not measured.",
+  "raw_rows": [
+    {
+      "image_id": 885,
+      "preprocess_ms": 1.9463669999879585,
+      "infer_api_ms": 7.335914000009325,
+      "decode_ms": 2.5981809999962024,
+      "infer_decode_ms": 9.934095000005527,
+      "total_ms": 11.880461999993486,
+      "detections": 104
+    },
+    {
+      "image_id": 1425,
+      "preprocess_ms": 2.0766439999988506,
+      "infer_api_ms": 7.1116560000064055,
+      "decode_ms": 0.7489059999841174,
+      "infer_decode_ms": 7.860561999990523,
+      "total_ms": 9.937205999989374,
+      "detections": 26
+    },
+    {
+      "image_id": 1818,
+      "preprocess_ms": 1.8697010000039427,
+      "infer_api_ms": 6.942748000000165,
+      "decode_ms": 0.6167020000020784,
+      "infer_decode_ms": 7.5594500000022435,
+      "total_ms": 9.429151000006186,
+      "detections": 20
+    },
+    {
+      "image_id": 3553,
+      "preprocess_ms": 2.3112370000148985,
+      "infer_api_ms": 7.059358999981669,
+      "decode_ms": 0.7573700000023109,
+      "infer_decode_ms": 7.8167289999839795,
+      "total_ms": 10.127965999998878,
+      "detections": 26
+    },
+    {
+      "image_id": 7784,
+      "preprocess_ms": 5.748639000017874,
+      "infer_api_ms": 6.917581999999811,
+      "decode_ms": 0.19927700000721416,
+      "infer_decode_ms": 7.116859000007025,
+      "total_ms": 12.8654980000249,
+      "detections": 3
+    },
+    {
+      "image_id": 7818,
+      "preprocess_ms": 1.8209229999968102,
+      "infer_api_ms": 7.311618000017006,
+      "decode_ms": 2.1967369999913444,
+      "infer_decode_ms": 9.50835500000835,
+      "total_ms": 11.32927800000516,
+      "detections": 90
+    },
+    {
+      "image_id": 10707,
+      "preprocess_ms": 2.075460000014573,
+      "infer_api_ms": 8.314968000007639,
+      "decode_ms": 6.3811189999967155,
+      "infer_decode_ms": 14.696087000004354,
+      "total_ms": 16.771547000018927,
+      "detections": 275
+    },
+    {
+      "image_id": 16249,
+      "preprocess_ms": 5.719064999993861,
+      "infer_api_ms": 7.423913999986098,
+      "decode_ms": 3.280903000018043,
+      "infer_decode_ms": 10.704817000004141,
+      "total_ms": 16.423881999998002,
+      "detections": 135
+    },
+    {
+      "image_id": 19109,
+      "preprocess_ms": 2.258848000025182,
+      "infer_api_ms": 8.095634999989443,
+      "decode_ms": 5.691769000009117,
+      "infer_decode_ms": 13.78740399999856,
+      "total_ms": 16.046252000023742,
+      "detections": 244
+    },
+    {
+      "image_id": 19402,
+      "preprocess_ms": 1.8763859999921806,
+      "infer_api_ms": 6.983951999984583,
+      "decode_ms": 0.728164999998171,
+      "infer_decode_ms": 7.712116999982754,
+      "total_ms": 9.588502999974935,
+      "detections": 26
+    },
+    {
+      "image_id": 22589,
+      "preprocess_ms": 1.8141080000191323,
+      "infer_api_ms": 7.120432999982995,
+      "decode_ms": 1.1063870000214138,
+      "infer_decode_ms": 8.226820000004409,
+      "total_ms": 10.040928000023541,
+      "detections": 42
+    },
+    {
+      "image_id": 25139,
+      "preprocess_ms": 5.183306000020593,
+      "infer_api_ms": 6.876414999993585,
+      "decode_ms": 0.2494069999841031,
+      "infer_decode_ms": 7.125821999977688,
+      "total_ms": 12.309127999998282,
+      "detections": 5
+    },
+    {
+      "image_id": 25986,
+      "preprocess_ms": 1.8206829999769525,
+      "infer_api_ms": 7.937802000014926,
+      "decode_ms": 4.812751000002891,
+      "infer_decode_ms": 12.750553000017817,
+      "total_ms": 14.57123599999477,
+      "detections": 202
+    },
+    {
+      "image_id": 38210,
+      "preprocess_ms": 2.23286700000358,
+      "infer_api_ms": 7.073562999977412,
+      "decode_ms": 0.6173320000186777,
+      "infer_decode_ms": 7.69089499999609,
+      "total_ms": 9.92376199999967,
+      "detections": 21
+    },
+    {
+      "image_id": 48924,
+      "preprocess_ms": 2.2721439999884296,
+      "infer_api_ms": 6.9475260000047,
+      "decode_ms": 0.4186660000016218,
+      "infer_decode_ms": 7.366192000006322,
+      "total_ms": 9.638335999994752,
+      "detections": 12
+    },
+    {
+      "image_id": 50844,
+      "preprocess_ms": 5.307972999986532,
+      "infer_api_ms": 7.104488999999603,
+      "decode_ms": 1.1384420000126738,
+      "infer_decode_ms": 8.242931000012277,
+      "total_ms": 13.550903999998809,
+      "detections": 43
+    },
+    {
+      "image_id": 51610,
+      "preprocess_ms": 1.8879410000067764,
+      "infer_api_ms": 6.985710999998673,
+      "decode_ms": 1.2322949999941102,
+      "infer_decode_ms": 8.218005999992783,
+      "total_ms": 10.10594699999956,
+      "detections": 48
+    },
+    {
+      "image_id": 51712,
+      "preprocess_ms": 2.191181000000597,
+      "infer_api_ms": 6.9781560000024,
+      "decode_ms": 0.5167580000033922,
+      "infer_decode_ms": 7.494914000005792,
+      "total_ms": 9.68609500000639,
+      "detections": 16
+    },
+    {
+      "image_id": 52996,
+      "preprocess_ms": 2.008515999989413,
+      "infer_api_ms": 7.803561000002901,
+      "decode_ms": 4.626733999998578,
+      "infer_decode_ms": 12.430295000001479,
+      "total_ms": 14.438810999990892,
+      "detections": 198
+    },
+    {
+      "image_id": 54592,
+      "preprocess_ms": 1.8727380000029825,
+      "infer_api_ms": 7.131710999999541,
+      "decode_ms": 1.4935529999888786,
+      "infer_decode_ms": 8.62526399998842,
+      "total_ms": 10.498001999991402,
+      "detections": 58
+    },
+    {
+      "image_id": 55150,
+      "preprocess_ms": 2.341199999989385,
+      "infer_api_ms": 8.127746000013758,
+      "decode_ms": 5.122602999989567,
+      "infer_decode_ms": 13.250349000003325,
+      "total_ms": 15.59154899999271,
+      "detections": 220
+    },
+    {
+      "image_id": 58029,
+      "preprocess_ms": 1.9184230000064417,
+      "infer_api_ms": 7.060026000004882,
+      "decode_ms": 0.5521470000076079,
+      "infer_decode_ms": 7.61217300001249,
+      "total_ms": 9.530596000018932,
+      "detections": 17
+    },
+    {
+      "image_id": 61108,
+      "preprocess_ms": 2.3837180000043645,
+      "infer_api_ms": 7.311099999981252,
+      "decode_ms": 1.8232930000010583,
+      "infer_decode_ms": 9.13439299998231,
+      "total_ms": 11.518110999986675,
+      "detections": 74
+    },
+    {
+      "image_id": 62554,
+      "preprocess_ms": 1.7972009999880356,
+      "infer_api_ms": 7.664951000009523,
+      "decode_ms": 3.2469209999987925,
+      "infer_decode_ms": 10.911872000008316,
+      "total_ms": 12.709072999996351,
+      "detections": 126
+    },
+    {
+      "image_id": 65074,
+      "preprocess_ms": 2.0521819999999025,
+      "infer_api_ms": 7.124989000004689,
+      "decode_ms": 0.2438879999999699,
+      "infer_decode_ms": 7.368877000004659,
+      "total_ms": 9.421059000004561,
+      "detections": 5
+    },
+    {
+      "image_id": 66561,
+      "preprocess_ms": 2.03464500000905,
+      "infer_api_ms": 6.981488999997509,
+      "decode_ms": 0.22203699998613047,
+      "infer_decode_ms": 7.20352599998364,
+      "total_ms": 9.23817099999269,
+      "detections": 4
+    },
+    {
+      "image_id": 69106,
+      "preprocess_ms": 5.300250999994205,
+      "infer_api_ms": 6.932395999996288,
+      "decode_ms": 0.47211000000402237,
+      "infer_decode_ms": 7.4045060000003105,
+      "total_ms": 12.704756999994515,
+      "detections": 15
+    },
+    {
+      "image_id": 73702,
+      "preprocess_ms": 2.164219000007961,
+      "infer_api_ms": 7.508766000000833,
+      "decode_ms": 3.2345500000019456,
+      "infer_decode_ms": 10.743316000002778,
+      "total_ms": 12.90753500001074,
+      "detections": 135
+    },
+    {
+      "image_id": 74058,
+      "preprocess_ms": 1.807681999991928,
+      "infer_api_ms": 9.718058999993673,
+      "decode_ms": 11.497147999989465,
+      "infer_decode_ms": 21.21520699998314,
+      "total_ms": 23.022888999975066,
+      "detections": 505
+    },
+    {
+      "image_id": 85478,
+      "preprocess_ms": 1.7697000000111984,
+      "infer_api_ms": 7.017599999983304,
+      "decode_ms": 0.2483890000064548,
+      "infer_decode_ms": 7.265988999989759,
+      "total_ms": 9.035689000000957,
+      "detections": 5
+    },
+    {
+      "image_id": 88269,
+      "preprocess_ms": 2.062700000010409,
+      "infer_api_ms": 7.057044999982054,
+      "decode_ms": 0.8659240000099544,
+      "infer_decode_ms": 7.922968999992008,
+      "total_ms": 9.985669000002417,
+      "detections": 31
+    },
+    {
+      "image_id": 95862,
+      "preprocess_ms": 5.751545999999053,
+      "infer_api_ms": 7.527969999983952,
+      "decode_ms": 3.234402000003911,
+      "infer_decode_ms": 10.762371999987863,
+      "total_ms": 16.513917999986916,
+      "detections": 135
+    },
+    {
+      "image_id": 96825,
+      "preprocess_ms": 2.1022010000137925,
+      "infer_api_ms": 7.074228999982779,
+      "decode_ms": 0.9586280000064562,
+      "infer_decode_ms": 8.032856999989235,
+      "total_ms": 10.135058000003028,
+      "detections": 35
+    },
+    {
+      "image_id": 98287,
+      "preprocess_ms": 2.023995999991257,
+      "infer_api_ms": 7.327026000012893,
+      "decode_ms": 3.5180129999901055,
+      "infer_decode_ms": 10.845039000002998,
+      "total_ms": 12.869034999994255,
+      "detections": 138
+    },
+    {
+      "image_id": 102707,
+      "preprocess_ms": 7.9639880000001995,
+      "infer_api_ms": 7.181599000006145,
+      "decode_ms": 1.802626999989343,
+      "infer_decode_ms": 8.984225999995488,
+      "total_ms": 16.948213999995687,
+      "detections": 70
+    },
+    {
+      "image_id": 104666,
+      "preprocess_ms": 2.1182739999972,
+      "infer_api_ms": 8.42759799999726,
+      "decode_ms": 4.175290000006271,
+      "infer_decode_ms": 12.602888000003531,
+      "total_ms": 14.721162000000731,
+      "detections": 176
+    },
+    {
+      "image_id": 110282,
+      "preprocess_ms": 1.8922929999973803,
+      "infer_api_ms": 7.037988999996969,
+      "decode_ms": 0.6805360000043947,
+      "infer_decode_ms": 7.718525000001364,
+      "total_ms": 9.610817999998744,
+      "detections": 24
+    },
+    {
+      "image_id": 112110,
+      "preprocess_ms": 2.3603109999896787,
+      "infer_api_ms": 7.199637000013581,
+      "decode_ms": 0.5226469999968231,
+      "infer_decode_ms": 7.722284000010404,
+      "total_ms": 10.082595000000083,
+      "detections": 17
+    },
+    {
+      "image_id": 113867,
+      "preprocess_ms": 2.2797190000005685,
+      "infer_api_ms": 7.029155000026321,
+      "decode_ms": 0.4784249999829626,
+      "infer_decode_ms": 7.507580000009284,
+      "total_ms": 9.787299000009853,
+      "detections": 15
+    },
+    {
+      "image_id": 114907,
+      "preprocess_ms": 1.878089000001637,
+      "infer_api_ms": 8.216986999997289,
+      "decode_ms": 3.766772000005858,
+      "infer_decode_ms": 11.983759000003147,
+      "total_ms": 13.861848000004784,
+      "detections": 159
+    },
+    {
+      "image_id": 117908,
+      "preprocess_ms": 5.074640000003683,
+      "infer_api_ms": 7.20539599998915,
+      "decode_ms": 1.866349000010814,
+      "infer_decode_ms": 9.071744999999964,
+      "total_ms": 14.146385000003647,
+      "detections": 74
+    },
+    {
+      "image_id": 119038,
+      "preprocess_ms": 1.870219000011275,
+      "infer_api_ms": 7.001285999990614,
+      "decode_ms": 0.7976470000130575,
+      "infer_decode_ms": 7.798933000003672,
+      "total_ms": 9.669152000014947,
+      "detections": 29
+    },
+    {
+      "image_id": 119641,
+      "preprocess_ms": 1.8725709999785067,
+      "infer_api_ms": 7.354451000026074,
+      "decode_ms": 3.127420999987862,
+      "infer_decode_ms": 10.481872000013936,
+      "total_ms": 12.354442999992443,
+      "detections": 130
+    },
+    {
+      "image_id": 121497,
+      "preprocess_ms": 1.8693680000012591,
+      "infer_api_ms": 7.767801999989388,
+      "decode_ms": 4.534567000007428,
+      "infer_decode_ms": 12.302368999996816,
+      "total_ms": 14.171736999998075,
+      "detections": 192
+    },
+    {
+      "image_id": 121506,
+      "preprocess_ms": 8.149543000001813,
+      "infer_api_ms": 7.51824700000725,
+      "decode_ms": 2.6223109999818917,
+      "infer_decode_ms": 10.140557999989142,
+      "total_ms": 18.290100999990955,
+      "detections": 100
+    },
+    {
+      "image_id": 122217,
+      "preprocess_ms": 2.2814780000146584,
+      "infer_api_ms": 7.162988999994013,
+      "decode_ms": 1.0280349999902683,
+      "infer_decode_ms": 8.191023999984282,
+      "total_ms": 10.47250199999894,
+      "detections": 39
+    },
+    {
+      "image_id": 122962,
+      "preprocess_ms": 1.99188600001321,
+      "infer_api_ms": 11.138149000004205,
+      "decode_ms": 15.37566099997889,
+      "infer_decode_ms": 26.513809999983096,
+      "total_ms": 28.505695999996306,
+      "detections": 666
+    },
+    {
+      "image_id": 127955,
+      "preprocess_ms": 1.8467189999853417,
+      "infer_api_ms": 6.944322999999031,
+      "decode_ms": 0.2545740000243768,
+      "infer_decode_ms": 7.198897000023408,
+      "total_ms": 9.04561600000875,
+      "detections": 5
+    },
+    {
+      "image_id": 133567,
+      "preprocess_ms": 1.83683000000201,
+      "infer_api_ms": 7.00767400002178,
+      "decode_ms": 1.3816089999920678,
+      "infer_decode_ms": 8.389283000013847,
+      "total_ms": 10.226113000015857,
+      "detections": 53
+    },
+    {
+      "image_id": 136772,
+      "preprocess_ms": 5.357379999992418,
+      "infer_api_ms": 7.210581999999022,
+      "decode_ms": 1.497571000015796,
+      "infer_decode_ms": 8.708153000014818,
+      "total_ms": 14.065533000007235,
+      "detections": 58
+    },
+    {
+      "image_id": 138492,
+      "preprocess_ms": 2.070593000041754,
+      "infer_api_ms": 6.980510999994749,
+      "decode_ms": 0.2528869999878225,
+      "infer_decode_ms": 7.2333979999825715,
+      "total_ms": 9.303991000024325,
+      "detections": 2
+    },
+    {
+      "image_id": 139871,
+      "preprocess_ms": 2.24501700000701,
+      "infer_api_ms": 7.027344999983143,
+      "decode_ms": 0.8737329999917165,
+      "infer_decode_ms": 7.901077999974859,
+      "total_ms": 10.14609499998187,
+      "detections": 31
+    },
+    {
+      "image_id": 139872,
+      "preprocess_ms": 2.105722000010246,
+      "infer_api_ms": 6.997121999972933,
+      "decode_ms": 0.7815120000032039,
+      "infer_decode_ms": 7.778633999976137,
+      "total_ms": 9.884355999986383,
+      "detections": 28
+    },
+    {
+      "image_id": 149406,
+      "preprocess_ms": 2.011759999959395,
+      "infer_api_ms": 6.908586000008654,
+      "decode_ms": 0.22207200004231709,
+      "infer_decode_ms": 7.130658000050971,
+      "total_ms": 9.142418000010366,
+      "detections": 4
+    },
+    {
+      "image_id": 152120,
+      "preprocess_ms": 1.847946999987471,
+      "infer_api_ms": 6.912605000024996,
+      "decode_ms": 0.26851600000554754,
+      "infer_decode_ms": 7.181121000030544,
+      "total_ms": 9.029068000018015,
+      "detections": 6
+    },
+    {
+      "image_id": 153299,
+      "preprocess_ms": 7.068528999980117,
+      "infer_api_ms": 6.9744930000297245,
+      "decode_ms": 0.4109959999709645,
+      "infer_decode_ms": 7.385489000000689,
+      "total_ms": 14.454017999980806,
+      "detections": 11
+    },
+    {
+      "image_id": 156076,
+      "preprocess_ms": 2.0872779999763225,
+      "infer_api_ms": 7.773856000028445,
+      "decode_ms": 4.493792999994639,
+      "infer_decode_ms": 12.267649000023084,
+      "total_ms": 14.354926999999407,
+      "detections": 190
+    },
+    {
+      "image_id": 161861,
+      "preprocess_ms": 5.6863379999754216,
+      "infer_api_ms": 6.958511999982875,
+      "decode_ms": 0.22768299999142982,
+      "infer_decode_ms": 7.186194999974305,
+      "total_ms": 12.872532999949726,
+      "detections": 4
+    },
+    {
+      "image_id": 161925,
+      "preprocess_ms": 2.0798140000124477,
+      "infer_api_ms": 7.198583999979746,
+      "decode_ms": 2.1385000000009313,
+      "infer_decode_ms": 9.337083999980678,
+      "total_ms": 11.416897999993125,
+      "detections": 86
+    },
+    {
+      "image_id": 163611,
+      "preprocess_ms": 1.895204999982525,
+      "infer_api_ms": 7.198547000029976,
+      "decode_ms": 1.8225580000148511,
+      "infer_decode_ms": 9.021105000044827,
+      "total_ms": 10.916310000027352,
+      "detections": 73
+    },
+    {
+      "image_id": 164602,
+      "preprocess_ms": 1.8754089999788448,
+      "infer_api_ms": 7.150046999981896,
+      "decode_ms": 1.5927450000390309,
+      "infer_decode_ms": 8.742792000020927,
+      "total_ms": 10.618200999999772,
+      "detections": 59
+    },
+    {
+      "image_id": 168593,
+      "preprocess_ms": 2.0582969999622946,
+      "infer_api_ms": 7.052084999997987,
+      "decode_ms": 1.17360000001554,
+      "infer_decode_ms": 8.225685000013527,
+      "total_ms": 10.283981999975822,
+      "detections": 45
+    },
+    {
+      "image_id": 177893,
+      "preprocess_ms": 2.0749080000541653,
+      "infer_api_ms": 7.006362999959492,
+      "decode_ms": 1.3086730000395619,
+      "infer_decode_ms": 8.315035999999054,
+      "total_ms": 10.38994400005322,
+      "detections": 51
+    },
+    {
+      "image_id": 179141,
+      "preprocess_ms": 2.0767410000530617,
+      "infer_api_ms": 7.176231999949323,
+      "decode_ms": 1.6416700000263518,
+      "infer_decode_ms": 8.817901999975675,
+      "total_ms": 10.894643000028736,
+      "detections": 64
+    },
+    {
+      "image_id": 183716,
+      "preprocess_ms": 5.544005999979618,
+      "infer_api_ms": 7.0591030000173305,
+      "decode_ms": 0.7611049999809438,
+      "infer_decode_ms": 7.820207999998274,
+      "total_ms": 13.364213999977892,
+      "detections": 26
+    },
+    {
+      "image_id": 186637,
+      "preprocess_ms": 1.9488529999875936,
+      "infer_api_ms": 7.069769999986875,
+      "decode_ms": 0.5416060000129619,
+      "infer_decode_ms": 7.6113759999998365,
+      "total_ms": 9.56022899998743,
+      "detections": 18
+    },
+    {
+      "image_id": 187362,
+      "preprocess_ms": 1.9747229999893534,
+      "infer_api_ms": 6.938808999962021,
+      "decode_ms": 0.24583100002928404,
+      "infer_decode_ms": 7.184639999991305,
+      "total_ms": 9.159362999980658,
+      "detections": 5
+    },
+    {
+      "image_id": 187513,
+      "preprocess_ms": 1.9709640000087347,
+      "infer_api_ms": 7.006641000032232,
+      "decode_ms": 0.547327999981917,
+      "infer_decode_ms": 7.553969000014149,
+      "total_ms": 9.524933000022884,
+      "detections": 17
+    },
+    {
+      "image_id": 189820,
+      "preprocess_ms": 2.3558120000188865,
+      "infer_api_ms": 8.649014999946303,
+      "decode_ms": 6.978957000001174,
+      "infer_decode_ms": 15.627971999947476,
+      "total_ms": 17.983783999966363,
+      "detections": 293
+    },
+    {
+      "image_id": 190307,
+      "preprocess_ms": 2.1829809999758254,
+      "infer_api_ms": 6.928270999992492,
+      "decode_ms": 0.4133850000016537,
+      "infer_decode_ms": 7.3416559999941455,
+      "total_ms": 9.524636999969971,
+      "detections": 12
+    },
+    {
+      "image_id": 193245,
+      "preprocess_ms": 5.762319000041316,
+      "infer_api_ms": 7.543413999997028,
+      "decode_ms": 3.956001999995351,
+      "infer_decode_ms": 11.49941599999238,
+      "total_ms": 17.261735000033696,
+      "detections": 166
+    },
+    {
+      "image_id": 194506,
+      "preprocess_ms": 2.062351999995826,
+      "infer_api_ms": 6.941993999987517,
+      "decode_ms": 0.7049380000125893,
+      "infer_decode_ms": 7.646932000000106,
+      "total_ms": 9.709283999995932,
+      "detections": 25
+    },
+    {
+      "image_id": 200961,
+      "preprocess_ms": 1.9540570000344815,
+      "infer_api_ms": 7.347025999990819,
+      "decode_ms": 2.5591070000245963,
+      "infer_decode_ms": 9.906133000015416,
+      "total_ms": 11.860190000049897,
+      "detections": 107
+    },
+    {
+      "image_id": 203389,
+      "preprocess_ms": 2.0211119999657967,
+      "infer_api_ms": 7.3912110000264875,
+      "decode_ms": 2.4102939999579576,
+      "infer_decode_ms": 9.801504999984445,
+      "total_ms": 11.822616999950242,
+      "detections": 99
+    },
+    {
+      "image_id": 206025,
+      "preprocess_ms": 2.081425000028503,
+      "infer_api_ms": 6.977159999962623,
+      "decode_ms": 0.34247900003947507,
+      "infer_decode_ms": 7.319639000002098,
+      "total_ms": 9.401064000030601,
+      "detections": 9
+    },
+    {
+      "image_id": 218249,
+      "preprocess_ms": 1.8979090000357246,
+      "infer_api_ms": 7.2676579999892965,
+      "decode_ms": 1.8717789999982415,
+      "infer_decode_ms": 9.139436999987538,
+      "total_ms": 11.037346000023263,
+      "detections": 75
+    },
+    {
+      "image_id": 219485,
+      "preprocess_ms": 2.442903999963164,
+      "infer_api_ms": 6.927474999997685,
+      "decode_ms": 0.21879400003399496,
+      "infer_decode_ms": 7.14626900003168,
+      "total_ms": 9.589172999994844,
+      "detections": 4
+    },
+    {
+      "image_id": 222299,
+      "preprocess_ms": 5.8498359999816785,
+      "infer_api_ms": 7.6573580000172115,
+      "decode_ms": 3.0356579999875066,
+      "infer_decode_ms": 10.693016000004718,
+      "total_ms": 16.542851999986397,
+      "detections": 126
+    },
+    {
+      "image_id": 229553,
+      "preprocess_ms": 2.062055000010332,
+      "infer_api_ms": 6.9146980000027725,
+      "decode_ms": 0.41692199999943114,
+      "infer_decode_ms": 7.331620000002204,
+      "total_ms": 9.393675000012536,
+      "detections": 12
+    },
+    {
+      "image_id": 230819,
+      "preprocess_ms": 1.8746119999946131,
+      "infer_api_ms": 6.850994999979321,
+      "decode_ms": 0.3827930000284141,
+      "infer_decode_ms": 7.233788000007735,
+      "total_ms": 9.108400000002348,
+      "detections": 11
+    },
+    {
+      "image_id": 231580,
+      "preprocess_ms": 2.2588499999756095,
+      "infer_api_ms": 7.426971000029425,
+      "decode_ms": 2.224720999947749,
+      "infer_decode_ms": 9.651691999977174,
+      "total_ms": 11.910541999952784,
+      "detections": 90
+    },
+    {
+      "image_id": 232538,
+      "preprocess_ms": 1.9592780000152743,
+      "infer_api_ms": 7.0491230000016,
+      "decode_ms": 1.4910790000044472,
+      "infer_decode_ms": 8.540202000006047,
+      "total_ms": 10.499480000021322,
+      "detections": 58
+    },
+    {
+      "image_id": 234779,
+      "preprocess_ms": 1.9038530000443643,
+      "infer_api_ms": 6.972622999967371,
+      "decode_ms": 0.5652170000303158,
+      "infer_decode_ms": 7.537839999997686,
+      "total_ms": 9.44169300004205,
+      "detections": 19
+    },
+    {
+      "image_id": 235252,
+      "preprocess_ms": 2.0639260000052673,
+      "infer_api_ms": 7.094806999987213,
+      "decode_ms": 1.5342449999593555,
+      "infer_decode_ms": 8.629051999946569,
+      "total_ms": 10.692977999951836,
+      "detections": 60
+    },
+    {
+      "image_id": 250901,
+      "preprocess_ms": 1.8815020000033655,
+      "infer_api_ms": 7.186343000000761,
+      "decode_ms": 1.8415209999602666,
+      "infer_decode_ms": 9.027863999961028,
+      "total_ms": 10.909365999964393,
+      "detections": 72
+    },
+    {
+      "image_id": 259597,
+      "preprocess_ms": 1.8995199999949364,
+      "infer_api_ms": 8.756107000010616,
+      "decode_ms": 5.691042000023572,
+      "infer_decode_ms": 14.447149000034187,
+      "total_ms": 16.346669000029124,
+      "detections": 236
+    },
+    {
+      "image_id": 259830,
+      "preprocess_ms": 2.2095360000093933,
+      "infer_api_ms": 7.1968060000244805,
+      "decode_ms": 1.8912789999490087,
+      "infer_decode_ms": 9.08808499997349,
+      "total_ms": 11.297620999982882,
+      "detections": 76
+    },
+    {
+      "image_id": 262682,
+      "preprocess_ms": 2.0160189999955946,
+      "infer_api_ms": 7.493156000009549,
+      "decode_ms": 4.09174100002474,
+      "infer_decode_ms": 11.584897000034289,
+      "total_ms": 13.600916000029883,
+      "detections": 171
+    },
+    {
+      "image_id": 264968,
+      "preprocess_ms": 5.6542270000363715,
+      "infer_api_ms": 7.388397999989138,
+      "decode_ms": 2.1821099999783655,
+      "infer_decode_ms": 9.570507999967504,
+      "total_ms": 15.224735000003875,
+      "detections": 89
+    },
+    {
+      "image_id": 267903,
+      "preprocess_ms": 1.9761490000291815,
+      "infer_api_ms": 7.001623000007839,
+      "decode_ms": 0.2467019999699005,
+      "infer_decode_ms": 7.24832499997774,
+      "total_ms": 9.224474000006921,
+      "detections": 5
+    },
+    {
+      "image_id": 275058,
+      "preprocess_ms": 2.063537000026372,
+      "infer_api_ms": 7.000957000002472,
+      "decode_ms": 0.8353439999950751,
+      "infer_decode_ms": 7.8363009999975475,
+      "total_ms": 9.89983800002392,
+      "detections": 31
+    },
+    {
+      "image_id": 284106,
+      "preprocess_ms": 2.3773310000478887,
+      "infer_api_ms": 7.284842999979446,
+      "decode_ms": 2.1053890000075626,
+      "infer_decode_ms": 9.390231999987009,
+      "total_ms": 11.767563000034897,
+      "detections": 85
+    },
+    {
+      "image_id": 286849,
+      "preprocess_ms": 5.381155999998555,
+      "infer_api_ms": 6.98760500000617,
+      "decode_ms": 0.613882999971338,
+      "infer_decode_ms": 7.601487999977508,
+      "total_ms": 12.982643999976062,
+      "detections": 20
+    },
+    {
+      "image_id": 287649,
+      "preprocess_ms": 2.0848890000024767,
+      "infer_api_ms": 7.14536200001703,
+      "decode_ms": 1.2206189999801609,
+      "infer_decode_ms": 8.365980999997191,
+      "total_ms": 10.450869999999668,
+      "detections": 47
+    },
+    {
+      "image_id": 289586,
+      "preprocess_ms": 2.2397769999997763,
+      "infer_api_ms": 6.910253000000921,
+      "decode_ms": 0.19899899996289605,
+      "infer_decode_ms": 7.109251999963817,
+      "total_ms": 9.349028999963593,
+      "detections": 3
+    },
+    {
+      "image_id": 290768,
+      "preprocess_ms": 7.863820000011401,
+      "infer_api_ms": 7.314249999978983,
+      "decode_ms": 3.2547679999765933,
+      "infer_decode_ms": 10.569017999955577,
+      "total_ms": 18.432837999966978,
+      "detections": 135
+    },
+    {
+      "image_id": 297562,
+      "preprocess_ms": 1.8673910000188698,
+      "infer_api_ms": 7.977615000015703,
+      "decode_ms": 4.802271999949426,
+      "infer_decode_ms": 12.779886999965129,
+      "total_ms": 14.647277999983999,
+      "detections": 198
+    },
+    {
+      "image_id": 300155,
+      "preprocess_ms": 2.191794999987451,
+      "infer_api_ms": 7.178955000028964,
+      "decode_ms": 0.5496619999689756,
+      "infer_decode_ms": 7.728616999997939,
+      "total_ms": 9.92041199998539,
+      "detections": 18
+    },
+    {
+      "image_id": 301135,
+      "preprocess_ms": 2.106740999977319,
+      "infer_api_ms": 7.960485000012341,
+      "decode_ms": 6.440683999983321,
+      "infer_decode_ms": 14.401168999995662,
+      "total_ms": 16.50790999997298,
+      "detections": 274
+    },
+    {
+      "image_id": 303566,
+      "preprocess_ms": 2.0272969999837187,
+      "infer_api_ms": 12.615406999998413,
+      "decode_ms": 10.834607999981927,
+      "infer_decode_ms": 23.45001499998034,
+      "total_ms": 25.47731199996406,
+      "detections": 471
+    },
+    {
+      "image_id": 308394,
+      "preprocess_ms": 1.8977839999934076,
+      "infer_api_ms": 7.130764999999428,
+      "decode_ms": 1.2225469999975758,
+      "infer_decode_ms": 8.353311999997004,
+      "total_ms": 10.251095999990412,
+      "detections": 42
+    },
+    {
+      "image_id": 308466,
+      "preprocess_ms": 2.1039120000523326,
+      "infer_api_ms": 6.933950999950866,
+      "decode_ms": 0.39536799999950745,
+      "infer_decode_ms": 7.329318999950374,
+      "total_ms": 9.433231000002706,
+      "detections": 11
+    },
+    {
+      "image_id": 311002,
+      "preprocess_ms": 1.869321000015134,
+      "infer_api_ms": 7.135450000021137,
+      "decode_ms": 1.4254349999873739,
+      "infer_decode_ms": 8.560885000008511,
+      "total_ms": 10.430206000023645,
+      "detections": 54
+    },
+    {
+      "image_id": 311394,
+      "preprocess_ms": 1.9074319999958789,
+      "infer_api_ms": 7.07850599997073,
+      "decode_ms": 1.0891219999962232,
+      "infer_decode_ms": 8.167627999966953,
+      "total_ms": 10.075059999962832,
+      "detections": 41
+    },
+    {
+      "image_id": 314541,
+      "preprocess_ms": 1.854210000033163,
+      "infer_api_ms": 6.887006999988898,
+      "decode_ms": 0.14859199995953531,
+      "infer_decode_ms": 7.035598999948434,
+      "total_ms": 8.889808999981597,
+      "detections": 1
+    },
+    {
+      "image_id": 314709,
+      "preprocess_ms": 1.800338999998985,
+      "infer_api_ms": 6.890175000023646,
+      "decode_ms": 0.3580339999871285,
+      "infer_decode_ms": 7.248209000010775,
+      "total_ms": 9.04854800000976,
+      "detections": 9
+    },
+    {
+      "image_id": 320554,
+      "preprocess_ms": 5.756220000023404,
+      "infer_api_ms": 6.922599999995782,
+      "decode_ms": 0.43468199999097124,
+      "infer_decode_ms": 7.357281999986753,
+      "total_ms": 13.113502000010158,
+      "detections": 13
+    },
+    {
+      "image_id": 326970,
+      "preprocess_ms": 2.3488350000206992,
+      "infer_api_ms": 7.132598999987749,
+      "decode_ms": 1.3427130000422949,
+      "infer_decode_ms": 8.475312000030044,
+      "total_ms": 10.824147000050743,
+      "detections": 51
+    },
+    {
+      "image_id": 327617,
+      "preprocess_ms": 2.0451150000440066,
+      "infer_api_ms": 6.99517499998592,
+      "decode_ms": 0.6274209999901359,
+      "infer_decode_ms": 7.622595999976056,
+      "total_ms": 9.667711000020063,
+      "detections": 20
+    },
+    {
+      "image_id": 338428,
+      "preprocess_ms": 1.9347269999911987,
+      "infer_api_ms": 7.139840000036202,
+      "decode_ms": 1.4172310000049038,
+      "infer_decode_ms": 8.557071000041105,
+      "total_ms": 10.491798000032304,
+      "detections": 55
+    },
+    {
+      "image_id": 343561,
+      "preprocess_ms": 1.995023000006313,
+      "infer_api_ms": 10.787667000045076,
+      "decode_ms": 6.3680859999522,
+      "infer_decode_ms": 17.155752999997276,
+      "total_ms": 19.15077600000359,
+      "detections": 268
+    },
+    {
+      "image_id": 345397,
+      "preprocess_ms": 5.632275999971625,
+      "infer_api_ms": 7.2679130000210534,
+      "decode_ms": 0.896715999999742,
+      "infer_decode_ms": 8.164629000020796,
+      "total_ms": 13.796904999992421,
+      "detections": 32
+    },
+    {
+      "image_id": 345469,
+      "preprocess_ms": 2.103374000000713,
+      "infer_api_ms": 9.098881999989317,
+      "decode_ms": 4.681209000011677,
+      "infer_decode_ms": 13.780091000000994,
+      "total_ms": 15.883465000001706,
+      "detections": 193
+    },
+    {
+      "image_id": 347265,
+      "preprocess_ms": 2.1894289999977445,
+      "infer_api_ms": 6.969711000010648,
+      "decode_ms": 1.0447149999777139,
+      "infer_decode_ms": 8.014425999988362,
+      "total_ms": 10.203854999986106,
+      "detections": 39
+    },
+    {
+      "image_id": 348045,
+      "preprocess_ms": 2.196928999978809,
+      "infer_api_ms": 6.943229999990308,
+      "decode_ms": 0.2037209999912193,
+      "infer_decode_ms": 7.146950999981527,
+      "total_ms": 9.343879999960336,
+      "detections": 3
+    },
+    {
+      "image_id": 350679,
+      "preprocess_ms": 1.8503210000062609,
+      "infer_api_ms": 7.675075999998171,
+      "decode_ms": 5.594481000002816,
+      "infer_decode_ms": 13.269557000000987,
+      "total_ms": 15.119878000007247,
+      "detections": 225
+    },
+    {
+      "image_id": 358923,
+      "preprocess_ms": 1.8423399999960566,
+      "infer_api_ms": 7.800852999992003,
+      "decode_ms": 4.002325000044493,
+      "infer_decode_ms": 11.803178000036496,
+      "total_ms": 13.645518000032553,
+      "detections": 165
+    },
+    {
+      "image_id": 360951,
+      "preprocess_ms": 1.882932000000892,
+      "infer_api_ms": 7.376337999971838,
+      "decode_ms": 2.8986840000015945,
+      "infer_decode_ms": 10.275021999973433,
+      "total_ms": 12.157953999974325,
+      "detections": 118
+    },
+    {
+      "image_id": 363188,
+      "preprocess_ms": 1.852541999994628,
+      "infer_api_ms": 7.698633000018162,
+      "decode_ms": 4.586245999973926,
+      "infer_decode_ms": 12.284878999992088,
+      "total_ms": 14.137420999986716,
+      "detections": 190
+    },
+    {
+      "image_id": 367818,
+      "preprocess_ms": 1.841431000002558,
+      "infer_api_ms": 6.982488999994985,
+      "decode_ms": 0.22418399998969107,
+      "infer_decode_ms": 7.206672999984676,
+      "total_ms": 9.048103999987234,
+      "detections": 4
+    },
+    {
+      "image_id": 368038,
+      "preprocess_ms": 1.8408569999905922,
+      "infer_api_ms": 6.9061930000202665,
+      "decode_ms": 0.7465319999937492,
+      "infer_decode_ms": 7.652725000014016,
+      "total_ms": 9.493582000004608,
+      "detections": 26
+    },
+    {
+      "image_id": 369442,
+      "preprocess_ms": 2.2209670000279402,
+      "infer_api_ms": 8.39551600000732,
+      "decode_ms": 7.29148699997495,
+      "infer_decode_ms": 15.687002999982269,
+      "total_ms": 17.90797000001021,
+      "detections": 307
+    },
+    {
+      "image_id": 370900,
+      "preprocess_ms": 1.871542000003501,
+      "infer_api_ms": 7.274468999980854,
+      "decode_ms": 2.3184280000236868,
+      "infer_decode_ms": 9.592897000004541,
+      "total_ms": 11.464439000008042,
+      "detections": 91
+    },
+    {
+      "image_id": 376206,
+      "preprocess_ms": 1.857599000004484,
+      "infer_api_ms": 6.916821999993772,
+      "decode_ms": 0.48001599998315214,
+      "infer_decode_ms": 7.396837999976924,
+      "total_ms": 9.254436999981408,
+      "detections": 14
+    },
+    {
+      "image_id": 376307,
+      "preprocess_ms": 5.78251599995383,
+      "infer_api_ms": 8.814014000051884,
+      "decode_ms": 6.774323000001914,
+      "infer_decode_ms": 15.588337000053798,
+      "total_ms": 21.370853000007628,
+      "detections": 276
+    },
+    {
+      "image_id": 377239,
+      "preprocess_ms": 1.9950419999759106,
+      "infer_api_ms": 7.193282999992334,
+      "decode_ms": 1.7844509999918046,
+      "infer_decode_ms": 8.977733999984139,
+      "total_ms": 10.97277599996005,
+      "detections": 70
+    },
+    {
+      "image_id": 384666,
+      "preprocess_ms": 5.1490940000462615,
+      "infer_api_ms": 7.294190999971306,
+      "decode_ms": 3.1044039999983397,
+      "infer_decode_ms": 10.398594999969646,
+      "total_ms": 15.547689000015907,
+      "detections": 127
+    },
+    {
+      "image_id": 385029,
+      "preprocess_ms": 2.355373000000327,
+      "infer_api_ms": 7.461522999960835,
+      "decode_ms": 2.8544250000095417,
+      "infer_decode_ms": 10.315947999970376,
+      "total_ms": 12.671320999970703,
+      "detections": 115
+    },
+    {
+      "image_id": 388215,
+      "preprocess_ms": 1.954876000013428,
+      "infer_api_ms": 6.96569299998373,
+      "decode_ms": 0.6479400000216629,
+      "infer_decode_ms": 7.613633000005393,
+      "total_ms": 9.568509000018821,
+      "detections": 22
+    },
+    {
+      "image_id": 389804,
+      "preprocess_ms": 2.390891000004558,
+      "infer_api_ms": 7.078320999994503,
+      "decode_ms": 1.1322150000410147,
+      "infer_decode_ms": 8.210536000035518,
+      "total_ms": 10.601427000040076,
+      "detections": 42
+    },
+    {
+      "image_id": 401862,
+      "preprocess_ms": 1.8500240000207668,
+      "infer_api_ms": 7.315726999991057,
+      "decode_ms": 2.9732019999642034,
+      "infer_decode_ms": 10.28892899995526,
+      "total_ms": 12.138952999976027,
+      "detections": 120
+    },
+    {
+      "image_id": 407403,
+      "preprocess_ms": 5.455240000003414,
+      "infer_api_ms": 6.973823000009816,
+      "decode_ms": 0.6390689999875576,
+      "infer_decode_ms": 7.612891999997373,
+      "total_ms": 13.068132000000787,
+      "detections": 21
+    },
+    {
+      "image_id": 410880,
+      "preprocess_ms": 5.817348999983096,
+      "infer_api_ms": 7.31493099999625,
+      "decode_ms": 3.028479000022344,
+      "infer_decode_ms": 10.343410000018594,
+      "total_ms": 16.16075900000169,
+      "detections": 123
+    },
+    {
+      "image_id": 411817,
+      "preprocess_ms": 2.083781999999701,
+      "infer_api_ms": 7.595077000019046,
+      "decode_ms": 4.188101000011102,
+      "infer_decode_ms": 11.783178000030148,
+      "total_ms": 13.866960000029849,
+      "detections": 165
+    },
+    {
+      "image_id": 413395,
+      "preprocess_ms": 1.8049689999770635,
+      "infer_api_ms": 7.238988000040081,
+      "decode_ms": 1.3045829999782654,
+      "infer_decode_ms": 8.543571000018346,
+      "total_ms": 10.34853999999541,
+      "detections": 49
+    },
+    {
+      "image_id": 416451,
+      "preprocess_ms": 2.3327430000108507,
+      "infer_api_ms": 8.647495999980492,
+      "decode_ms": 6.576789000007466,
+      "infer_decode_ms": 15.224284999987958,
+      "total_ms": 17.55702799999881,
+      "detections": 274
+    },
+    {
+      "image_id": 426297,
+      "preprocess_ms": 1.8257649999782188,
+      "infer_api_ms": 6.8692680000026485,
+      "decode_ms": 0.17823899997893022,
+      "infer_decode_ms": 7.047506999981579,
+      "total_ms": 8.873271999959798,
+      "detections": 2
+    },
+    {
+      "image_id": 428280,
+      "preprocess_ms": 5.158704999985275,
+      "infer_api_ms": 7.1356360000436325,
+      "decode_ms": 1.6318589999855249,
+      "infer_decode_ms": 8.767495000029157,
+      "total_ms": 13.926200000014433,
+      "detections": 64
+    },
+    {
+      "image_id": 429690,
+      "preprocess_ms": 2.373427999998512,
+      "infer_api_ms": 7.759095999972487,
+      "decode_ms": 5.169613000020945,
+      "infer_decode_ms": 12.928708999993432,
+      "total_ms": 15.302136999991944,
+      "detections": 216
+    },
+    {
+      "image_id": 431896,
+      "preprocess_ms": 1.8548759999816866,
+      "infer_api_ms": 6.925879000050372,
+      "decode_ms": 0.9641229999601819,
+      "infer_decode_ms": 7.890002000010554,
+      "total_ms": 9.74487799999224,
+      "detections": 35
+    },
+    {
+      "image_id": 435880,
+      "preprocess_ms": 2.3919470000350884,
+      "infer_api_ms": 7.4534679999942455,
+      "decode_ms": 3.5090309999645797,
+      "infer_decode_ms": 10.962498999958825,
+      "total_ms": 13.354445999993914,
+      "detections": 142
+    },
+    {
+      "image_id": 442306,
+      "preprocess_ms": 1.9701340000324308,
+      "infer_api_ms": 7.019323000008626,
+      "decode_ms": 0.43964499997173334,
+      "infer_decode_ms": 7.458967999980359,
+      "total_ms": 9.42910200001279,
+      "detections": 13
+    },
+    {
+      "image_id": 446522,
+      "preprocess_ms": 1.9276169999784543,
+      "infer_api_ms": 7.103970000002846,
+      "decode_ms": 0.7088469999985136,
+      "infer_decode_ms": 7.81281700000136,
+      "total_ms": 9.740433999979814,
+      "detections": 24
+    },
+    {
+      "image_id": 448448,
+      "preprocess_ms": 1.8441910000319695,
+      "infer_api_ms": 7.016266999983145,
+      "decode_ms": 0.22223999997095234,
+      "infer_decode_ms": 7.238506999954097,
+      "total_ms": 9.082697999986067,
+      "detections": 4
+    },
+    {
+      "image_id": 450075,
+      "preprocess_ms": 1.9360420000111844,
+      "infer_api_ms": 7.044360000008965,
+      "decode_ms": 1.2490839999941272,
+      "infer_decode_ms": 8.293444000003092,
+      "total_ms": 10.229486000014276,
+      "detections": 47
+    },
+    {
+      "image_id": 450202,
+      "preprocess_ms": 5.686869000044226,
+      "infer_api_ms": 7.486578999987614,
+      "decode_ms": 3.12855300001047,
+      "infer_decode_ms": 10.615131999998084,
+      "total_ms": 16.30200100004231,
+      "detections": 120
+    },
+    {
+      "image_id": 453302,
+      "preprocess_ms": 5.67012899995234,
+      "infer_api_ms": 7.376431000011507,
+      "decode_ms": 3.2034970000154317,
+      "infer_decode_ms": 10.57992800002694,
+      "total_ms": 16.25005699997928,
+      "detections": 130
+    },
+    {
+      "image_id": 455219,
+      "preprocess_ms": 2.3879280000187464,
+      "infer_api_ms": 6.956656999989264,
+      "decode_ms": 0.5091259999971953,
+      "infer_decode_ms": 7.465782999986459,
+      "total_ms": 9.853711000005205,
+      "detections": 16
+    },
+    {
+      "image_id": 458223,
+      "preprocess_ms": 1.7231180000294444,
+      "infer_api_ms": 7.038562999980513,
+      "decode_ms": 1.6661180000028253,
+      "infer_decode_ms": 8.704680999983339,
+      "total_ms": 10.427799000012783,
+      "detections": 64
+    },
+    {
+      "image_id": 459467,
+      "preprocess_ms": 2.3461510000402086,
+      "infer_api_ms": 6.9685449999497,
+      "decode_ms": 1.2963430000354492,
+      "infer_decode_ms": 8.264887999985149,
+      "total_ms": 10.611039000025357,
+      "detections": 49
+    },
+    {
+      "image_id": 460967,
+      "preprocess_ms": 2.4254489999862017,
+      "infer_api_ms": 6.993498999975145,
+      "decode_ms": 1.0921060000441685,
+      "infer_decode_ms": 8.085605000019314,
+      "total_ms": 10.511054000005515,
+      "detections": 38
+    },
+    {
+      "image_id": 461573,
+      "preprocess_ms": 5.65407999999934,
+      "infer_api_ms": 6.999943999971947,
+      "decode_ms": 0.4222570000251835,
+      "infer_decode_ms": 7.422200999997131,
+      "total_ms": 13.07628099999647,
+      "detections": 12
+    },
+    {
+      "image_id": 463037,
+      "preprocess_ms": 1.932896999960576,
+      "infer_api_ms": 6.994442999996409,
+      "decode_ms": 0.6165710000232139,
+      "infer_decode_ms": 7.6110140000196225,
+      "total_ms": 9.543910999980199,
+      "detections": 21
+    },
+    {
+      "image_id": 464689,
+      "preprocess_ms": 2.2995060000425838,
+      "infer_api_ms": 7.29529399995954,
+      "decode_ms": 2.826392000031319,
+      "infer_decode_ms": 10.12168599999086,
+      "total_ms": 12.421192000033443,
+      "detections": 118
+    },
+    {
+      "image_id": 464786,
+      "preprocess_ms": 1.8626749999839376,
+      "infer_api_ms": 6.995703000029607,
+      "decode_ms": 0.7196259999773247,
+      "infer_decode_ms": 7.715329000006932,
+      "total_ms": 9.57800399999087,
+      "detections": 25
+    },
+    {
+      "image_id": 469192,
+      "preprocess_ms": 1.9243039999992106,
+      "infer_api_ms": 7.228276000034839,
+      "decode_ms": 2.821761999996397,
+      "infer_decode_ms": 10.050038000031236,
+      "total_ms": 11.974342000030447,
+      "detections": 117
+    },
+    {
+      "image_id": 472375,
+      "preprocess_ms": 7.871661000024233,
+      "infer_api_ms": 7.1870539999849825,
+      "decode_ms": 1.8412489999946047,
+      "infer_decode_ms": 9.028302999979587,
+      "total_ms": 16.89996400000382,
+      "detections": 74
+    },
+    {
+      "image_id": 476491,
+      "preprocess_ms": 5.430525999997826,
+      "infer_api_ms": 7.0927389999724255,
+      "decode_ms": 1.70043500003203,
+      "infer_decode_ms": 8.793174000004456,
+      "total_ms": 14.223700000002282,
+      "detections": 66
+    },
+    {
+      "image_id": 481404,
+      "preprocess_ms": 2.2630429999708213,
+      "infer_api_ms": 7.847291000018686,
+      "decode_ms": 6.979183999987981,
+      "infer_decode_ms": 14.826475000006667,
+      "total_ms": 17.089517999977488,
+      "detections": 298
+    },
+    {
+      "image_id": 482477,
+      "preprocess_ms": 2.1443960000055995,
+      "infer_api_ms": 6.9469809999986865,
+      "decode_ms": 0.201016999994863,
+      "infer_decode_ms": 7.1479979999935495,
+      "total_ms": 9.292393999999149,
+      "detections": 3
+    },
+    {
+      "image_id": 485480,
+      "preprocess_ms": 1.99528600001031,
+      "infer_api_ms": 7.12368299997479,
+      "decode_ms": 0.6032560000335252,
+      "infer_decode_ms": 7.726939000008315,
+      "total_ms": 9.722225000018625,
+      "detections": 21
+    },
+    {
+      "image_id": 490413,
+      "preprocess_ms": 1.6279170000075283,
+      "infer_api_ms": 7.048349999990933,
+      "decode_ms": 0.9295140000062929,
+      "infer_decode_ms": 7.977863999997226,
+      "total_ms": 9.605781000004754,
+      "detections": 33
+    },
+    {
+      "image_id": 491008,
+      "preprocess_ms": 2.010821999988366,
+      "infer_api_ms": 8.32739899999524,
+      "decode_ms": 6.214837000015905,
+      "infer_decode_ms": 14.542236000011144,
+      "total_ms": 16.55305799999951,
+      "detections": 257
+    },
+    {
+      "image_id": 491497,
+      "preprocess_ms": 5.73794999996835,
+      "infer_api_ms": 7.615459000021474,
+      "decode_ms": 3.05361300002005,
+      "infer_decode_ms": 10.669072000041524,
+      "total_ms": 16.407022000009874,
+      "detections": 128
+    },
+    {
+      "image_id": 492878,
+      "preprocess_ms": 2.440616000001228,
+      "infer_api_ms": 7.401014999970812,
+      "decode_ms": 3.0389650000302026,
+      "infer_decode_ms": 10.439980000001015,
+      "total_ms": 12.880596000002242,
+      "detections": 127
+    },
+    {
+      "image_id": 495448,
+      "preprocess_ms": 1.907396999968114,
+      "infer_api_ms": 7.0513510000296264,
+      "decode_ms": 1.4930099999901358,
+      "infer_decode_ms": 8.544361000019762,
+      "total_ms": 10.451757999987876,
+      "detections": 58
+    },
+    {
+      "image_id": 496722,
+      "preprocess_ms": 1.979043999995156,
+      "infer_api_ms": 7.031851000022016,
+      "decode_ms": 2.334153999981936,
+      "infer_decode_ms": 9.366005000003952,
+      "total_ms": 11.345048999999108,
+      "detections": 96
+    },
+    {
+      "image_id": 496854,
+      "preprocess_ms": 2.1190439999827504,
+      "infer_api_ms": 7.663033000028463,
+      "decode_ms": 4.424013000004834,
+      "infer_decode_ms": 12.087046000033297,
+      "total_ms": 14.206090000016047,
+      "detections": 188
+    },
+    {
+      "image_id": 498807,
+      "preprocess_ms": 1.9179900000381167,
+      "infer_api_ms": 7.063646999995399,
+      "decode_ms": 0.518588999966596,
+      "infer_decode_ms": 7.582235999961995,
+      "total_ms": 9.500226000000112,
+      "detections": 16
+    },
+    {
+      "image_id": 498919,
+      "preprocess_ms": 5.55211800002553,
+      "infer_api_ms": 9.626206000007187,
+      "decode_ms": 4.6069569999644955,
+      "infer_decode_ms": 14.233162999971682,
+      "total_ms": 19.785280999997212,
+      "detections": 197
+    },
+    {
+      "image_id": 500270,
+      "preprocess_ms": 2.362432000040826,
+      "infer_api_ms": 7.16540499996654,
+      "decode_ms": 2.169173000027058,
+      "infer_decode_ms": 9.334577999993598,
+      "total_ms": 11.697010000034425,
+      "detections": 86
+    },
+    {
+      "image_id": 502347,
+      "preprocess_ms": 5.914560000007896,
+      "infer_api_ms": 6.967647000010402,
+      "decode_ms": 1.8759530000238556,
+      "infer_decode_ms": 8.843600000034257,
+      "total_ms": 14.758160000042153,
+      "detections": 69
+    },
+    {
+      "image_id": 507037,
+      "preprocess_ms": 2.054341000018667,
+      "infer_api_ms": 7.932475000018258,
+      "decode_ms": 5.319359999987228,
+      "infer_decode_ms": 13.251835000005485,
+      "total_ms": 15.306176000024152,
+      "detections": 227
+    },
+    {
+      "image_id": 507473,
+      "preprocess_ms": 1.920415000029152,
+      "infer_api_ms": 7.046758000001319,
+      "decode_ms": 0.956568999981755,
+      "infer_decode_ms": 8.003326999983074,
+      "total_ms": 9.923742000012226,
+      "detections": 36
+    },
+    {
+      "image_id": 508602,
+      "preprocess_ms": 6.396206000033544,
+      "infer_api_ms": 7.012461999977404,
+      "decode_ms": 0.8373659999847405,
+      "infer_decode_ms": 7.8498279999621445,
+      "total_ms": 14.246033999995689,
+      "detections": 31
+    },
+    {
+      "image_id": 509258,
+      "preprocess_ms": 2.2846359999562083,
+      "infer_api_ms": 7.032906000006278,
+      "decode_ms": 0.7204770000157623,
+      "infer_decode_ms": 7.7533830000220405,
+      "total_ms": 10.038018999978249,
+      "detections": 25
+    },
+    {
+      "image_id": 516804,
+      "preprocess_ms": 1.9896190000281422,
+      "infer_api_ms": 7.212978999973529,
+      "decode_ms": 0.8091619999959221,
+      "infer_decode_ms": 8.022140999969452,
+      "total_ms": 10.011759999997594,
+      "detections": 29
+    },
+    {
+      "image_id": 518326,
+      "preprocess_ms": 1.891342000021723,
+      "infer_api_ms": 7.360385999959362,
+      "decode_ms": 2.424968000013905,
+      "infer_decode_ms": 9.785353999973267,
+      "total_ms": 11.67669599999499,
+      "detections": 100
+    },
+    {
+      "image_id": 519338,
+      "preprocess_ms": 1.8604530000061459,
+      "infer_api_ms": 6.949722000001657,
+      "decode_ms": 0.523348999990958,
+      "infer_decode_ms": 7.473070999992615,
+      "total_ms": 9.33352399999876,
+      "detections": 15
+    },
+    {
+      "image_id": 520301,
+      "preprocess_ms": 2.0153039999968314,
+      "infer_api_ms": 6.947368999988157,
+      "decode_ms": 0.79321800001253,
+      "infer_decode_ms": 7.740587000000687,
+      "total_ms": 9.755890999997519,
+      "detections": 28
+    },
+    {
+      "image_id": 521282,
+      "preprocess_ms": 2.110044000005473,
+      "infer_api_ms": 6.975461999957133,
+      "decode_ms": 0.33927600003380576,
+      "infer_decode_ms": 7.314737999990939,
+      "total_ms": 9.424781999996412,
+      "detections": 9
+    },
+    {
+      "image_id": 527427,
+      "preprocess_ms": 2.2623400000156835,
+      "infer_api_ms": 7.429348000016489,
+      "decode_ms": 3.1467239999756202,
+      "infer_decode_ms": 10.57607199999211,
+      "total_ms": 12.838412000007793,
+      "detections": 131
+    },
+    {
+      "image_id": 527960,
+      "preprocess_ms": 1.7998790000319786,
+      "infer_api_ms": 6.900054999960048,
+      "decode_ms": 0.1608880000389945,
+      "infer_decode_ms": 7.0609429999990425,
+      "total_ms": 8.860822000031021,
+      "detections": 1
+    },
+    {
+      "image_id": 529966,
+      "preprocess_ms": 1.8096020000371027,
+      "infer_api_ms": 7.435219000001325,
+      "decode_ms": 2.4580420000006598,
+      "infer_decode_ms": 9.893261000001985,
+      "total_ms": 11.702863000039088,
+      "detections": 99
+    },
+    {
+      "image_id": 530624,
+      "preprocess_ms": 1.8923599999993712,
+      "infer_api_ms": 7.099980999953459,
+      "decode_ms": 0.9358470000506713,
+      "infer_decode_ms": 8.03582800000413,
+      "total_ms": 9.928188000003502,
+      "detections": 35
+    },
+    {
+      "image_id": 541634,
+      "preprocess_ms": 8.174530000019331,
+      "infer_api_ms": 7.300665000002482,
+      "decode_ms": 1.8826749999902859,
+      "infer_decode_ms": 9.183339999992768,
+      "total_ms": 17.3578700000121,
+      "detections": 75
+    },
+    {
+      "image_id": 544306,
+      "preprocess_ms": 8.09328899998718,
+      "infer_api_ms": 6.948130000012043,
+      "decode_ms": 0.3204049999681047,
+      "infer_decode_ms": 7.268534999980147,
+      "total_ms": 15.361823999967328,
+      "detections": 8
+    },
+    {
+      "image_id": 553990,
+      "preprocess_ms": 5.552026000032129,
+      "infer_api_ms": 7.000443999970685,
+      "decode_ms": 0.9781610000345609,
+      "infer_decode_ms": 7.9786050000052455,
+      "total_ms": 13.530631000037374,
+      "detections": 37
+    },
+    {
+      "image_id": 554266,
+      "preprocess_ms": 1.730823999992026,
+      "infer_api_ms": 7.45657099997743,
+      "decode_ms": 3.370963000008942,
+      "infer_decode_ms": 10.827533999986372,
+      "total_ms": 12.558357999978398,
+      "detections": 133
+    },
+    {
+      "image_id": 555705,
+      "preprocess_ms": 1.8862500000409455,
+      "infer_api_ms": 7.067960999961542,
+      "decode_ms": 1.30004900000813,
+      "infer_decode_ms": 8.368009999969672,
+      "total_ms": 10.254260000010618,
+      "detections": 50
+    },
+    {
+      "image_id": 563267,
+      "preprocess_ms": 5.662876999963373,
+      "infer_api_ms": 7.371145000035995,
+      "decode_ms": 3.4684809999703248,
+      "infer_decode_ms": 10.83962600000632,
+      "total_ms": 16.502502999969693,
+      "detections": 145
+    },
+    {
+      "image_id": 564127,
+      "preprocess_ms": 2.1975619999921037,
+      "infer_api_ms": 7.009924999977102,
+      "decode_ms": 0.246869000022798,
+      "infer_decode_ms": 7.2567939999999,
+      "total_ms": 9.454355999992003,
+      "detections": 5
+    },
+    {
+      "image_id": 564133,
+      "preprocess_ms": 1.9218779999619073,
+      "infer_api_ms": 7.2457210000038685,
+      "decode_ms": 1.6631020000090757,
+      "infer_decode_ms": 8.908823000012944,
+      "total_ms": 10.830700999974852,
+      "detections": 66
+    },
+    {
+      "image_id": 567740,
+      "preprocess_ms": 2.0487479999928837,
+      "infer_api_ms": 7.162053999991258,
+      "decode_ms": 1.271494000036455,
+      "infer_decode_ms": 8.433548000027713,
+      "total_ms": 10.482296000020597,
+      "detections": 49
+    },
+    {
+      "image_id": 572462,
+      "preprocess_ms": 7.867512999951032,
+      "infer_api_ms": 7.978550000018458,
+      "decode_ms": 4.578993999984959,
+      "infer_decode_ms": 12.557544000003418,
+      "total_ms": 20.42505699995445,
+      "detections": 193
+    },
+    {
+      "image_id": 572517,
+      "preprocess_ms": 1.8743600000448168,
+      "infer_api_ms": 6.958703999998761,
+      "decode_ms": 0.4778299999657065,
+      "infer_decode_ms": 7.4365339999644675,
+      "total_ms": 9.310894000009284,
+      "detections": 15
+    },
+    {
+      "image_id": 578489,
+      "preprocess_ms": 2.2076740000329664,
+      "infer_api_ms": 7.287015999963842,
+      "decode_ms": 2.6136520000363817,
+      "infer_decode_ms": 9.900668000000223,
+      "total_ms": 12.10834200003319,
+      "detections": 107
+    },
+    {
+      "image_id": 578545,
+      "preprocess_ms": 1.8645829999854868,
+      "infer_api_ms": 7.064517000003434,
+      "decode_ms": 1.378603999967254,
+      "infer_decode_ms": 8.443120999970688,
+      "total_ms": 10.307703999956175,
+      "detections": 53
+    },
+    {
+      "image_id": 579970,
+      "preprocess_ms": 5.350286000009419,
+      "infer_api_ms": 7.196776000000682,
+      "decode_ms": 1.8714159999717594,
+      "infer_decode_ms": 9.068191999972441,
+      "total_ms": 14.41847799998186,
+      "detections": 76
+    },
+    {
+      "image_id": 580757,
+      "preprocess_ms": 2.2879879999777586,
+      "infer_api_ms": 6.989739999994526,
+      "decode_ms": 0.47305300000743955,
+      "infer_decode_ms": 7.462793000001966,
+      "total_ms": 9.750780999979725,
+      "detections": 15
+    }
+  ]
+}

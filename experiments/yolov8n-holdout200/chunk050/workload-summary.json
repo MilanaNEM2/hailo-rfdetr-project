@@ -1,0 +1,119 @@
+{
+  "status": "COMPLETE",
+  "created_utc": "2026-12-07T01:24:38.515289+00:00",
+  "model": "YOLOv8n",
+  "hef": "models/yolov8n-hailo8-v2.16.0.hef",
+  "hef_sha256": "e893b0f9dcae366fe1bc9ebce25e32ad889acf2bc58cfe1f73a572f78f7ec055",
+  "hef_source": "Hailo Model Zoo Compiled/v2.16.0/hailo8/yolov8n.hef",
+  "hailort": "4.23.0",
+  "python": "3.13.5",
+  "architecture": "aarch64",
+  "input_shape": [
+    1,
+    640,
+    640,
+    3
+  ],
+  "input_format": "RGB NHWC uint8 0..255",
+  "preprocess": "centered letterbox; Pillow bilinear; padding114; exact rounded resize geometry",
+  "batch_size": 1,
+  "warmup_excluded": 2,
+  "nms_score_threshold": 0.001,
+  "nms_iou_threshold": 0.7,
+  "nms_max_per_class": 100,
+  "visual_threshold": 0.4,
+  "manifest_sha256": "01cfdb9c093b05cd7c503d58a5de9b6e1cc39943cd1c9768706442484a7d0a68",
+  "image_count": 50,
+  "image_ids": [
+    138492,
+    139871,
+    139872,
+    149406,
+    152120,
+    153299,
+    156076,
+    161861,
+    161925,
+    163611,
+    164602,
+    168593,
+    177893,
+    179141,
+    183716,
+    186637,
+    187362,
+    187513,
+    189820,
+    190307,
+    193245,
+    194506,
+    200961,
+    203389,
+    206025,
+    218249,
+    219485,
+    222299,
+    229553,
+    230819,
+    231580,
+    232538,
+    234779,
+    235252,
+    250901,
+    259597,
+    259830,
+    262682,
+    264968,
+    267903,
+    275058,
+    284106,
+    286849,
+    287649,
+    289586,
+    290768,
+    297562,
+    300155,
+    301135,
+    303566
+  ],
+  "coco_bbox_ap_50_95": null,
+  "coco_bbox_ap50": null,
+  "coco_bbox_ap75": null,
+  "timing_ms": {
+    "preprocess_ms": {
+      "mean": 2.703921440003114,
+      "median": 2.0727505000479596,
+      "p95": 5.810453350008515
+    },
+    "infer_api_ms": {
+      "mean": 7.334543499997608,
+      "median": 7.082288499987044,
+      "p95": 8.346884999977531
+    },
+    "decode_ms": {
+      "mean": 1.904236019996688,
+      "median": 1.2646460000098614,
+      "p95": 6.103345100001432
+    },
+    "infer_decode_ms": {
+      "mean": 9.238779519994296,
+      "median": 8.340508499998123,
+      "p95": 14.42645800001685
+    },
+    "total_ms": {
+      "mean": 11.94270095999741,
+      "median": 10.793810499990286,
+      "p95": 17.65886194999666
+    }
+  },
+  "telemetry_before": {
+    "measure_temp": "temp=34.0'C",
+    "get_throttled": "throttled=0x0"
+  },
+  "telemetry_after": {
+    "measure_temp": "temp=35.6'C",
+    "get_throttled": "throttled=0x0"
+  },
+  "timing_scope": "Decoded RGB image through letterbox, Hailo infer API and box conversion; excludes disk IO/drawing/loading. infer_api includes PCIe, HailoRT and NMS, not pure NPU time.",
+  "limitations": "COCO subset; vendor-precompiled YOLO. Different native input resolution/preprocessing from RF-DETR. infer+decode excludes preprocessing; total includes it. Power not measured."
+}

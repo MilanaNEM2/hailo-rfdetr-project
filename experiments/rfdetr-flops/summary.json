@@ -1,0 +1,3438 @@
+{
+  "convention": "Dense algorithmic operation proxy: Conv/MatMul/Gemm, 1MAC=2 FLOPs, batch1,384x384",
+  "source_sha256": "af42c866b8dd541e04a02dee85f1fb97d7b216f7f09ff8877870ab3d272a48a2",
+  "middle_sha256": {
+    "0": "0239ec12bcec0b66231fe57dbec149dae5b851efe46b39d675d0f740e7f969e6",
+    "1": "ba8eb09c51a49cdebb5d895378b5b3017eef8da9bd155defaf7508213e8a78c7"
+  },
+  "reachable_original_nodes": 1422,
+  "dense_nodes": 140,
+  "offloaded_dense_nodes": 4,
+  "total_dense_macs": 15876784128,
+  "total_dense_gflops": 31.753568256,
+  "offloaded_dense_macs": 1368391680,
+  "offloaded_dense_gflops": 2.73678336,
+  "offloaded_dense_percent": 8.618821475230176,
+  "per_operator": {
+    "Conv": {
+      "nodes": 9,
+      "macs": 1000341504
+    },
+    "MatMul": {
+      "nodes": 129,
+      "macs": 14837121024
+    },
+    "Gemm": {
+      "nodes": 2,
+      "macs": 39321600
+    }
+  },
+  "omitted_operator_counts": {
+    "Constant": 425,
+    "Cast": 34,
+    "Shape": 23,
+    "Slice": 58,
+    "Concat": 23,
+    "Reshape": 107,
+    "Transpose": 101,
+    "ConstantOfShape": 7,
+    "Mul": 108,
+    "Equal": 6,
+    "Where": 8,
+    "Expand": 9,
+    "Add": 154,
+    "Tile": 2,
+    "LayerNormalization": 46,
+    "Sqrt": 42,
+    "Div": 33,
+    "Softmax": 16,
+    "Erf": 12,
+    "Sigmoid": 8,
+    "Split": 1,
+    "Unsqueeze": 19,
+    "Greater": 2,
+    "Less": 1,
+    "And": 1,
+    "Not": 3,
+    "ReduceSum": 3,
+    "ReduceMax": 1,
+    "TopK": 1,
+    "GatherElements": 2,
+    "Relu": 7,
+    "Exp": 3,
+    "Gather": 4,
+    "Sin": 4,
+    "Cos": 4,
+    "Sub": 2,
+    "GridSample": 2
+  },
+  "shape_probe_images": 2,
+  "shape_probe_identical": true,
+  "rows": [
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/embeddings/patch_embeddings/projection/Conv",
+      "op": "Conv",
+      "input_shapes": [
+        [
+          1,
+          3,
+          384,
+          384
+        ],
+        [
+          384,
+          3,
+          16,
+          16
+        ]
+      ],
+      "output_shape": [
+        1,
+        384,
+        24,
+        24
+      ],
+      "macs": 169869312,
+      "flops_2_per_mac": 339738624,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/query/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/key/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/value/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          64
+        ],
+        [
+          4,
+          6,
+          64,
+          145
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        145
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/attention/MatMul_1",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          145
+        ],
+        [
+          4,
+          6,
+          145,
+          64
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        64
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/attention/output/dense/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/fc1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          1536
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        1536
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": true
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.0/mlp/fc2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          1536
+        ],
+        [
+          1536,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": true
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/query/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/key/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/value/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          64
+        ],
+        [
+          4,
+          6,
+          64,
+          145
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        145
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/attention/MatMul_1",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          145
+        ],
+        [
+          4,
+          6,
+          145,
+          64
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        64
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.1/attention/output/dense/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.1/mlp/fc1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          1536
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        1536
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": true
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.1/mlp/fc2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          1536
+        ],
+        [
+          1536,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": true
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/query/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/key/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/value/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          64
+        ],
+        [
+          4,
+          6,
+          64,
+          145
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        145
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/attention/MatMul_1",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          145
+        ],
+        [
+          4,
+          6,
+          145,
+          64
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        64
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.2/attention/output/dense/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/fc1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          1536
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        1536
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/fc2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          1536
+        ],
+        [
+          1536,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/query/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          580,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        1,
+        580,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/key/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          580,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        1,
+        580,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/value/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          580,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        1,
+        580,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          6,
+          580,
+          64
+        ],
+        [
+          1,
+          6,
+          64,
+          580
+        ]
+      ],
+      "output_shape": [
+        1,
+        6,
+        580,
+        580
+      ],
+      "macs": 129177600,
+      "flops_2_per_mac": 258355200,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/MatMul_1",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          6,
+          580,
+          580
+        ],
+        [
+          1,
+          6,
+          580,
+          64
+        ]
+      ],
+      "output_shape": [
+        1,
+        6,
+        580,
+        64
+      ],
+      "macs": 129177600,
+      "flops_2_per_mac": 258355200,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/output/dense/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          580,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        1,
+        580,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.3/mlp/fc1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          1536
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        1536
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.3/mlp/fc2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          1536
+        ],
+        [
+          1536,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/query/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/key/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/value/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          64
+        ],
+        [
+          4,
+          6,
+          64,
+          145
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        145
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/attention/MatMul_1",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          145
+        ],
+        [
+          4,
+          6,
+          145,
+          64
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        64
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.4/attention/output/dense/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/fc1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          1536
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        1536
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/fc2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          1536
+        ],
+        [
+          1536,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/query/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/key/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/value/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          64
+        ],
+        [
+          4,
+          6,
+          64,
+          145
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        145
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/attention/MatMul_1",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          145
+        ],
+        [
+          4,
+          6,
+          145,
+          64
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        64
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.5/attention/output/dense/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/fc1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          1536
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        1536
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/fc2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          1536
+        ],
+        [
+          1536,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/query/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          580,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        1,
+        580,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/key/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          580,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        1,
+        580,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/value/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          580,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        1,
+        580,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          6,
+          580,
+          64
+        ],
+        [
+          1,
+          6,
+          64,
+          580
+        ]
+      ],
+      "output_shape": [
+        1,
+        6,
+        580,
+        580
+      ],
+      "macs": 129177600,
+      "flops_2_per_mac": 258355200,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/MatMul_1",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          6,
+          580,
+          580
+        ],
+        [
+          1,
+          6,
+          580,
+          64
+        ]
+      ],
+      "output_shape": [
+        1,
+        6,
+        580,
+        64
+      ],
+      "macs": 129177600,
+      "flops_2_per_mac": 258355200,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/output/dense/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          580,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        1,
+        580,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/fc1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          1536
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        1536
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/fc2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          1536
+        ],
+        [
+          1536,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/query/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/key/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/value/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          64
+        ],
+        [
+          4,
+          6,
+          64,
+          145
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        145
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/attention/MatMul_1",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          145
+        ],
+        [
+          4,
+          6,
+          145,
+          64
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        64
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.7/attention/output/dense/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/fc1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          1536
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        1536
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/fc2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          1536
+        ],
+        [
+          1536,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/query/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/key/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/value/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          64
+        ],
+        [
+          4,
+          6,
+          64,
+          145
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        145
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/attention/MatMul_1",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          145
+        ],
+        [
+          4,
+          6,
+          145,
+          64
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        64
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.8/attention/output/dense/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/fc1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          1536
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        1536
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/fc2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          1536
+        ],
+        [
+          1536,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/query/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          580,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        1,
+        580,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/key/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          580,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        1,
+        580,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/value/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          580,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        1,
+        580,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          6,
+          580,
+          64
+        ],
+        [
+          1,
+          6,
+          64,
+          580
+        ]
+      ],
+      "output_shape": [
+        1,
+        6,
+        580,
+        580
+      ],
+      "macs": 129177600,
+      "flops_2_per_mac": 258355200,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/MatMul_1",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          6,
+          580,
+          580
+        ],
+        [
+          1,
+          6,
+          580,
+          64
+        ]
+      ],
+      "output_shape": [
+        1,
+        6,
+        580,
+        64
+      ],
+      "macs": 129177600,
+      "flops_2_per_mac": 258355200,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/output/dense/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          580,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        1,
+        580,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/fc1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          1536
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        1536
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/fc2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          1536
+        ],
+        [
+          1536,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/query/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/key/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/value/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          64
+        ],
+        [
+          4,
+          6,
+          64,
+          145
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        145
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/attention/MatMul_1",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          145
+        ],
+        [
+          4,
+          6,
+          145,
+          64
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        64
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.10/attention/output/dense/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.10/mlp/fc1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          1536
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        1536
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.10/mlp/fc2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          1536
+        ],
+        [
+          1536,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/query/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/key/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/value/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          64
+        ],
+        [
+          4,
+          6,
+          64,
+          145
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        145
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/attention/MatMul_1",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          6,
+          145,
+          145
+        ],
+        [
+          4,
+          6,
+          145,
+          64
+        ]
+      ],
+      "output_shape": [
+        4,
+        6,
+        145,
+        64
+      ],
+      "macs": 32294400,
+      "flops_2_per_mac": 64588800,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.11/attention/output/dense/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 85524480,
+      "flops_2_per_mac": 171048960,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.11/mlp/fc1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          384
+        ],
+        [
+          384,
+          1536
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        1536
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/encoder/encoder/encoder/layer.11/mlp/fc2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          4,
+          145,
+          1536
+        ],
+        [
+          1536,
+          384
+        ]
+      ],
+      "output_shape": [
+        4,
+        145,
+        384
+      ],
+      "macs": 342097920,
+      "flops_2_per_mac": 684195840,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/projector/stages.0/stages.0.0/cv1/conv/Conv",
+      "op": "Conv",
+      "input_shapes": [
+        [
+          1,
+          1536,
+          24,
+          24
+        ],
+        [
+          256,
+          1536,
+          1,
+          1
+        ]
+      ],
+      "output_shape": [
+        1,
+        256,
+        24,
+        24
+      ],
+      "macs": 226492416,
+      "flops_2_per_mac": 452984832,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv1/conv/Conv",
+      "op": "Conv",
+      "input_shapes": [
+        [
+          1,
+          128,
+          24,
+          24
+        ],
+        [
+          128,
+          128,
+          3,
+          3
+        ]
+      ],
+      "output_shape": [
+        1,
+        128,
+        24,
+        24
+      ],
+      "macs": 84934656,
+      "flops_2_per_mac": 169869312,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.0/cv2/conv/Conv",
+      "op": "Conv",
+      "input_shapes": [
+        [
+          1,
+          128,
+          24,
+          24
+        ],
+        [
+          128,
+          128,
+          3,
+          3
+        ]
+      ],
+      "output_shape": [
+        1,
+        128,
+        24,
+        24
+      ],
+      "macs": 84934656,
+      "flops_2_per_mac": 169869312,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv1/conv/Conv",
+      "op": "Conv",
+      "input_shapes": [
+        [
+          1,
+          128,
+          24,
+          24
+        ],
+        [
+          128,
+          128,
+          3,
+          3
+        ]
+      ],
+      "output_shape": [
+        1,
+        128,
+        24,
+        24
+      ],
+      "macs": 84934656,
+      "flops_2_per_mac": 169869312,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.1/cv2/conv/Conv",
+      "op": "Conv",
+      "input_shapes": [
+        [
+          1,
+          128,
+          24,
+          24
+        ],
+        [
+          128,
+          128,
+          3,
+          3
+        ]
+      ],
+      "output_shape": [
+        1,
+        128,
+        24,
+        24
+      ],
+      "macs": 84934656,
+      "flops_2_per_mac": 169869312,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv1/conv/Conv",
+      "op": "Conv",
+      "input_shapes": [
+        [
+          1,
+          128,
+          24,
+          24
+        ],
+        [
+          128,
+          128,
+          3,
+          3
+        ]
+      ],
+      "output_shape": [
+        1,
+        128,
+        24,
+        24
+      ],
+      "macs": 84934656,
+      "flops_2_per_mac": 169869312,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/projector/stages.0/stages.0.0/m.2/cv2/conv/Conv",
+      "op": "Conv",
+      "input_shapes": [
+        [
+          1,
+          128,
+          24,
+          24
+        ],
+        [
+          128,
+          128,
+          3,
+          3
+        ]
+      ],
+      "output_shape": [
+        1,
+        128,
+        24,
+        24
+      ],
+      "macs": 84934656,
+      "flops_2_per_mac": 169869312,
+      "offloaded": false
+    },
+    {
+      "name": "/backbone/backbone.0/projector/stages.0/stages.0.0/cv2/conv/Conv",
+      "op": "Conv",
+      "input_shapes": [
+        [
+          1,
+          640,
+          24,
+          24
+        ],
+        [
+          256,
+          640,
+          1,
+          1
+        ]
+      ],
+      "output_shape": [
+        1,
+        256,
+        24,
+        24
+      ],
+      "macs": 94371840,
+      "flops_2_per_mac": 188743680,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/enc_output.0/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          576,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        1,
+        576,
+        256
+      ],
+      "macs": 37748736,
+      "flops_2_per_mac": 75497472,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/enc_out_class_embed.0/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          576,
+          256
+        ],
+        [
+          256,
+          91
+        ]
+      ],
+      "output_shape": [
+        1,
+        576,
+        91
+      ],
+      "macs": 13418496,
+      "flops_2_per_mac": 26836992,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/enc_out_bbox_embed.0/layers.0/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/enc_out_bbox_embed.0/layers.1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/enc_out_bbox_embed.0/layers.2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          4
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        4
+      ],
+      "macs": 307200,
+      "flops_2_per_mac": 614400,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/ref_point_head/layers.0/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          512
+        ],
+        [
+          512,
+          256
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        256
+      ],
+      "macs": 39321600,
+      "flops_2_per_mac": 78643200,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/ref_point_head/layers.1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.0/self_attn/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          300,
+          1,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        300,
+        1,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.0/self_attn/MatMul_1",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          300,
+          1,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        300,
+        1,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.0/self_attn/MatMul_2",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          300,
+          1,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        300,
+        1,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.0/self_attn/MatMul_3",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          8,
+          300,
+          32
+        ],
+        [
+          1,
+          8,
+          32,
+          300
+        ]
+      ],
+      "output_shape": [
+        1,
+        8,
+        300,
+        300
+      ],
+      "macs": 23040000,
+      "flops_2_per_mac": 46080000,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.0/self_attn/MatMul_4",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          8,
+          300,
+          300
+        ],
+        [
+          1,
+          8,
+          300,
+          32
+        ]
+      ],
+      "output_shape": [
+        1,
+        8,
+        300,
+        32
+      ],
+      "macs": 23040000,
+      "flops_2_per_mac": 46080000,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.0/self_attn/Gemm",
+      "op": "Gemm",
+      "input_shapes": [
+        [
+          300,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        300,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.0/cross_attn/value_proj/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          576,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        1,
+        576,
+        256
+      ],
+      "macs": 37748736,
+      "flops_2_per_mac": 75497472,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.0/cross_attn/attention_weights/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          32
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        32
+      ],
+      "macs": 2457600,
+      "flops_2_per_mac": 4915200,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.0/cross_attn/sampling_offsets/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          64
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        64
+      ],
+      "macs": 4915200,
+      "flops_2_per_mac": 9830400,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.0/cross_attn/output_proj/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.0/linear1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          2048
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        2048
+      ],
+      "macs": 157286400,
+      "flops_2_per_mac": 314572800,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.0/linear2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          2048
+        ],
+        [
+          2048,
+          256
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        256
+      ],
+      "macs": 157286400,
+      "flops_2_per_mac": 314572800,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.1/self_attn/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          300,
+          1,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        300,
+        1,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.1/self_attn/MatMul_1",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          300,
+          1,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        300,
+        1,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.1/self_attn/MatMul_2",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          300,
+          1,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        300,
+        1,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.1/self_attn/MatMul_3",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          8,
+          300,
+          32
+        ],
+        [
+          1,
+          8,
+          32,
+          300
+        ]
+      ],
+      "output_shape": [
+        1,
+        8,
+        300,
+        300
+      ],
+      "macs": 23040000,
+      "flops_2_per_mac": 46080000,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.1/self_attn/MatMul_4",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          8,
+          300,
+          300
+        ],
+        [
+          1,
+          8,
+          300,
+          32
+        ]
+      ],
+      "output_shape": [
+        1,
+        8,
+        300,
+        32
+      ],
+      "macs": 23040000,
+      "flops_2_per_mac": 46080000,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.1/self_attn/Gemm",
+      "op": "Gemm",
+      "input_shapes": [
+        [
+          300,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        300,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.1/cross_attn/value_proj/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          576,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        1,
+        576,
+        256
+      ],
+      "macs": 37748736,
+      "flops_2_per_mac": 75497472,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.1/cross_attn/attention_weights/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          32
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        32
+      ],
+      "macs": 2457600,
+      "flops_2_per_mac": 4915200,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.1/cross_attn/sampling_offsets/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          64
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        64
+      ],
+      "macs": 4915200,
+      "flops_2_per_mac": 9830400,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.1/cross_attn/output_proj/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.1/linear1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          2048
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        2048
+      ],
+      "macs": 157286400,
+      "flops_2_per_mac": 314572800,
+      "offloaded": false
+    },
+    {
+      "name": "/transformer/decoder/layers.1/linear2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          2048
+        ],
+        [
+          2048,
+          256
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        256
+      ],
+      "macs": 157286400,
+      "flops_2_per_mac": 314572800,
+      "offloaded": false
+    },
+    {
+      "name": "/bbox_embed/layers.0/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/bbox_embed/layers.1/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        256
+      ],
+      "macs": 19660800,
+      "flops_2_per_mac": 39321600,
+      "offloaded": false
+    },
+    {
+      "name": "/bbox_embed/layers.2/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          4
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        4
+      ],
+      "macs": 307200,
+      "flops_2_per_mac": 614400,
+      "offloaded": false
+    },
+    {
+      "name": "/class_embed/MatMul",
+      "op": "MatMul",
+      "input_shapes": [
+        [
+          1,
+          300,
+          256
+        ],
+        [
+          256,
+          91
+        ]
+      ],
+      "output_shape": [
+        1,
+        300,
+        91
+      ],
+      "macs": 6988800,
+      "flops_2_per_mac": 13977600,
+      "offloaded": false
+    }
+  ],
+  "limitations": "Excludes bias additions, LayerNorm, GELU/Erf, Softmax, elementwise arithmetic, GridSample, indexing and memory traffic. Not an exhaustive all-operator FLOP total, actual hardware instructions, TOPS utilization, latency share or energy share. Hailo executes quantized operations, not literal floating-point arithmetic."
+}

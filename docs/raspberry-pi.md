@@ -50,7 +50,7 @@ python3 -m venv --system-site-packages .venv-hailo
 mkdir -p models
 curl -fL --retry 2 -o models/yolov8n-hailo8-v2.16.0.hef https://hailo-model-zoo.s3.eu-west-2.amazonaws.com/ModelZoo/Compiled/v2.16.0/hailo8/yolov8n.hef
 hailortcli parse-hef models/yolov8n-hailo8-v2.16.0.hef
-.venv-hailo/bin/python scripts/run_hailo_yolo.py --limit 100
+.venv-hailo/bin/python scripts/guarded_run.py --output-dir artifacts/yolo-quick-guard -- .venv-hailo/bin/python scripts/run_hailo_yolo.py --limit 10 --skip-render --output-dir artifacts/yolo-quick
 ```
 
 Do not install the Windows RF-DETR lock into this environment. It uses system
@@ -128,3 +128,5 @@ environment until a separately isolated replacement has passed the same checks.
 Follow-up on6 December: [RF-DETR ONNX diagnosis and real float split](rfdetr-onnx-and-split.md). The previous raw mismatch is now diagnosed for the third image; task-level AP and split parity have been measured separately. DFC access is still pending.
 
 Follow-up: DFC has now been obtained and a real Hailo/CPU prototype tested. See [DFC and hardware results](dfc-and-hybrid.md); earlier compiler-access blockers describe the previous stage.
+
+For the completed same200-image baseline and full reproduction, see `yolo-holdout-comparison.md`. YOLO workloads now require the guard by default; use fresh output directories to preserve evidence.

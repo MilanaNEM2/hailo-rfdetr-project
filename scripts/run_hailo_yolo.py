@@ -8,6 +8,7 @@ import csv
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import platform
 import subprocess
@@ -63,20 +64,28 @@ def main():
     p.add_argument('--limit', type=int, default=100)
     p.add_argument('--output-dir', default='artifacts/yolov8n-hailo8')
     p.add_argument('--score-threshold', type=float, default=0.001)
+    p.add_argument('--manifest',default='datasets/coco2017/evaluation100.json')
+    p.add_argument('--start',type=int,default=0)
+    p.add_argument('--skip-render',action='store_true')
+    p.add_argument('--skip-metrics',action='store_true')
+    p.add_argument('--allow-unguarded',action='store_true')
     args = p.parse_args()
-    if not 1 <= args.limit <= 100 or not 0 < args.score_threshold < 1:
-        p.error('limit must be 1..100 and threshold between zero and one')
+    if not 1 <= args.limit <= 200 or not 0 < args.score_threshold < 1:
+        p.error('limit must be 1..200 and threshold between zero and one')
+    if os.environ.get('HAILO_GUARDED_RUN')!='1' and not args.allow_unguarded:
+        p.error('Wrap workload in scripts/guarded_run.py')
     import hailo_platform as hp
     from pycocotools.coco import COCO
     from pycocotools.cocoeval import COCOeval
-    manifest_path = ROOT/'datasets/coco2017/evaluation100.json'
+    manifest_path = ROOT/args.manifest
     manifest = json.loads(manifest_path.read_text())
     gt_path = ROOT/manifest['subset_annotations']
     assert sha(gt_path) == manifest['subset_annotations_sha256']
     gt = COCO(str(gt_path))
     category_ids = sorted(gt.cats)
     assert len(category_ids) == 80, 'Use the full official 80-category ID table'
-    images = manifest['images'][:args.limit]
+    if args.start<0 or args.start+args.limit>len(manifest['images']):p.error('Chunk outside manifest')
+    images = manifest['images'][args.start:args.start+args.limit]
     out = ROOT/args.output_dir
     (out/'annotated').mkdir(parents=True, exist_ok=True)
     hef_path = ROOT/args.hef
@@ -119,7 +128,10 @@ def main():
                     predictions.extend(found)
                     timings.append({'image_id': item['image_id'], 'preprocess_ms': (prepared-start)*1000,
                         'infer_api_ms': (inferred-prepared)*1000, 'decode_ms': (end-inferred)*1000,
+                        'infer_decode_ms':(end-prepared)*1000,
                         'total_ms': (end-start)*1000, 'detections': len(found)})
+                    (out/'checkpoint.json').write_text(json.dumps({'status':'PARTIAL','timings':timings,'predictions':predictions}))
+                    if args.skip_render:continue
                     draw = ImageDraw.Draw(image)
                     for det in found:
                         if det['score'] >= 0.4:
@@ -130,16 +142,19 @@ def main():
                     print(f"{index+1}/{len(images)} COCO {item['image_id']}: {timings[-1]['total_ms']:.2f} ms", flush=True)
     prediction_path = out/'predictions.coco.json'
     prediction_path.write_text(json.dumps(predictions, allow_nan=False))
-    evaluation = COCOeval(gt, gt.loadRes(str(prediction_path)), 'bbox')
-    evaluation.params.imgIds = [x['image_id'] for x in images]
-    evaluation.evaluate(); evaluation.accumulate(); evaluation.summarize()
+    stats=[None]*3
+    if not args.skip_metrics:
+        evaluation = COCOeval(gt, gt.loadRes(str(prediction_path)), 'bbox')
+        evaluation.params.imgIds = [x['image_id'] for x in images]
+        evaluation.evaluate(); evaluation.accumulate(); evaluation.summarize()
+        stats=evaluation.stats
     with (out/'per-image.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(timings[0]))
         writer.writeheader(); writer.writerows(timings)
     metrics = {key: {'mean': float(np.mean([r[key] for r in timings])),
                      'median': float(np.median([r[key] for r in timings])),
                      'p95': float(np.percentile([r[key] for r in timings], 95))}
-               for key in ['preprocess_ms', 'infer_api_ms', 'decode_ms', 'total_ms']}
+               for key in ['preprocess_ms', 'infer_api_ms', 'decode_ms', 'infer_decode_ms','total_ms']}
     report = {'status': 'COMPLETE', 'created_utc': datetime.now(timezone.utc).isoformat(),
         'model': 'YOLOv8n', 'hef': args.hef, 'hef_sha256': sha(hef_path),
         'hef_source': 'Hailo Model Zoo Compiled/v2.16.0/hailo8/yolov8n.hef',
@@ -149,12 +164,14 @@ def main():
         'batch_size': 1, 'warmup_excluded': 2, 'nms_score_threshold': args.score_threshold,
         'nms_iou_threshold': 0.7, 'nms_max_per_class': 100, 'visual_threshold': 0.4,
         'manifest_sha256': sha(manifest_path), 'image_count': len(images),
-        'image_ids': [x['image_id'] for x in images], 'coco_bbox_ap_50_95': float(evaluation.stats[0]),
-        'coco_bbox_ap50': float(evaluation.stats[1]), 'coco_bbox_ap75': float(evaluation.stats[2]),
+        'image_ids': [x['image_id'] for x in images], 'coco_bbox_ap_50_95': None if args.skip_metrics else float(stats[0]),
+        'coco_bbox_ap50': None if args.skip_metrics else float(stats[1]), 'coco_bbox_ap75': None if args.skip_metrics else float(stats[2]),
         'timing_ms': metrics, 'telemetry_before': before, 'telemetry_after': telemetry(),
         'timing_scope': 'Decoded RGB image through letterbox, Hailo infer API and box conversion; excludes disk IO/drawing/loading. infer_api includes PCIe, HailoRT and NMS, not pure NPU time.',
-        'limitations': '100-image development subset; vendor-precompiled YOLO, not our compilation or RF-DETR. Not a controlled speedup comparison with another model/device. Power not measured.'}
+        'limitations': 'COCO subset; vendor-precompiled YOLO. Different native input resolution/preprocessing from RF-DETR. infer+decode excludes preprocessing; total includes it. Power not measured.'}
     (out/'summary.json').write_text(json.dumps(report, indent=2, allow_nan=False)+'\n')
+    if args.skip_render:
+        print(json.dumps(report,indent=2));return
     sheet = Image.new('RGB', (1200, 900), 'white')
     for index, item in enumerate(images[:20]):
         with Image.open(out/'annotated'/item['file_name']) as im:

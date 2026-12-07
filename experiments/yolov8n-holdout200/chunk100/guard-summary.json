@@ -1,0 +1,43 @@
+{
+  "status": "COMPLETE",
+  "command": [
+    "/home/project/hailo-rfdetr-project/.venv-hailo/bin/python",
+    "/home/project/hailo-rfdetr-project/scripts/run_hailo_yolo.py",
+    "--manifest",
+    "datasets/coco2017/holdout200.json",
+    "--start",
+    "100",
+    "--limit",
+    "50",
+    "--skip-render",
+    "--skip-metrics",
+    "--output-dir",
+    "/home/project/hailo-rfdetr-project/artifacts/yolov8n-holdout200/chunk100/workload"
+  ],
+  "limits": {
+    "output_dir": "/home/project/hailo-rfdetr-project/artifacts/yolov8n-holdout200/chunk100/guard",
+    "cpu_stop": 65,
+    "npu_stop": 65,
+    "cool_below": 45,
+    "max_seconds": 20,
+    "cooldown_timeout": 180,
+    "min_rest": 20,
+    "command": [
+      "--",
+      "/home/project/hailo-rfdetr-project/.venv-hailo/bin/python",
+      "/home/project/hailo-rfdetr-project/scripts/run_hailo_yolo.py",
+      "--manifest",
+      "datasets/coco2017/holdout200.json",
+      "--start",
+      "100",
+      "--limit",
+      "50",
+      "--skip-render",
+      "--skip-metrics",
+      "--output-dir",
+      "/home/project/hailo-rfdetr-project/artifacts/yolov8n-holdout200/chunk100/workload"
+    ]
+  },
+  "workload_exit_code": 0,
+  "workload_seconds": 2.535235612000008
+}

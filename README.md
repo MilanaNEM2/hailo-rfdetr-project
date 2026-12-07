@@ -20,6 +20,10 @@ On the same200-image holdout, vendor YOLOv8n at640x640 achieves **43.79% mAP**, 
 
 The selected two MLPs account for **2.7368 /31.7536 dense-equivalent GFLOPs, or8.6188%**, using Conv/MatMul/Gemm and2operations/MAC. This excludes normalization/nonlinear/index/memory work. [FLOP accounting](docs/flops-accounting.md). The [operator evidence matrix](docs/operator-support.md) covers40 operator types and separates actual compiled subgraphs, graph-specific failures and untested cases.
 
+## Optional development acceleration: CPU MLP INT8
+
+A separate opt-in mode dynamically quantizes20 linear layers in the remaining CPU MLPs while keeping both Hailo HEFs unchanged. On the100-image development set, paired mean model+decode drops **385.11 ->304.78ms (20.86%)**, p95 **395.32 ->310.84ms**, and mAP **54.640 ->54.495%**. This is a development candidate, not an update to the frozen200-image final result. [Method, limits and commands](docs/cpu-mlp-int8.md), [raw results](experiments/cpu-mlp-int8/).
+
 ## Open in VS Code
 
 Open `hailo-rfdetr.code-workspace` (File > Open Workspace from File). This is an independent Git repository inside the existing lab workspace. Use only this folder for this project. It can later be moved as a whole, including its `.git` directory.

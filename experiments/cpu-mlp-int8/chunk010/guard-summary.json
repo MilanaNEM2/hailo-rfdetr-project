@@ -1,0 +1,39 @@
+{
+  "status": "COMPLETE",
+  "command": [
+    "/home/project/hailo-rfdetr-project/.venv-hailo/bin/python",
+    "/home/project/hailo-rfdetr-project/scripts/experiment_cpu_back.py",
+    "--phase",
+    "accuracy",
+    "--start",
+    "10",
+    "--limit",
+    "10",
+    "--output-dir",
+    "/home/project/hailo-rfdetr-project/artifacts/cpu-int8-accuracy/chunk010/workload"
+  ],
+  "limits": {
+    "output_dir": "/home/project/hailo-rfdetr-project/artifacts/cpu-int8-accuracy/chunk010/guard",
+    "cpu_stop": 65,
+    "npu_stop": 65,
+    "cool_below": 45,
+    "max_seconds": 20,
+    "cooldown_timeout": 180,
+    "min_rest": 20,
+    "command": [
+      "--",
+      "/home/project/hailo-rfdetr-project/.venv-hailo/bin/python",
+      "/home/project/hailo-rfdetr-project/scripts/experiment_cpu_back.py",
+      "--phase",
+      "accuracy",
+      "--start",
+      "10",
+      "--limit",
+      "10",
+      "--output-dir",
+      "/home/project/hailo-rfdetr-project/artifacts/cpu-int8-accuracy/chunk010/workload"
+    ]
+  },
+  "workload_exit_code": 0,
+  "workload_seconds": 9.938674192000235
+}

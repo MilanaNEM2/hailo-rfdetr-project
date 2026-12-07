@@ -1,0 +1,242 @@
+{
+  "status": "COMPLETE",
+  "phase": "accuracy",
+  "image_ids": [
+    5529,
+    21167,
+    22705,
+    25228,
+    27620,
+    27768,
+    39405,
+    41990,
+    51738,
+    61418
+  ],
+  "repeats": 1,
+  "mean_ms": {
+    "float": {
+      "cpu_back_ms": 335.5007900000601,
+      "model_ms": 374.96295290006856,
+      "total_ms": 384.34100120007315
+    },
+    "int8": {
+      "cpu_back_ms": 255.65539160011213,
+      "model_ms": 293.96912240003985,
+      "total_ms": 303.35196330001963
+    }
+  },
+  "raw_rows": [
+    {
+      "index": 0,
+      "image_id": 5529,
+      "repeat": 0,
+      "position": 0,
+      "mode": "float",
+      "cpu_back_ms": 334.4836450000912,
+      "model_ms": 371.45754699986355,
+      "total_ms": 380.8887580003102
+    },
+    {
+      "index": 0,
+      "image_id": 5529,
+      "repeat": 0,
+      "position": 1,
+      "mode": "int8",
+      "cpu_back_ms": 254.5600540001942,
+      "model_ms": 291.6707330000463,
+      "total_ms": 300.96668499982115
+    },
+    {
+      "index": 1,
+      "image_id": 21167,
+      "repeat": 0,
+      "position": 0,
+      "mode": "int8",
+      "cpu_back_ms": 256.3349960000778,
+      "model_ms": 293.4252669997477,
+      "total_ms": 302.7434229998107
+    },
+    {
+      "index": 1,
+      "image_id": 21167,
+      "repeat": 0,
+      "position": 1,
+      "mode": "float",
+      "cpu_back_ms": 334.9129959997299,
+      "model_ms": 371.9735450004009,
+      "total_ms": 381.4910340001916
+    },
+    {
+      "index": 2,
+      "image_id": 22705,
+      "repeat": 0,
+      "position": 0,
+      "mode": "float",
+      "cpu_back_ms": 332.7677760003098,
+      "model_ms": 369.8870479997822,
+      "total_ms": 379.18503699984285
+    },
+    {
+      "index": 2,
+      "image_id": 22705,
+      "repeat": 0,
+      "position": 1,
+      "mode": "int8",
+      "cpu_back_ms": 256.31275499972617,
+      "model_ms": 293.40845100023216,
+      "total_ms": 302.7752370003327
+    },
+    {
+      "index": 3,
+      "image_id": 25228,
+      "repeat": 0,
+      "position": 0,
+      "mode": "int8",
+      "cpu_back_ms": 254.8617560000821,
+      "model_ms": 292.0568610002192,
+      "total_ms": 301.60485000033077
+    },
+    {
+      "index": 3,
+      "image_id": 25228,
+      "repeat": 0,
+      "position": 1,
+      "mode": "float",
+      "cpu_back_ms": 334.22051500019734,
+      "model_ms": 371.4463040000737,
+      "total_ms": 380.7280900000478
+    },
+    {
+      "index": 4,
+      "image_id": 27620,
+      "repeat": 0,
+      "position": 0,
+      "mode": "float",
+      "cpu_back_ms": 336.3101039999492,
+      "model_ms": 373.49735700036035,
+      "total_ms": 382.83784600025683
+    },
+    {
+      "index": 4,
+      "image_id": 27620,
+      "repeat": 0,
+      "position": 1,
+      "mode": "int8",
+      "cpu_back_ms": 256.74756800026444,
+      "model_ms": 297.91703800037794,
+      "total_ms": 307.4201379999977
+    },
+    {
+      "index": 5,
+      "image_id": 27768,
+      "repeat": 0,
+      "position": 0,
+      "mode": "int8",
+      "cpu_back_ms": 255.05312600034813,
+      "model_ms": 292.22089599988976,
+      "total_ms": 301.46229299998595
+    },
+    {
+      "index": 5,
+      "image_id": 27768,
+      "repeat": 0,
+      "position": 1,
+      "mode": "float",
+      "cpu_back_ms": 335.2543999999398,
+      "model_ms": 380.1794030000565,
+      "total_ms": 389.5058550001522
+    },
+    {
+      "index": 6,
+      "image_id": 39405,
+      "repeat": 0,
+      "position": 0,
+      "mode": "float",
+      "cpu_back_ms": 336.36562199990294,
+      "model_ms": 381.3458470003752,
+      "total_ms": 390.6949470001564
+    },
+    {
+      "index": 6,
+      "image_id": 39405,
+      "repeat": 0,
+      "position": 1,
+      "mode": "int8",
+      "cpu_back_ms": 255.561680000028,
+      "model_ms": 299.1522590000386,
+      "total_ms": 308.6625810001351
+    },
+    {
+      "index": 7,
+      "image_id": 41990,
+      "repeat": 0,
+      "position": 0,
+      "mode": "int8",
+      "cpu_back_ms": 255.09521699996185,
+      "model_ms": 292.444488000001,
+      "total_ms": 301.7206439999427
+    },
+    {
+      "index": 7,
+      "image_id": 41990,
+      "repeat": 0,
+      "position": 1,
+      "mode": "float",
+      "cpu_back_ms": 334.02679100026944,
+      "model_ms": 371.10285799963094,
+      "total_ms": 380.3794579998794
+    },
+    {
+      "index": 8,
+      "image_id": 51738,
+      "repeat": 0,
+      "position": 0,
+      "mode": "float",
+      "cpu_back_ms": 335.633381000207,
+      "model_ms": 372.83559600018634,
+      "total_ms": 382.2961959999702
+    },
+    {
+      "index": 8,
+      "image_id": 51738,
+      "repeat": 0,
+      "position": 1,
+      "mode": "int8",
+      "cpu_back_ms": 254.76155000023937,
+      "model_ms": 291.8663400000696,
+      "total_ms": 301.23014299988427
+    },
+    {
+      "index": 9,
+      "image_id": 61418,
+      "repeat": 0,
+      "position": 0,
+      "mode": "int8",
+      "cpu_back_ms": 257.2652140001992,
+      "model_ms": 295.5288909997762,
+      "total_ms": 304.9336389999553
+    },
+    {
+      "index": 9,
+      "image_id": 61418,
+      "repeat": 0,
+      "position": 1,
+      "mode": "float",
+      "cpu_back_ms": 341.03267000000415,
+      "model_ms": 385.9040239999558,
+      "total_ms": 395.40279099992404
+    }
+  ],
+  "manifest_sha256": "9c3fb19766efd417d645525eb0d3bd2f9d8fd7c21acce06637410c234af3a89d",
+  "model_sha256": {
+    "float": "6e756f75d4449e5ec6581f39182c68726940b898e6aec46de9d5c206758d0d35",
+    "int8": "850e96080b4a0365ec5e035dd70fcde9a1dd0041f53fcbd27fbb1998eef97f7a"
+  },
+  "hefs_sha256": {
+    "0": "3524c4d69d4c4d6133ec18347dfd185e565809c8c7f28c9a3fb137e02912186c",
+    "1": "46515128abc687c544a49cc7f13467e4176b03842f842322e3dce9ad8d9d8d7a"
+  },
+  "scope": "Frozen development tensor through same two Hailo MLPs and CPU parts, then box decoding. No preparation, IO or loading.",
+  "limitations": "Development-only candidate. Profiling overhead is diagnostic and excluded from separate timing runs. This does not replace the frozen200-image final result."
+}

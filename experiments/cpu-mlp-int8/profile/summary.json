@@ -1,0 +1,126 @@
+{
+  "status": "COMPLETE",
+  "phase": "profile",
+  "image_ids": [
+    5529,
+    21167,
+    22705
+  ],
+  "repeats": 1,
+  "mean_ms": {
+    "float": {
+      "cpu_back_ms": 360.7857490001152,
+      "model_ms": 405.63032033333,
+      "total_ms": 415.9286816667797
+    }
+  },
+  "raw_rows": [
+    {
+      "index": 0,
+      "image_id": 5529,
+      "repeat": 0,
+      "position": 0,
+      "mode": "float",
+      "cpu_back_ms": 364.4839520002279,
+      "model_ms": 416.229211999962,
+      "total_ms": 428.3724310002981
+    },
+    {
+      "index": 1,
+      "image_id": 21167,
+      "repeat": 0,
+      "position": 0,
+      "mode": "float",
+      "cpu_back_ms": 353.7668990002203,
+      "model_ms": 391.8269790001432,
+      "total_ms": 401.19553200020164
+    },
+    {
+      "index": 2,
+      "image_id": 22705,
+      "repeat": 0,
+      "position": 0,
+      "mode": "float",
+      "cpu_back_ms": 364.10639599989736,
+      "model_ms": 408.8347699998849,
+      "total_ms": 418.21808199983934
+    }
+  ],
+  "manifest_sha256": "9c3fb19766efd417d645525eb0d3bd2f9d8fd7c21acce06637410c234af3a89d",
+  "model_sha256": {
+    "float": "6e756f75d4449e5ec6581f39182c68726940b898e6aec46de9d5c206758d0d35"
+  },
+  "hefs_sha256": {
+    "0": "3524c4d69d4c4d6133ec18347dfd185e565809c8c7f28c9a3fb137e02912186c",
+    "1": "46515128abc687c544a49cc7f13467e4176b03842f842322e3dce9ad8d9d8d7a"
+  },
+  "scope": "Frozen development tensor through same two Hailo MLPs and CPU parts, then box decoding. No preparation, IO or loading.",
+  "limitations": "Development-only candidate. Profiling overhead is diagnostic and excluded from separate timing runs. This does not replace the frozen200-image final result.",
+  "operator_wall_ms": {
+    "Gemm": 213.2833333333333,
+    "FusedMatMul": 20.98533333333333,
+    "Transpose": 19.654333333333334,
+    "Gelu": 17.822999999999997,
+    "MatMul": 17.23466666666667,
+    "Conv": 15.068000000000003,
+    "LayerNormalization": 12.518666666666668,
+    "Softmax": 10.186333333333332,
+    "Add": 8.170666666666666,
+    "Mul": 5.455333333333336,
+    "Reshape": 3.0206666666666573,
+    "ReduceMax": 2.2923333333333336,
+    "Concat": 2.0759999999999996,
+    "SkipLayerNormalization": 1.543,
+    "Slice": 1.3269999999999995,
+    "Relu": 0.946,
+    "GridSample": 0.916,
+    "QuickGelu": 0.8153333333333332,
+    "Div": 0.6209999999999999,
+    "Where": 0.283,
+    "Sin": 0.25499999999999995,
+    "Cos": 0.25166666666666665,
+    "ReduceSum": 0.24900000000000003,
+    "Split": 0.17266666666666672,
+    "Unsqueeze": 0.1316666666666667,
+    "GatherElements": 0.12766666666666668,
+    "Expand": 0.11,
+    "Squeeze": 0.043,
+    "TopK": 0.04033333333333333,
+    "Sub": 0.028333333333333335,
+    "Tile": 0.023,
+    "Exp": 0.02266666666666667
+  },
+  "top_nodes_wall_ms": {
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/fc1/MatMul/MatMulAddFusion_kernel_time": 7.51,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/fc1/MatMul/MatMulAddFusion_kernel_time": 7.383333333333333,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.3/mlp/fc1/MatMul/MatMulAddFusion_kernel_time": 7.258333333333333,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/fc1/MatMul/MatMulAddFusion_kernel_time": 6.635999999999999,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/fc1/MatMul/MatMulAddFusion_kernel_time": 6.634,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.10/mlp/fc1/MatMul/MatMulAddFusion_kernel_time": 6.634,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/fc1/MatMul/MatMulAddFusion_kernel_time": 6.620666666666667,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.11/mlp/fc1/MatMul/MatMulAddFusion_kernel_time": 6.612666666666666,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/fc1/MatMul/MatMulAddFusion_kernel_time": 6.605666666666666,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.2/mlp/fc2/MatMul/MatMulAddFusion_kernel_time": 6.603,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/fc1/MatMul/MatMulAddFusion_kernel_time": 6.5969999999999995,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.10/mlp/fc2/MatMul/MatMulAddFusion_kernel_time": 6.027,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.3/mlp/fc2/MatMul/MatMulAddFusion_kernel_time": 5.987666666666666,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.9/mlp/fc2/MatMul/MatMulAddFusion_kernel_time": 5.9590000000000005,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.5/mlp/fc2/MatMul/MatMulAddFusion_kernel_time": 5.948,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.11/mlp/fc2/MatMul/MatMulAddFusion_kernel_time": 5.946666666666666,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.4/mlp/fc2/MatMul/MatMulAddFusion_kernel_time": 5.9366666666666665,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.6/mlp/fc2/MatMul/MatMulAddFusion_kernel_time": 5.927333333333333,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.8/mlp/fc2/MatMul/MatMulAddFusion_kernel_time": 5.917333333333334,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.7/mlp/fc2/MatMul/MatMulAddFusion_kernel_time": 5.900666666666666,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/MatMul/MatMulScaleFusion/_kernel_time": 4.568333333333333,
+    "/backbone/backbone.0/projector/stages.0/stages.0.0/cv1/conv/Conv_kernel_time": 4.209,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.3/attention/attention/MatMul_1_kernel_time": 4.093333333333334,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/MatMul/MatMulScaleFusion/_kernel_time": 4.027666666666667,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/MatMul/MatMulScaleFusion/_kernel_time": 4.0216666666666665,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.9/attention/attention/MatMul_1_kernel_time": 3.6846666666666668,
+    "/backbone/backbone.0/encoder/encoder/encoder/layer.6/attention/attention/MatMul_1_kernel_time": 3.68,
+    "/transformer/decoder/layers.0/linear1/MatMul/MatMulAddFusion_kernel_time": 3.213,
+    "/transformer/decoder/layers.1/linear1/MatMul/MatMulAddFusion_kernel_time": 3.158,
+    "/transformer/decoder/layers.0/linear2/MatMul/MatMulAddFusion_kernel_time": 2.8066666666666666
+  },
+  "encoder_mlp_linear_wall_ms": 128.64499999999992
+}

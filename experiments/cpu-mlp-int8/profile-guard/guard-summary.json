@@ -1,0 +1,37 @@
+{
+  "status": "COMPLETE",
+  "command": [
+    ".venv-hailo/bin/python",
+    "-u",
+    "scripts/experiment_cpu_back.py",
+    "--phase",
+    "profile",
+    "--limit",
+    "3",
+    "--output-dir",
+    "artifacts/cpu-back-profile"
+  ],
+  "limits": {
+    "output_dir": "artifacts/cpu-back-profile-guard",
+    "cpu_stop": 65,
+    "npu_stop": 65,
+    "cool_below": 45,
+    "max_seconds": 20,
+    "cooldown_timeout": 180,
+    "min_rest": 20,
+    "command": [
+      "--",
+      ".venv-hailo/bin/python",
+      "-u",
+      "scripts/experiment_cpu_back.py",
+      "--phase",
+      "profile",
+      "--limit",
+      "3",
+      "--output-dir",
+      "artifacts/cpu-back-profile"
+    ]
+  },
+  "workload_exit_code": 0,
+  "workload_seconds": 5.774377783000091
+}

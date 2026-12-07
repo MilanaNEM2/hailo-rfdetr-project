@@ -1,0 +1,41 @@
+{
+  "status": "COMPLETE",
+  "command": [
+    ".venv-hailo/bin/python",
+    "-u",
+    "scripts/experiment_cpu_back.py",
+    "--phase",
+    "timing",
+    "--limit",
+    "3",
+    "--repeats",
+    "2",
+    "--output-dir",
+    "artifacts/cpu-int8-timing"
+  ],
+  "limits": {
+    "output_dir": "artifacts/cpu-int8-timing-guard",
+    "cpu_stop": 65,
+    "npu_stop": 65,
+    "cool_below": 45,
+    "max_seconds": 20,
+    "cooldown_timeout": 180,
+    "min_rest": 20,
+    "command": [
+      "--",
+      ".venv-hailo/bin/python",
+      "-u",
+      "scripts/experiment_cpu_back.py",
+      "--phase",
+      "timing",
+      "--limit",
+      "3",
+      "--repeats",
+      "2",
+      "--output-dir",
+      "artifacts/cpu-int8-timing"
+    ]
+  },
+  "workload_exit_code": 0,
+  "workload_seconds": 6.655413098000281
+}

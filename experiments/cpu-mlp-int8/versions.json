@@ -1,0 +1,8 @@
+{
+  "scope": "Laptop CPU model preparation environment",
+  "packages": {
+    "onnxruntime": "1.32.0",
+    "onnx": "1.23.2",
+    "numpy": "2.5.5"
+  }
+}

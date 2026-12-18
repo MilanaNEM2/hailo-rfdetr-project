@@ -20,17 +20,14 @@ Latency includes model execution and box decoding; image preprocessing, file IO 
 
 A separate **100-image development** CPU MLP INT8 experiment reduced hybrid latency from 385.11 to 304.78 ms with AP 54.640% to 54.495%. It still needs independent validation and does not replace the frozen 200-image result. Whole-board power and energy are **not measured** because an external meter is unavailable.
 
-## Report, presentation and evidence
+## Results and evidence
 
-- [Initial Word report draft, 7 December](output/report/RF_DETR_Hailo_Project_Report.docx).
-- [Initial TalTech presentation draft, 7 December](output/presentation/RF_DETR_Hailo_TalTech_8min_plus_demo.pptx). English speech is in speaker notes. The team edited the report and presentation afterwards; these local snapshots are not the final submitted versions.
-- [Team-edited online presentation](https://docs.google.com/presentation/d/1KYu7KKlu37gm334LLPyfaI7OrOg-S6G68pow1enPYy0/edit).
 - [Final evaluation and reproduction](docs/final-evaluation.md).
 - [Measurement CSV](experiments/final-evaluation/measurements.csv), [frozen configuration](experiments/final-evaluation/frozen-config.json), [prediction preview](experiments/final-evaluation/predictions-preview.jpg).
 - [YOLO comparison](docs/yolo-holdout-comparison.md) and [raw YOLO evidence](experiments/yolov8n-holdout200/).
 - [FLOP accounting](docs/flops-accounting.md), [operator evidence](docs/operator-support.md), [CPU INT8 experiment](docs/cpu-mlp-int8.md).
 
-Final Word and PowerPoint copies are also saved in the laptop's Downloads folder.
+The final report and presentation are submitted separately and are not maintained in this repository.
 
 ## Open and run
 
@@ -60,7 +57,6 @@ For the completed holdout, follow [final-evaluation.md](docs/final-evaluation.md
 | `models/` | Local model binaries; excluded from Git |
 | `artifacts/` | Local generated models, compilation artifacts and retained source materials; excluded from Git |
 | `docs/` | Technical methods, limitations and reproduction instructions |
-| `output/` | Final Word report and PowerPoint presentation |
 
 Additional methods: [ONNX validation](docs/rfdetr-onnx-and-split.md), [DFC and first hybrid](docs/dfc-and-hybrid.md), [partition search](docs/partition-search.md), [thread controls](docs/thread-control.md), [second MLP](docs/mlp1-offload.md), [two-MLP pipeline](docs/dual-mlp.md), [power measurement procedure](docs/power-measurement.md).
 

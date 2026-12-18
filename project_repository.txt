@@ -15,5 +15,5 @@ Technical methods and limitations: docs/
 
 Model weights, Hailo SDK/compiler packages and generated model binaries
 are not included. Follow the documented preparation steps.
-Files in output/ are initial drafts from 7 December; the final report
-and presentation should be submitted separately.
+The final report and presentation are submitted separately.
+This repository contains the project code, data manifests and experiment results.

@@ -1,4 +1,5 @@
 .venv/
+output/
 .venv-rfdetr/
 .venv-hailo/
 hailort.log

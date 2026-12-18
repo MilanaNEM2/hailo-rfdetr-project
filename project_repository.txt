@@ -1,0 +1,19 @@
+RF-DETR on Hailo-8 - Project Repository
+TalTech - IAS0360 Machine Learning for Embedded Systems
+
+Team: Rain Parve, Milana Koloskova, Reimo Rämman
+Supervisor: Roman Karpenko
+
+Public repository:
+https://github.com/MilanaNEM2/hailo-rfdetr-project
+
+README.md describes the setup, results and reproduction instructions.
+Source code: src/ and scripts/
+Recorded predictions and measurements: experiments/
+Dataset manifests and selected images: datasets/ and data/
+Technical methods and limitations: docs/
+
+Model weights, Hailo SDK/compiler packages and generated model binaries
+are not included. Follow the documented preparation steps.
+Files in output/ are initial drafts from 7 December; the final report
+and presentation should be submitted separately.
